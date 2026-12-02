@@ -8,6 +8,12 @@ for every game.
 Fan-made and not affiliated with the shows or their owners. The engines themselves are not
 included here, only the game content written for them.
 
+## Getting the engines
+
+To play these packs, buy the matching game show engine from **Game Show Studio** on Etsy (search
+for the shop "GameShowStudio" on Etsy). The engines come in Mac and PC versions. Then load a pack
+by following the loading steps in its report or answer key.
+
 ## What's here
 
 | Folder | What it is |
