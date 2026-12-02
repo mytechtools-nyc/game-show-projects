@@ -1,0 +1,314 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Tenable Game 3 Report</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800;900&family=Source+Sans+3:wght@400;600;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: a working report. Header with counts, then files, install, testing, kit-code findings, the show,
+   and each list with its tower drawn to the kit's real bar widths (190 px top to 965 px bottom) in the
+   kit's own colors: green for players' lists, blue for the Captain's List, gold for the Final. Montserrat
+   stands in for the kit's Metropolis face. */
+:root {
+  --bg: #f1f0f5; --surface: #ffffff; --ink: #1b1930; --muted: #5c5973; --line: #dcdae6; --band: #e8e6f0;
+  --accent: #5b2d8c; --good: #13795b; --warn: #a3600b;
+  --studio: #0d0c16; --studio-line: #2a2840; --led-ink: #06130e;
+  --green: #22d39b; --blue: #36a9ee; --gold: #f2c230; --tag: #7b3fa0;
+  --display: "Montserrat", "Arial Black", Arial, sans-serif;
+  --body: "Source Sans 3", "Segoe UI", Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #111019; --surface: #191825; --ink: #e9e7f2; --muted: #a29fb8; --line: #2c2a3d; --band: #211f2e;
+  --accent: #c7a4ef; --good: #5fd3a8; --warn: #f0b35a; --studio: #08070f; --studio-line: #2f2c46; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #111019; --surface: #191825; --ink: #e9e7f2; --muted: #a29fb8; --line: #2c2a3d; --band: #211f2e;
+  --accent: #c7a4ef; --good: #5fd3a8; --warn: #f0b35a; --studio: #08070f; --studio-line: #2f2c46; color-scheme: dark }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.5; }
+.wrap { max-width: 1100px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+header { background: var(--studio); color: #f4f2fb; }
+header .wrap { padding-block: 34px 26px; display: grid; gap: 10px; }
+main .wrap { padding-block: 28px 56px; display: grid; gap: 40px; }
+.eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+header .eyebrow { color: #b9b4d6; }
+h1 { font-family: var(--display); font-weight: 900; font-size: clamp(34px, 6vw, 56px); line-height: 1.02; margin: 0; letter-spacing: -.01em; text-wrap: balance; }
+h1 em { font-style: normal; color: var(--green); }
+h2 { font-family: var(--display); font-weight: 800; font-size: 26px; line-height: 1.15; margin: 0; color: var(--accent); text-wrap: balance; }
+h3 { font-family: var(--display); font-weight: 800; font-size: 21px; line-height: 1.2; margin: 2px 0 0; text-wrap: balance; }
+p { margin: 0; max-width: 74ch; }
+.lead { color: var(--muted); }
+header .lead { color: #cfcbe6; }
+section { display: grid; gap: 12px; min-width: 0; }
+.counts { display: flex; flex-wrap: wrap; gap: 28px; margin-top: 8px; }
+.count { display: grid; }
+.count b { font-family: var(--display); font-weight: 900; font-size: 36px; line-height: 1; color: var(--green); font-variant-numeric: tabular-nums; }
+.count span { font-size: 13px; color: #b9b4d6; }
+.tbl { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 4px; min-width: 0; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; }
+th { text-align: left; font-family: var(--mono); font-size: 11px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding: 9px 12px; border-bottom: 1px solid var(--line); white-space: nowrap; background: var(--band); }
+td { padding: 8px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+tr:last-child td { border-bottom: 0; }
+td.num { font-variant-numeric: tabular-nums; color: var(--muted); }
+td.ans { font-weight: 700; }
+small { font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
+small.clue { font-weight: 600; color: var(--accent); }
+code { font-family: var(--mono); font-size: 13px; background: var(--band); padding: 1px 6px; border-radius: 3px; overflow-wrap: anywhere; }
+ol, ul { margin: 0; padding-left: 22px; display: grid; gap: 6px; max-width: 78ch; }
+a { color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ok { color: var(--good); font-weight: 700; white-space: nowrap; }
+.todo { color: var(--warn); font-weight: 700; white-space: nowrap; }
+.list { display: grid; gap: 10px; min-width: 0; padding-top: 14px; border-top: 3px solid var(--line); }
+.lhead { display: grid; gap: 2px; }
+.split { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 16px; align-items: start; }
+@media (max-width: 860px) { .split { grid-template-columns: minmax(0, 1fr); } }
+.tower { margin: 0; background: var(--studio); border: 1px solid var(--studio-line); border-radius: 6px; padding: 14px 12px 12px; display: grid; gap: 8px; min-width: 0; }
+.tower .stack { display: grid; gap: 3px; justify-items: center; }
+.tower .bar { display: flex; align-items: center; justify-content: center; gap: 4px; min-height: 26px; padding: 2px 4px; border-radius: 2px; background: var(--led); color: var(--led-ink); text-align: center; max-width: 100%; }
+.tower .slot { font-family: var(--mono); font-size: 9px; opacity: .55; }
+.tower .txt { font-family: var(--display); font-weight: 800; font-size: 11px; line-height: 1.1; overflow-wrap: anywhere; min-width: 0; }
+.tower figcaption { font-family: var(--display); font-weight: 800; font-size: 11.5px; line-height: 1.25; text-align: center; color: var(--led-ink); background: var(--led); border-radius: 999px; padding: 6px 12px; }
+.tower .tcat { justify-self: center; font-family: var(--display); font-weight: 900; font-size: 15px; color: #f4f2fb; border: 2px solid var(--led); border-radius: 4px; padding: 3px 12px; }
+.tower.green { --led: var(--green); }
+.tower.blue { --led: var(--blue); }
+.tower.gold { --led: var(--gold); }
+.srcs { font-size: 14px; }
+.key { display: flex; flex-wrap: wrap; gap: 14px; font-size: 14px; color: var(--muted); }
+.key span::before { content: ""; display: inline-block; width: 12px; height: 12px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; background: var(--c); }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto; } }
+</style>
+
+<header><div class="wrap">
+  <div class="eyebrow">Game Show Projects &middot; Project report &middot; November 17, 2026</div>
+  <h1>Tenable <em>Game 3</em> Report</h1>
+  <p class="lead">Game 3 for Aubrey's TENABLE-2025 kit: five lists, a two-choice Final, and a host sheet, built to the Game 0 standard and fact-checked for Brownsville Gamer viewers.</p>
+  <div class="counts">
+    <div class="count"><b>7</b><span>lists</span></div>
+    <div class="count"><b>70</b><span>answers, all sourced</span></div>
+    <div class="count"><b>6</b><span>kit files</span></div>
+    <div class="count"><b>25</b><span>source pages</span></div>
+    <div class="count"><b>0</b><span>check errors</span></div>
+  </div>
+</div></header>
+
+<main><div class="wrap">
+
+<section>
+  <h2>Summary</h2>
+  <p>Aubrey asked <code>/gameshows-tenable</code> for one more kit game: a general-knowledge mix, played by the kit's rules. Game 2 is already installed in the kit, so this is Game 3, the next free pack number. The lists lean into the Brownsville Gamer audience (video game heroes, Star Wars, the Heisman) and mix in science, civics, TV, and geography. Two are clue lists, like Game 0.</p>
+  <div class="tbl"><table>
+    <tr><th>Item</th><th>Where it is</th></tr>
+    <tr><td>Game files (6)</td><td><code>Desktop\Tenable Game Files\Game3\</code> <code>list1.txt</code> to <code>list5.txt</code> and <code>final.txt</code></td></tr>
+    <tr><td>Host sheet</td><td><code>Desktop\Tenable-style Game 3 Host Sheet.pdf</code> (12 pages, one page per list)</td></tr>
+    <tr><td>Copy sheet for Google Docs</td><td><code>Desktop\Tenable-style Game 3 Questions - Copy for Google Docs.txt</code></td></tr>
+    <tr><td>Programming guide</td><td><code>~/.claude/skills/gameshows-tenable/references/builder-guide.md</code></td></tr>
+    <tr><td>Pack tool</td><td><code>~/.claude/skills/gameshows-tenable/scripts/tenable_pack.py</code></td></tr>
+    <tr><td>Show research</td><td><code>~/.claude/skills/gameshows-tenable/references/show-bible.md</code></td></tr>
+  </table></div>
+  <div class="tbl"><table>
+    <tr><th>File</th><th>Round</th><th>Subject</th><th>Topic on screen</th><th>Type</th></tr><tr><td><code>list1.txt</code></td><td>Round 1</td><td>TV</td><td><a href="#list1">The First 10 Winners of "American Idol"</a></td><td>First 10</td></tr><tr><td><code>list2.txt</code></td><td>Round 2</td><td>Video Games</td><td><a href="#list2">10 Video Game Series by Their Heroes</a></td><td>Clue list</td></tr><tr><td><code>list3.txt</code></td><td>Round 3</td><td>Science</td><td><a href="#list3">The 10 Minerals on the Mohs Hardness Scale</a></td><td>Exact-ten set</td></tr><tr><td><code>list4.txt</code></td><td>Round 4</td><td>History</td><td><a href="#list4">10 Presidents by Their Vice Presidents</a></td><td>Clue list</td></tr><tr><td><code>list5.txt</code></td><td>Captain's List</td><td>Sports</td><td><a href="#list5">The 10 Heisman Trophy Winners from 2016 to 2025</a></td><td>Exact-ten set</td></tr><tr><td><code>final.txt (A)</code></td><td>Final: Choice A</td><td>Geography</td><td><a href="#final-a">The 10 Largest U.S. Cities in the 2020 Census</a><br><small>Category: Big Cities</small></td><td>Top 10 ranking</td></tr><tr><td><code>final.txt (B)</code></td><td>Final: Choice B</td><td>Movies</td><td><a href="#final-b">The First 10 Live-Action "Star Wars" Movies</a><br><small>Category: Star Wars</small></td><td>First 10</td></tr>
+  </table></div>
+</section>
+
+<section>
+  <h2>Install</h2>
+  <ol>
+    <li>Copy the <code>Game3</code> folder from <code>Desktop\Tenable Game Files</code> into the kit's <code>TENABLE-2025\Games</code> folder, next to <code>Game0</code> through <code>Game2</code>.</li>
+    <li>Open Tenable-Game-1920 and Tenable-CPanel. Move the game screen to the second display (1920x1080) and press Ctrl-F.</li>
+    <li>Type the captain and four players, type <code>3</code> in Game Pack, and click <code>$</code>.</li>
+    <li>Before going live, load each list once (the Q counter, then Captain's List and Final List) to see the towers on the game screen.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>Testing</h2>
+  <div class="tbl"><table>
+    <tr><th>Check</th><th>Result</th><th>Detail</th></tr>
+    <tr><td>Rebuild Game 0</td><td class="ok">Pass</td><td>The pack tool rebuilt <code>list1</code>, <code>list3</code>, <code>list4</code>, <code>list5</code>, and <code>final.txt</code> byte for byte, escapes and line breaks included. <code>list2.txt</code> uses an older hand-made layout (topic last) and reads back the same.</td></tr>
+    <tr><td>Loader read</td><td class="ok">Pass</td><td>A copy of the kit's loader, written from its code, read all six Game 3 files and returned every topic, clue, and answer unchanged. This is a simulation, not the panel itself.</td></tr>
+    <tr><td>Game 3 against the standard</td><td class="ok">Pass</td><td>0 errors and 0 warnings: 7 lists of exactly 10, no box over 2 lines, every glyph in the kit's font, topics unsqueezed, one subject per list, no topic from Game 0, Game 2, or the October 31 set, no answer given away in the read-aloud text, and a fact and source for every answer.</td></tr>
+    <tr><td>Tower fit</td><td class="ok">Pass</td><td>Every box was measured with the kit's own font widths against its bar. Four long answers in the narrow top slots were broken into two lines, as the checker suggested. Tightest answer: George H. W. Bush in slot 2 of list4.txt, at 75% width. Tightest clue: Kamala Harris in slot 1, at 68%. Game 0 goes down to 64% for answers and 45% for clues.</td></tr>
+    <tr><td>Final categories</td><td class="ok">Pass</td><td>"Big Cities" and "Star Wars" sit on one line at full height (75% and 73% width). On two lines they'd shrink to half height. Game 0's tightest category is 67% width.</td></tr>
+    <tr><td>Kit untouched</td><td class="ok">Pass</td><td>Game 3 was written only to <code>Desktop\Tenable Game Files</code>. The kit's <code>Games</code> folder is unchanged.</td></tr>
+    <tr><td>Read back from disk</td><td class="ok">Pass</td><td>All six Desktop files match the plan byte for byte. This page was built only after that check passed.</td></tr>
+    <tr><td>Host sheet</td><td class="ok">Pass</td><td>12 pages, with each list on a single page. The video game list first ran onto a second page, so its notes were trimmed. The copy sheet is UTF-8 with a byte-order mark and Windows line breaks.</td></tr>
+    <tr><td>Fact-check</td><td class="ok">Pass</td><td>Every answer has a fact and a source. Checked online during the build: the 2025 Heisman winner and the 2016-2024 winners, the 2020 Census populations for ranks 1 to 12, the Mohs minerals, the Star Wars release order and the Ewok TV movie's U.S. airing, and the American Idol winners by season. The Idol season table came through a page summary, and separate search results confirmed seasons 1, 4, 5, 10, and 11. The video game heroes and the vice presidents are standard reference facts, cited to Wikipedia.</td></tr>
+    <tr><td>Game 1, Game 2, and GameX</td><td class="todo">Not opened</td><td>Only Game 0 was read (Aubrey's rule). Game 2's topics were compared from its build file, and the October 31 list bank's from its data, so none repeat.</td></tr>
+    <tr><td>The real Builder</td><td class="todo">Not run</td><td>Game 3 wasn't typed into Tenable-Builder.exe. The format comes from the Builder's code, which writes the same layout.</td></tr>
+    <tr><td>Live game</td><td class="todo">Not run</td><td>No pack built here is known to have run on the game screen yet. Game 2 is in the kit's folder, but whether it has been played isn't known.</td></tr>
+  </table></div>
+</section>
+
+<section>
+  <h2>How the show works</h2>
+  <p>Tenable was an ITV daytime quiz hosted by Warwick Davis, from 14 November 2016 to 30 August 2024. One team of five friends, family, or colleagues plays against lists of ten.</p>
+  <div class="tbl"><table>
+    <tr><th>Stage</th><th>How it plays</th></tr>
+    <tr><td>Rounds 1-4</td><td>The captain sends one teammate to each list. The player names items one at a time, and each answer is checked by the tower lighting from the bottom up. One Life covers a mistake; a second ends the round. Five right qualifies the player for the Final and banks 1,000; each further answer climbs the ladder to 25,000 for all ten, with a stick-or-play-on choice after each.</td></tr>
+    <tr><td>Lifelines</td><td>3 Nominates per team (ask a teammate) and an Overrule per round (the captain swaps the answer), both until the fifth right answer.</td></tr>
+    <tr><td>Captain's List</td><td>The captain can't be eliminated and can spend right answers to rescue knocked-out teammates, each one lowering the ladder.</td></tr>
+    <tr><td>The Final</td><td>The team picks one of two categories. Players answer one at a time, captain first; a wrong answer knocks that player out. Ten right wins the whole prize fund (up to 125,000); anything less wins nothing.</td></tr>
+  </table></div>
+  <h3>Show and kit</h3>
+  <p>Aubrey chose the kit's rules. Where the two differ, the kit wins.</p>
+  <div class="tbl"><table>
+    <tr><th>Item</th><th>Real show</th><th>Aubrey's kit</th></tr>
+    <tr><td>Money</td><td>£1,000 to £25,000 per round, up to £125,000</td><td>The same numbers with any currency symbol; Aubrey plays in dollars</td></tr>
+    <tr><td>Overrule on a wrong answer</td><td>If the captain's answer is also wrong, it's one mistake; the rest isn't documented</td><td>The player's wrong answer costs nothing; the captain's answer is then checked as normal</td></tr>
+    <tr><td>Overrule on a right answer</td><td>Shown, no credit</td><td>Same</td></tr>
+    <tr><td>Captain's rescues</td><td>After any money answer, one ladder step each</td><td>From the 5th right answer, before any cash; each removes the top value, down to $2,500 for four rescues</td></tr>
+    <tr><td>Captain's two mistakes</td><td>No money, rescued teammates stay out</td><td>Same</td></tr>
+    <tr><td>Final order</td><td>Captain first, then the order of Rounds 1-4</td><td>Same</td></tr>
+    <tr><td>Nothing banked</td><td>A 500 Final, captain alone</td><td>Not covered; the prize fund starts at zero</td></tr>
+    <tr><td>Repeated answer</td><td>Not documented</td><td>Free retry (Aubrey's house rule)</td></tr>
+  </table></div>
+</section>
+
+<section>
+  <h2>What's in Game 3</h2>
+  <p>Each tower below is drawn to the kit's bar widths, in the kit's colors for that part of the game. The answers show in tower order, slot 1 at the top. On the game screen they stay hidden (or show their clues) until a player names them.</p>
+  <div class="key"><span style="--c: var(--green)">Players' lists (green)</span><span style="--c: var(--blue)">Captain's List (blue)</span><span style="--c: var(--gold)">Final (gold)</span></div>
+  <article class="list" id="list1">
+    <div class="lhead"><span class="eyebrow">list1.txt &middot; Round 1 &middot; TV &middot; First 10</span>
+      <h3>The First 10 Winners of "American Idol"</h3></div>
+    
+    <p><b>Read aloud:</b> Name the first 10 winners of American Idol.</p>
+    <p class="lead"><b>Rules:</b> Winners only. Runners-up and other finalists don't count. The winners of seasons 1 to 10, which ended from 2002 to 2011. Checked against Britannica and Wikipedia on November 17, 2026. Answers can come in any order.</p>
+    <div class="split">
+      <figure class="tower green" aria-label="Tower for The First 10 Winners of "American Idol""><div class="stack"><div class="bar" style="width:19.7%"><span class="slot">1</span><span class="txt">Kelly Clarkson</span></div><div class="bar" style="width:29.5%"><span class="slot">2</span><span class="txt">Ruben Studdard</span></div><div class="bar" style="width:39.4%"><span class="slot">3</span><span class="txt">Fantasia Barrino</span></div><div class="bar" style="width:48.7%"><span class="slot">4</span><span class="txt">Carrie Underwood</span></div><div class="bar" style="width:58.0%"><span class="slot">5</span><span class="txt">Taylor Hicks</span></div><div class="bar" style="width:65.8%"><span class="slot">6</span><span class="txt">Jordin Sparks</span></div><div class="bar" style="width:73.6%"><span class="slot">7</span><span class="txt">David Cook</span></div><div class="bar" style="width:83.4%"><span class="slot">8</span><span class="txt">Kris Allen</span></div><div class="bar" style="width:91.2%"><span class="slot">9</span><span class="txt">Lee DeWyze</span></div><div class="bar" style="width:100.0%"><span class="slot">10</span><span class="txt">Scotty McCreery</span></div></div><figcaption>The First 10 Winners of "American Idol"</figcaption></figure>
+      <div class="tbl"><table>
+        <tr><th>Slot</th><th>Answer</th><th>Also accept</th><th>Host's fact and source</th></tr><tr><td class="num">1</td><td class="ans">Kelly Clarkson</td><td>&ndash;</td><td>Season 1, 2002. Runner-up: Justin Guarini.<br><small><a href="https://www.britannica.com/topic/American-Idol-winners-2229597">britannica.com: American-Idol-winners-2229597</a></small></td></tr><tr><td class="num">2</td><td class="ans">Ruben Studdard</td><td>&ndash;</td><td>Season 2, 2003. He edged Clay Aiken.<br><small><a href="https://en.wikipedia.org/wiki/American_Idol">en.wikipedia.org: American Idol</a></small></td></tr><tr><td class="num">3</td><td class="ans">Fantasia Barrino</td><td>Fantasia, Fantasia Taylor</td><td>Season 3, 2004.<br><small><a href="https://en.wikipedia.org/wiki/American_Idol">en.wikipedia.org: American Idol</a></small></td></tr><tr><td class="num">4</td><td class="ans">Carrie Underwood</td><td>&ndash;</td><td>Season 4, 2005.<br><small><a href="https://www.britannica.com/topic/American-Idol-winners-2229597">britannica.com: American-Idol-winners-2229597</a></small></td></tr><tr><td class="num">5</td><td class="ans">Taylor Hicks</td><td>&ndash;</td><td>Season 5, 2006. Runner-up: Katharine McPhee.<br><small><a href="https://en.wikipedia.org/wiki/American_Idol">en.wikipedia.org: American Idol</a></small></td></tr><tr><td class="num">6</td><td class="ans">Jordin Sparks</td><td>&ndash;</td><td>Season 6, 2007.<br><small><a href="https://en.wikipedia.org/wiki/American_Idol">en.wikipedia.org: American Idol</a></small></td></tr><tr><td class="num">7</td><td class="ans">David Cook</td><td>&ndash;</td><td>Season 7, 2008. Runner-up: David Archuleta.<br><small><a href="https://en.wikipedia.org/wiki/American_Idol">en.wikipedia.org: American Idol</a></small></td></tr><tr><td class="num">8</td><td class="ans">Kris Allen</td><td>&ndash;</td><td>Season 8, 2009. Runner-up: Adam Lambert.<br><small><a href="https://en.wikipedia.org/wiki/American_Idol">en.wikipedia.org: American Idol</a></small></td></tr><tr><td class="num">9</td><td class="ans">Lee DeWyze</td><td>&ndash;</td><td>Season 9, 2010. Runner-up: Crystal Bowersox.<br><small><a href="https://en.wikipedia.org/wiki/American_Idol">en.wikipedia.org: American Idol</a></small></td></tr><tr><td class="num">10</td><td class="ans">Scotty McCreery</td><td>&ndash;</td><td>Season 10, 2011.<br><small><a href="https://en.wikipedia.org/wiki/American_Idol">en.wikipedia.org: American Idol</a>, <a href="https://www.goodmorningamerica.com/culture/story/won-american-idol-full-list-winners-runners-83063673">goodmorningamerica.com: won-american-idol-full-list-winners-runners-83063673</a></small></td></tr>
+      </table></div>
+    </div>
+    <p><b>Rulings:</b> Last names count. A first name alone gets one "full name, please," no penalty, except Fantasia, who records under her first name. Fantasia Barrino's married name (Fantasia Taylor) counts.</p>
+    <p><b>Watch for:</b> Runners-up who didn't win: Clay Aiken, Katharine McPhee, David Archuleta, Adam Lambert, Justin Guarini, Crystal Bowersox, Lauren Alaina. Also not winners: Chris Daughtry and Jennifer Hudson. Phillip Phillips won season 11, one too late.</p>
+    <ul class="srcs"><li><a href="https://www.britannica.com/topic/American-Idol-winners-2229597">Britannica: American Idol winners</a></li><li><a href="https://en.wikipedia.org/wiki/American_Idol">Wikipedia: American Idol (season results)</a></li><li><a href="https://www.goodmorningamerica.com/culture/story/won-american-idol-full-list-winners-runners-83063673">Good Morning America: every winner and runner-up</a></li></ul>
+  </article>
+  <article class="list" id="list2">
+    <div class="lhead"><span class="eyebrow">list2.txt &middot; Round 2 &middot; Video Games &middot; Clue list</span>
+      <h3>10 Video Game Series by Their Heroes</h3></div>
+    
+    <p><b>Read aloud:</b> The tower shows 10 video game heroes. Name the game series each one stars in.</p>
+    <p class="lead"><b>Rules:</b> Name the series where the character is the main hero. The series name or any one game from it counts. Checked against each character's Wikipedia article on November 17, 2026. Answers can come in any order.</p>
+    <div class="split">
+      <figure class="tower green" aria-label="Tower for 10 Video Game Series by Their Heroes"><div class="stack"><div class="bar" style="width:19.7%"><span class="slot">1</span><span class="txt">Final Fantasy</span></div><div class="bar" style="width:29.5%"><span class="slot">2</span><span class="txt">Gears of War</span></div><div class="bar" style="width:39.4%"><span class="slot">3</span><span class="txt">God of War</span></div><div class="bar" style="width:48.7%"><span class="slot">4</span><span class="txt">Halo</span></div><div class="bar" style="width:58.0%"><span class="slot">5</span><span class="txt">The Legend of Zelda</span></div><div class="bar" style="width:65.8%"><span class="slot">6</span><span class="txt">Metal Gear</span></div><div class="bar" style="width:73.6%"><span class="slot">7</span><span class="txt">Metroid</span></div><div class="bar" style="width:83.4%"><span class="slot">8</span><span class="txt">Tomb Raider</span></div><div class="bar" style="width:91.2%"><span class="slot">9</span><span class="txt">Uncharted</span></div><div class="bar" style="width:100.0%"><span class="slot">10</span><span class="txt">The Witcher</span></div></div><figcaption>10 Video Game Series by Their Heroes</figcaption></figure>
+      <div class="tbl"><table>
+        <tr><th>Slot</th><th>Clue, then answer</th><th>Also accept</th><th>Host's fact and source</th></tr><tr><td class="num">1</td><td class="ans"><small class="clue">Cloud Strife</small><br>Final Fantasy</td><td>&ndash;</td><td>Final Fantasy VII (1997) and its remakes.<br><small><a href="https://en.wikipedia.org/wiki/Cloud_Strife">en.wikipedia.org: Cloud Strife</a></small></td></tr><tr><td class="num">2</td><td class="ans"><small class="clue">Marcus Fenix</small><br>Gears of War</td><td>Gears</td><td>Xbox shooter series, since 2006.<br><small><a href="https://en.wikipedia.org/wiki/Marcus_Fenix">en.wikipedia.org: Marcus Fenix</a></small></td></tr><tr><td class="num">3</td><td class="ans"><small class="clue">Kratos</small><br>God of War</td><td>&ndash;</td><td>The Ghost of Sparta, since 2005.<br><small><a href="https://en.wikipedia.org/wiki/Kratos_(God_of_War)">en.wikipedia.org: Kratos (God of War)</a></small></td></tr><tr><td class="num">4</td><td class="ans"><small class="clue">Master Chief</small><br>Halo</td><td>&ndash;</td><td>John-117, since Halo: Combat Evolved (2001).<br><small><a href="https://en.wikipedia.org/wiki/Master_Chief_(Halo)">en.wikipedia.org: Master Chief (Halo)</a></small></td></tr><tr><td class="num">5</td><td class="ans"><small class="clue">Link</small><br>The Legend of Zelda</td><td>Zelda</td><td>Since 1986. Zelda is the princess.<br><small><a href="https://en.wikipedia.org/wiki/Link_(The_Legend_of_Zelda)">en.wikipedia.org: Link (The Legend of Zelda)</a></small></td></tr><tr><td class="num">6</td><td class="ans"><small class="clue">Solid Snake</small><br>Metal Gear</td><td>&ndash;</td><td>Hideo Kojima's stealth series, since 1987.<br><small><a href="https://en.wikipedia.org/wiki/Solid_Snake">en.wikipedia.org: Solid Snake</a></small></td></tr><tr><td class="num">7</td><td class="ans"><small class="clue">Samus Aran</small><br>Metroid</td><td>&ndash;</td><td>Nintendo's bounty hunter, since 1986.<br><small><a href="https://en.wikipedia.org/wiki/Samus_Aran">en.wikipedia.org: Samus Aran</a></small></td></tr><tr><td class="num">8</td><td class="ans"><small class="clue">Lara Croft</small><br>Tomb Raider</td><td>&ndash;</td><td>The adventurer-archaeologist, since 1996.<br><small><a href="https://en.wikipedia.org/wiki/Lara_Croft">en.wikipedia.org: Lara Croft</a></small></td></tr><tr><td class="num">9</td><td class="ans"><small class="clue">Nathan Drake</small><br>Uncharted</td><td>&ndash;</td><td>Naughty Dog's treasure hunter, since 2007.<br><small><a href="https://en.wikipedia.org/wiki/Nathan_Drake">en.wikipedia.org: Nathan Drake</a></small></td></tr><tr><td class="num">10</td><td class="ans"><small class="clue">Geralt of Rivia</small><br>The Witcher</td><td>&ndash;</td><td>From Andrzej Sapkowski's books.<br><small><a href="https://en.wikipedia.org/wiki/Geralt_of_Rivia">en.wikipedia.org: Geralt of Rivia</a></small></td></tr>
+      </table></div>
+    </div>
+    <p><b>Rulings:</b> Any one game's title counts (Halo 3, Ocarina of Time, Metal Gear Solid). "Zelda" counts. Super Smash Bros. or Kingdom Hearts gets one "which series?", no penalty.</p>
+    <p><b>Watch for:</b> Super Smash Bros., Kingdom Hearts (Cloud), Halo for Marcus Fenix, Assassin's Creed, Call of Duty.</p>
+    <ul class="srcs"><li><a href="https://en.wikipedia.org/wiki/Cloud_Strife">Wikipedia: Cloud Strife</a></li><li><a href="https://en.wikipedia.org/wiki/Marcus_Fenix">Wikipedia: Marcus Fenix</a></li><li><a href="https://en.wikipedia.org/wiki/Kratos_(God_of_War)">Wikipedia: Kratos (God of War)</a></li><li><a href="https://en.wikipedia.org/wiki/Master_Chief_(Halo)">Wikipedia: Master Chief (Halo)</a></li><li><a href="https://en.wikipedia.org/wiki/Link_(The_Legend_of_Zelda)">Wikipedia: Link (The Legend of Zelda)</a></li><li><a href="https://en.wikipedia.org/wiki/Solid_Snake">Wikipedia: Solid Snake</a></li><li><a href="https://en.wikipedia.org/wiki/Samus_Aran">Wikipedia: Samus Aran</a></li><li><a href="https://en.wikipedia.org/wiki/Lara_Croft">Wikipedia: Lara Croft</a></li><li><a href="https://en.wikipedia.org/wiki/Nathan_Drake">Wikipedia: Nathan Drake</a></li><li><a href="https://en.wikipedia.org/wiki/Geralt_of_Rivia">Wikipedia: Geralt of Rivia</a></li></ul>
+  </article>
+  <article class="list" id="list3">
+    <div class="lhead"><span class="eyebrow">list3.txt &middot; Round 3 &middot; Science &middot; Exact-ten set</span>
+      <h3>The 10 Minerals on the Mohs Hardness Scale</h3></div>
+    
+    <p><b>Read aloud:</b> Name the 10 minerals that make up the Mohs scale of hardness.</p>
+    <p class="lead"><b>Rules:</b> The ten reference minerals Friedrich Mohs chose in 1812, from softest to hardest. Gemstone names and rocks don't count. From Wikipedia and Geology.com, checked November 17, 2026. Answers can come in any order.</p>
+    <div class="split">
+      <figure class="tower green" aria-label="Tower for The 10 Minerals on the Mohs Hardness Scale"><div class="stack"><div class="bar" style="width:19.7%"><span class="slot">1</span><span class="txt">Talc</span></div><div class="bar" style="width:29.5%"><span class="slot">2</span><span class="txt">Gypsum</span></div><div class="bar" style="width:39.4%"><span class="slot">3</span><span class="txt">Calcite</span></div><div class="bar" style="width:48.7%"><span class="slot">4</span><span class="txt">Fluorite</span></div><div class="bar" style="width:58.0%"><span class="slot">5</span><span class="txt">Apatite</span></div><div class="bar" style="width:65.8%"><span class="slot">6</span><span class="txt">Orthoclase</span></div><div class="bar" style="width:73.6%"><span class="slot">7</span><span class="txt">Quartz</span></div><div class="bar" style="width:83.4%"><span class="slot">8</span><span class="txt">Topaz</span></div><div class="bar" style="width:91.2%"><span class="slot">9</span><span class="txt">Corundum</span></div><div class="bar" style="width:100.0%"><span class="slot">10</span><span class="txt">Diamond</span></div></div><figcaption>The 10 Minerals on the Mohs Hardness Scale</figcaption></figure>
+      <div class="tbl"><table>
+        <tr><th>Slot</th><th>Answer</th><th>Also accept</th><th>Host's fact and source</th></tr><tr><td class="num">1</td><td class="ans">Talc</td><td>&ndash;</td><td>Hardness 1. A fingernail scratches it.<br><small><a href="https://en.wikipedia.org/wiki/Mohs_scale">en.wikipedia.org: Mohs scale</a></small></td></tr><tr><td class="num">2</td><td class="ans">Gypsum</td><td>&ndash;</td><td>Hardness 2. Used in drywall and plaster.<br><small><a href="https://en.wikipedia.org/wiki/Mohs_scale">en.wikipedia.org: Mohs scale</a></small></td></tr><tr><td class="num">3</td><td class="ans">Calcite</td><td>&ndash;</td><td>Hardness 3. The main mineral in limestone and marble.<br><small><a href="https://en.wikipedia.org/wiki/Mohs_scale">en.wikipedia.org: Mohs scale</a></small></td></tr><tr><td class="num">4</td><td class="ans">Fluorite</td><td>&ndash;</td><td>Hardness 4.<br><small><a href="https://en.wikipedia.org/wiki/Mohs_scale">en.wikipedia.org: Mohs scale</a></small></td></tr><tr><td class="num">5</td><td class="ans">Apatite</td><td>&ndash;</td><td>Hardness 5. Tooth enamel is a form of apatite.<br><small><a href="https://en.wikipedia.org/wiki/Mohs_scale">en.wikipedia.org: Mohs scale</a></small></td></tr><tr><td class="num">6</td><td class="ans">Orthoclase</td><td>Orthoclase feldspar, Feldspar</td><td>Hardness 6.<br><small><a href="https://en.wikipedia.org/wiki/Mohs_scale">en.wikipedia.org: Mohs scale</a>, <a href="https://geology.com/minerals/mohs-hardness-scale.shtml">geology.com</a></small></td></tr><tr><td class="num">7</td><td class="ans">Quartz</td><td>&ndash;</td><td>Hardness 7.<br><small><a href="https://en.wikipedia.org/wiki/Mohs_scale">en.wikipedia.org: Mohs scale</a></small></td></tr><tr><td class="num">8</td><td class="ans">Topaz</td><td>&ndash;</td><td>Hardness 8.<br><small><a href="https://en.wikipedia.org/wiki/Mohs_scale">en.wikipedia.org: Mohs scale</a></small></td></tr><tr><td class="num">9</td><td class="ans">Corundum</td><td>&ndash;</td><td>Hardness 9. Rubies and sapphires are corundum.<br><small><a href="https://en.wikipedia.org/wiki/Mohs_scale">en.wikipedia.org: Mohs scale</a></small></td></tr><tr><td class="num">10</td><td class="ans">Diamond</td><td>&ndash;</td><td>Hardness 10, the hardest on the scale.<br><small><a href="https://en.wikipedia.org/wiki/Mohs_scale">en.wikipedia.org: Mohs scale</a></small></td></tr>
+      </table></div>
+    </div>
+    <p><b>Rulings:</b> Feldspar counts for orthoclase, since orthoclase is the feldspar on the scale. Ruby or sapphire gets one "name the mineral," no penalty (both are corundum). Emerald, granite, jade, and other gems or rocks are wrong.</p>
+    <p><b>Watch for:</b> Ruby and sapphire (corundum), emerald, granite, jade, obsidian, mica, graphite.</p>
+    <ul class="srcs"><li><a href="https://en.wikipedia.org/wiki/Mohs_scale">Wikipedia: Mohs scale</a></li><li><a href="https://geology.com/minerals/mohs-hardness-scale.shtml">Geology.com: Mohs hardness scale</a></li></ul>
+  </article>
+  <article class="list" id="list4">
+    <div class="lhead"><span class="eyebrow">list4.txt &middot; Round 4 &middot; History &middot; Clue list</span>
+      <h3>10 Presidents by Their Vice Presidents</h3></div>
+    
+    <p><b>Read aloud:</b> The tower shows 10 vice presidents. Name the president each one served under.</p>
+    <p class="lead"><b>Rules:</b> Each vice president on the board served under exactly one president. Checked against Wikipedia's list of vice presidents of the United States on November 17, 2026. Answers can come in any order.</p>
+    <div class="split">
+      <figure class="tower green" aria-label="Tower for 10 Presidents by Their Vice Presidents"><div class="stack"><div class="bar" style="width:19.7%"><span class="slot">1</span><span class="txt">Joe Biden</span></div><div class="bar" style="width:29.5%"><span class="slot">2</span><span class="txt">George H. W. Bush</span></div><div class="bar" style="width:39.4%"><span class="slot">3</span><span class="txt">George W. Bush</span></div><div class="bar" style="width:48.7%"><span class="slot">4</span><span class="txt">Jimmy Carter</span></div><div class="bar" style="width:58.0%"><span class="slot">5</span><span class="txt">Bill Clinton</span></div><div class="bar" style="width:65.8%"><span class="slot">6</span><span class="txt">Gerald Ford</span></div><div class="bar" style="width:73.6%"><span class="slot">7</span><span class="txt">Lyndon B. Johnson</span></div><div class="bar" style="width:83.4%"><span class="slot">8</span><span class="txt">Richard Nixon</span></div><div class="bar" style="width:91.2%"><span class="slot">9</span><span class="txt">Barack Obama</span></div><div class="bar" style="width:100.0%"><span class="slot">10</span><span class="txt">Donald Trump</span></div></div><figcaption>10 Presidents by Their Vice Presidents</figcaption></figure>
+      <div class="tbl"><table>
+        <tr><th>Slot</th><th>Clue, then answer</th><th>Also accept</th><th>Host's fact and source</th></tr><tr><td class="num">1</td><td class="ans"><small class="clue">Kamala Harris</small><br>Joe Biden</td><td>Biden</td><td>2021-2025.<br><small><a href="https://en.wikipedia.org/wiki/List_of_vice_presidents_of_the_United_States">en.wikipedia.org: List of vice presidents of the United States</a></small></td></tr><tr><td class="num">2</td><td class="ans"><small class="clue">Dan Quayle</small><br>George H. W. Bush</td><td>George Bush (the father), Bush 41</td><td>1989-1993.<br><small><a href="https://en.wikipedia.org/wiki/List_of_vice_presidents_of_the_United_States">en.wikipedia.org: List of vice presidents of the United States</a></small></td></tr><tr><td class="num">3</td><td class="ans"><small class="clue">Dick Cheney</small><br>George W. Bush</td><td>Bush 43</td><td>2001-2009.<br><small><a href="https://en.wikipedia.org/wiki/List_of_vice_presidents_of_the_United_States">en.wikipedia.org: List of vice presidents of the United States</a></small></td></tr><tr><td class="num">4</td><td class="ans"><small class="clue">Walter Mondale</small><br>Jimmy Carter</td><td>Carter</td><td>1977-1981.<br><small><a href="https://en.wikipedia.org/wiki/List_of_vice_presidents_of_the_United_States">en.wikipedia.org: List of vice presidents of the United States</a></small></td></tr><tr><td class="num">5</td><td class="ans"><small class="clue">Al Gore</small><br>Bill Clinton</td><td>Clinton</td><td>1993-2001.<br><small><a href="https://en.wikipedia.org/wiki/List_of_vice_presidents_of_the_United_States">en.wikipedia.org: List of vice presidents of the United States</a></small></td></tr><tr><td class="num">6</td><td class="ans"><small class="clue">Nelson Rockefeller</small><br>Gerald Ford</td><td>Ford</td><td>1974-1977. Like Ford, he was appointed, not elected.<br><small><a href="https://en.wikipedia.org/wiki/List_of_vice_presidents_of_the_United_States">en.wikipedia.org: List of vice presidents of the United States</a></small></td></tr><tr><td class="num">7</td><td class="ans"><small class="clue">Hubert Humphrey</small><br>Lyndon B. Johnson</td><td>LBJ, Johnson</td><td>1965-1969.<br><small><a href="https://en.wikipedia.org/wiki/List_of_vice_presidents_of_the_United_States">en.wikipedia.org: List of vice presidents of the United States</a></small></td></tr><tr><td class="num">8</td><td class="ans"><small class="clue">Spiro Agnew</small><br>Richard Nixon</td><td>Nixon</td><td>1969-1973. He resigned, and Ford replaced him.<br><small><a href="https://en.wikipedia.org/wiki/List_of_vice_presidents_of_the_United_States">en.wikipedia.org: List of vice presidents of the United States</a></small></td></tr><tr><td class="num">9</td><td class="ans"><small class="clue">Joe Biden</small><br>Barack Obama</td><td>Obama</td><td>2009-2017. Biden is also an answer on this list.<br><small><a href="https://en.wikipedia.org/wiki/List_of_vice_presidents_of_the_United_States">en.wikipedia.org: List of vice presidents of the United States</a></small></td></tr><tr><td class="num">10</td><td class="ans"><small class="clue">Mike Pence</small><br>Donald Trump</td><td>Trump</td><td>2017-2021, Trump's first term.<br><small><a href="https://en.wikipedia.org/wiki/List_of_vice_presidents_of_the_United_States">en.wikipedia.org: List of vice presidents of the United States</a></small></td></tr>
+      </table></div>
+    </div>
+    <p><b>Rulings:</b> Last names count. "Bush" alone gets one "which Bush?", no penalty. "Johnson" alone counts for Lyndon B. Johnson. Reagan is wrong for Quayle (Bush was Reagan's vice president, and Quayle was Bush's).</p>
+    <p><b>Watch for:</b> Ronald Reagan (for Quayle), John F. Kennedy (for Humphrey), Gerald Ford for Agnew (Ford was also Nixon's vice president, but Agnew's president is Nixon), and JD Vance, who isn't on the board.</p>
+    <ul class="srcs"><li><a href="https://en.wikipedia.org/wiki/List_of_vice_presidents_of_the_United_States">Wikipedia: List of vice presidents of the United States</a></li></ul>
+  </article>
+  <article class="list" id="list5">
+    <div class="lhead"><span class="eyebrow">list5.txt &middot; Captain's List &middot; Sports &middot; Exact-ten set</span>
+      <h3>The 10 Heisman Trophy Winners from 2016 to 2025</h3></div>
+    
+    <p><b>Read aloud:</b> Name the 10 players who won the Heisman Trophy from 2016 to 2025.</p>
+    <p class="lead"><b>Rules:</b> One winner per season, 2016 through 2025. Runners-up and finalists don't count. Checked against Sports Illustrated's full list of winners and CBS Sports' 2025 coverage on November 17, 2026. Answers can come in any order.</p>
+    <div class="split">
+      <figure class="tower blue" aria-label="Tower for The 10 Heisman Trophy Winners from 2016 to 2025"><div class="stack"><div class="bar" style="width:19.7%"><span class="slot">1</span><span class="txt">Lamar Jackson</span></div><div class="bar" style="width:29.5%"><span class="slot">2</span><span class="txt">Baker Mayfield</span></div><div class="bar" style="width:39.4%"><span class="slot">3</span><span class="txt">Kyler Murray</span></div><div class="bar" style="width:48.7%"><span class="slot">4</span><span class="txt">Joe Burrow</span></div><div class="bar" style="width:58.0%"><span class="slot">5</span><span class="txt">DeVonta Smith</span></div><div class="bar" style="width:65.8%"><span class="slot">6</span><span class="txt">Bryce Young</span></div><div class="bar" style="width:73.6%"><span class="slot">7</span><span class="txt">Caleb Williams</span></div><div class="bar" style="width:83.4%"><span class="slot">8</span><span class="txt">Jayden Daniels</span></div><div class="bar" style="width:91.2%"><span class="slot">9</span><span class="txt">Travis Hunter</span></div><div class="bar" style="width:100.0%"><span class="slot">10</span><span class="txt">Fernando Mendoza</span></div></div><figcaption>The 10 Heisman Trophy Winners from 2016 to 2025</figcaption></figure>
+      <div class="tbl"><table>
+        <tr><th>Slot</th><th>Answer</th><th>Also accept</th><th>Host's fact and source</th></tr><tr><td class="num">1</td><td class="ans">Lamar Jackson</td><td>&ndash;</td><td>2016, Louisville quarterback. The youngest winner at the time.<br><small><a href="https://www.si.com/college-football/full-list-of-heisman-trophy-winners">si.com: full-list-of-heisman-trophy-winners</a></small></td></tr><tr><td class="num">2</td><td class="ans">Baker Mayfield</td><td>&ndash;</td><td>2017, Oklahoma quarterback.<br><small><a href="https://www.si.com/college-football/full-list-of-heisman-trophy-winners">si.com: full-list-of-heisman-trophy-winners</a></small></td></tr><tr><td class="num">3</td><td class="ans">Kyler Murray</td><td>&ndash;</td><td>2018, Oklahoma quarterback. Back-to-back Sooners.<br><small><a href="https://www.si.com/college-football/full-list-of-heisman-trophy-winners">si.com: full-list-of-heisman-trophy-winners</a></small></td></tr><tr><td class="num">4</td><td class="ans">Joe Burrow</td><td>&ndash;</td><td>2019, LSU quarterback.<br><small><a href="https://www.si.com/college-football/full-list-of-heisman-trophy-winners">si.com: full-list-of-heisman-trophy-winners</a></small></td></tr><tr><td class="num">5</td><td class="ans">DeVonta Smith</td><td>&ndash;</td><td>2020, Alabama wide receiver. The first receiver to win since Desmond Howard in 1991.<br><small><a href="https://www.si.com/college-football/full-list-of-heisman-trophy-winners">si.com: full-list-of-heisman-trophy-winners</a></small></td></tr><tr><td class="num">6</td><td class="ans">Bryce Young</td><td>&ndash;</td><td>2021, Alabama quarterback.<br><small><a href="https://www.si.com/college-football/full-list-of-heisman-trophy-winners">si.com: full-list-of-heisman-trophy-winners</a></small></td></tr><tr><td class="num">7</td><td class="ans">Caleb Williams</td><td>&ndash;</td><td>2022, USC quarterback.<br><small><a href="https://www.si.com/college-football/full-list-of-heisman-trophy-winners">si.com: full-list-of-heisman-trophy-winners</a></small></td></tr><tr><td class="num">8</td><td class="ans">Jayden Daniels</td><td>&ndash;</td><td>2023, LSU quarterback.<br><small><a href="https://www.si.com/college-football/full-list-of-heisman-trophy-winners">si.com: full-list-of-heisman-trophy-winners</a></small></td></tr><tr><td class="num">9</td><td class="ans">Travis Hunter</td><td>&ndash;</td><td>2024, Colorado receiver and cornerback.<br><small><a href="https://www.si.com/college-football/full-list-of-heisman-trophy-winners">si.com: full-list-of-heisman-trophy-winners</a></small></td></tr><tr><td class="num">10</td><td class="ans">Fernando Mendoza</td><td>&ndash;</td><td>2025, Indiana quarterback. Indiana's first Heisman.<br><small><a href="https://www.cbssports.com/college-football/news/2025-heisman-trophy-winner-indiana-qb-fernando-mendoza">cbssports.com: 2025-heisman-trophy-winner-indiana-qb-fernando-mendoza</a></small></td></tr>
+      </table></div>
+    </div>
+    <p><b>Rulings:</b> Last names count; all ten are different. A school alone is wrong: name the player.</p>
+    <p><b>Watch for:</b> Derrick Henry (2015) and Johnny Manziel (2012) are too early. Never won: Tua Tagovailoa, Justin Fields, Bo Nix, Ashton Jeanty, Diego Pavia (2025 runner-up), Quinn Ewers, Arch Manning.</p>
+    <ul class="srcs"><li><a href="https://www.si.com/college-football/full-list-of-heisman-trophy-winners">Sports Illustrated: Full list of Heisman Trophy winners</a></li><li><a href="https://www.cbssports.com/college-football/news/2025-heisman-trophy-winner-indiana-qb-fernando-mendoza">CBS Sports: Fernando Mendoza wins the 2025 Heisman Trophy</a></li><li><a href="https://en.wikipedia.org/wiki/List_of_Heisman_Trophy_winners">Wikipedia: List of Heisman Trophy winners</a></li></ul>
+  </article>
+  <article class="list" id="final-a">
+    <div class="lhead"><span class="eyebrow">final.txt (A) &middot; Final: Choice A &middot; Geography &middot; Top 10 ranking</span>
+      <h3>The 10 Largest U.S. Cities in the 2020 Census</h3></div>
+    <p><b>Category on screen:</b> Big Cities. The team picks by category before the topic shows.</p>
+    <p><b>Read aloud:</b> Name the 10 largest cities in the United States, by population in the 2020 Census.</p>
+    <p class="lead"><b>Rules:</b> The city itself, not its metro area, as counted on April 1, 2020. From the Census Bureau's 2020 counts, as tabled by Wikipedia and The Jaxson, checked November 17, 2026. Answers can come in any order.</p>
+    <div class="split">
+      <figure class="tower gold" aria-label="Tower for The 10 Largest U.S. Cities in the 2020 Census"><div class="tcat">Big Cities</div><div class="stack"><div class="bar" style="width:19.7%"><span class="slot">1</span><span class="txt">New York</span></div><div class="bar" style="width:29.5%"><span class="slot">2</span><span class="txt">Los Angeles</span></div><div class="bar" style="width:39.4%"><span class="slot">3</span><span class="txt">Chicago</span></div><div class="bar" style="width:48.7%"><span class="slot">4</span><span class="txt">Houston</span></div><div class="bar" style="width:58.0%"><span class="slot">5</span><span class="txt">Phoenix</span></div><div class="bar" style="width:65.8%"><span class="slot">6</span><span class="txt">Philadelphia</span></div><div class="bar" style="width:73.6%"><span class="slot">7</span><span class="txt">San Antonio</span></div><div class="bar" style="width:83.4%"><span class="slot">8</span><span class="txt">San Diego</span></div><div class="bar" style="width:91.2%"><span class="slot">9</span><span class="txt">Dallas</span></div><div class="bar" style="width:100.0%"><span class="slot">10</span><span class="txt">San Jose</span></div></div><figcaption>The 10 Largest U.S. Cities in the 2020 Census</figcaption></figure>
+      <div class="tbl"><table>
+        <tr><th>Slot</th><th>Answer</th><th>Also accept</th><th>Host's fact and source</th></tr><tr><td class="num">1</td><td class="ans">New York</td><td>New York City, NYC</td><td>8,804,190.<br><small><a href="https://amp.newser.com/story/309803/2020-census-here-are-the-10-biggest-us-cities.html">amp.newser.com</a></small></td></tr><tr><td class="num">2</td><td class="ans">Los Angeles</td><td>LA</td><td>3,898,747.<br><small><a href="https://en.wikipedia.org/wiki/List_of_United_States_cities_by_population">en.wikipedia.org: List of United States cities by population</a></small></td></tr><tr><td class="num">3</td><td class="ans">Chicago</td><td>&ndash;</td><td>2,746,388.<br><small><a href="https://en.wikipedia.org/wiki/List_of_United_States_cities_by_population">en.wikipedia.org: List of United States cities by population</a></small></td></tr><tr><td class="num">4</td><td class="ans">Houston</td><td>&ndash;</td><td>2,304,580.<br><small><a href="https://en.wikipedia.org/wiki/List_of_United_States_cities_by_population">en.wikipedia.org: List of United States cities by population</a></small></td></tr><tr><td class="num">5</td><td class="ans">Phoenix</td><td>&ndash;</td><td>1,608,139.<br><small><a href="https://en.wikipedia.org/wiki/List_of_United_States_cities_by_population">en.wikipedia.org: List of United States cities by population</a></small></td></tr><tr><td class="num">6</td><td class="ans">Philadelphia</td><td>Philly</td><td>1,603,797.<br><small><a href="https://en.wikipedia.org/wiki/List_of_United_States_cities_by_population">en.wikipedia.org: List of United States cities by population</a></small></td></tr><tr><td class="num">7</td><td class="ans">San Antonio</td><td>&ndash;</td><td>1,434,625.<br><small><a href="https://www.thejaxsonmag.com/article/2020-census-data-released-how-does-jacksonville-rank/">thejaxsonmag.com: 2020-census-data-released-how-does-jacksonville-rank</a></small></td></tr><tr><td class="num">8</td><td class="ans">San Diego</td><td>&ndash;</td><td>1,386,932.<br><small><a href="https://www.thejaxsonmag.com/article/2020-census-data-released-how-does-jacksonville-rank/">thejaxsonmag.com: 2020-census-data-released-how-does-jacksonville-rank</a></small></td></tr><tr><td class="num">9</td><td class="ans">Dallas</td><td>&ndash;</td><td>1,304,379.<br><small><a href="https://www.thejaxsonmag.com/article/2020-census-data-released-how-does-jacksonville-rank/">thejaxsonmag.com: 2020-census-data-released-how-does-jacksonville-rank</a></small></td></tr><tr><td class="num">10</td><td class="ans">San Jose</td><td>&ndash;</td><td>1,013,240. Austin was next at 961,855.<br><small><a href="https://www.thejaxsonmag.com/article/2020-census-data-released-how-does-jacksonville-rank/">thejaxsonmag.com: 2020-census-data-released-how-does-jacksonville-rank</a></small></td></tr>
+      </table></div>
+    </div>
+    <p><b>Rulings:</b> NYC, New York City, and LA count. A metro or region name (the Bay Area, Dallas-Fort Worth, the Inland Empire) gets one "name the city," no penalty. A borough (Brooklyn, Queens) is wrong.</p>
+    <p><b>Watch for:</b> Austin (11th, 961,855) and Jacksonville (12th, 949,611) just miss. Also out: Fort Worth, Columbus, San Francisco, Washington, Boston, Atlanta, Miami, Detroit, Seattle.</p>
+    <ul class="srcs"><li><a href="https://en.wikipedia.org/wiki/List_of_United_States_cities_by_population">Wikipedia: List of United States cities by population</a></li><li><a href="https://www.thejaxsonmag.com/article/2020-census-data-released-how-does-jacksonville-rank/">The Jaxson: 2020 Census data, city rankings</a></li><li><a href="https://amp.newser.com/story/309803/2020-census-here-are-the-10-biggest-us-cities.html">Newser: 2020 Census, the 10 biggest U.S. cities</a></li></ul>
+  </article>
+  <article class="list" id="final-b">
+    <div class="lhead"><span class="eyebrow">final.txt (B) &middot; Final: Choice B &middot; Movies &middot; First 10</span>
+      <h3>The First 10 Live-Action "Star Wars" Movies</h3></div>
+    <p><b>Category on screen:</b> Star Wars. The team picks by category before the topic shows.</p>
+    <p><b>Read aloud:</b> Name the first 10 live-action Star Wars movies released in theaters.</p>
+    <p class="lead"><b>Rules:</b> Live-action feature films released in U.S. theaters, in release order. Animated films, TV movies, and TV series don't count. From StarWars.com and Wikipedia's list of Star Wars films, checked November 17, 2026. Answers can come in any order.</p>
+    <div class="split">
+      <figure class="tower gold" aria-label="Tower for The First 10 Live-Action "Star Wars" Movies"><div class="tcat">Star Wars</div><div class="stack"><div class="bar" style="width:19.7%"><span class="slot">1</span><span class="txt">A New Hope</span></div><div class="bar" style="width:29.5%"><span class="slot">2</span><span class="txt">The Empire Strikes Back</span></div><div class="bar" style="width:39.4%"><span class="slot">3</span><span class="txt">Return of the Jedi</span></div><div class="bar" style="width:48.7%"><span class="slot">4</span><span class="txt">The Phantom Menace</span></div><div class="bar" style="width:58.0%"><span class="slot">5</span><span class="txt">Attack of the Clones</span></div><div class="bar" style="width:65.8%"><span class="slot">6</span><span class="txt">Revenge of the Sith</span></div><div class="bar" style="width:73.6%"><span class="slot">7</span><span class="txt">The Force Awakens</span></div><div class="bar" style="width:83.4%"><span class="slot">8</span><span class="txt">Rogue One</span></div><div class="bar" style="width:91.2%"><span class="slot">9</span><span class="txt">The Last Jedi</span></div><div class="bar" style="width:100.0%"><span class="slot">10</span><span class="txt">Solo</span></div></div><figcaption>The First 10 Live-Action "Star Wars" Movies</figcaption></figure>
+      <div class="tbl"><table>
+        <tr><th>Slot</th><th>Answer</th><th>Also accept</th><th>Host's fact and source</th></tr><tr><td class="num">1</td><td class="ans">A New Hope</td><td>Star Wars (1977), Episode IV</td><td>1977. Released simply as Star Wars.<br><small><a href="https://en.wikipedia.org/wiki/List_of_Star_Wars_films">en.wikipedia.org: List of Star Wars films</a></small></td></tr><tr><td class="num">2</td><td class="ans">The Empire Strikes Back</td><td>Episode V</td><td>1980.<br><small><a href="https://en.wikipedia.org/wiki/List_of_Star_Wars_films">en.wikipedia.org: List of Star Wars films</a></small></td></tr><tr><td class="num">3</td><td class="ans">Return of the Jedi</td><td>Episode VI</td><td>1983.<br><small><a href="https://en.wikipedia.org/wiki/List_of_Star_Wars_films">en.wikipedia.org: List of Star Wars films</a></small></td></tr><tr><td class="num">4</td><td class="ans">The Phantom Menace</td><td>Episode I</td><td>1999.<br><small><a href="https://en.wikipedia.org/wiki/List_of_Star_Wars_films">en.wikipedia.org: List of Star Wars films</a></small></td></tr><tr><td class="num">5</td><td class="ans">Attack of the Clones</td><td>Episode II</td><td>2002.<br><small><a href="https://en.wikipedia.org/wiki/List_of_Star_Wars_films">en.wikipedia.org: List of Star Wars films</a></small></td></tr><tr><td class="num">6</td><td class="ans">Revenge of the Sith</td><td>Episode III</td><td>2005.<br><small><a href="https://en.wikipedia.org/wiki/List_of_Star_Wars_films">en.wikipedia.org: List of Star Wars films</a></small></td></tr><tr><td class="num">7</td><td class="ans">The Force Awakens</td><td>Episode VII</td><td>2015.<br><small><a href="https://en.wikipedia.org/wiki/List_of_Star_Wars_films">en.wikipedia.org: List of Star Wars films</a></small></td></tr><tr><td class="num">8</td><td class="ans">Rogue One</td><td>Rogue One: A Star Wars Story</td><td>2016. The first spin-off film.<br><small><a href="https://en.wikipedia.org/wiki/List_of_Star_Wars_films">en.wikipedia.org: List of Star Wars films</a></small></td></tr><tr><td class="num">9</td><td class="ans">The Last Jedi</td><td>Episode VIII</td><td>2017.<br><small><a href="https://en.wikipedia.org/wiki/List_of_Star_Wars_films">en.wikipedia.org: List of Star Wars films</a></small></td></tr><tr><td class="num">10</td><td class="ans">Solo</td><td>Solo: A Star Wars Story</td><td>May 25, 2018.<br><small><a href="https://en.wikipedia.org/wiki/List_of_Star_Wars_films">en.wikipedia.org: List of Star Wars films</a>, <a href="https://www.starwars.com/news/star-wars-movies-and-series-guide">starwars.com: star-wars-movies-and-series-guide</a></small></td></tr>
+      </table></div>
+    </div>
+    <p><b>Rulings:</b> The subtitle alone counts, and so does the episode number ("Episode V"). "Star Wars" or "the original" counts for the 1977 film. "Empire" and "Jedi" alone count only if it's clear which film the player means; ask once, no penalty.</p>
+    <p><b>Watch for:</b> The Rise of Skywalker (2019) is the 11th. The Clone Wars (2008) is animated. The Ewok TV movies aired on ABC in the U.S. The Mandalorian and Grogu (2026) is far too late. Andor, The Mandalorian, and the other series are TV.</p>
+    <ul class="srcs"><li><a href="https://www.starwars.com/news/star-wars-movies-and-series-guide">StarWars.com: Star Wars movies and series guide</a></li><li><a href="https://en.wikipedia.org/wiki/List_of_Star_Wars_films">Wikipedia: List of Star Wars films</a></li><li><a href="https://en.wikipedia.org/wiki/Caravan_of_Courage:_An_Ewok_Adventure">Wikipedia: Caravan of Courage: An Ewok Adventure (ABC TV movie)</a></li></ul>
+  </article>
+</section>
+
+<section>
+  <h2>House rules and simplifications</h2>
+  <ul>
+    <li><b>The kit's rules govern play</b> (Aubrey, November 12, 2026). Where the kit differs from the show, the kit wins.</li>
+    <li><b>A repeated answer gets a free retry</b>, no penalty (Aubrey, November 12, 2026).</li>
+    <li><b>Ask once for more, no penalty,</b> when an answer is on the right track but not specific enough (a film title, a band, "hurdles"). This is Clyde's default for the host sheet; Aubrey can change it.</li>
+    <li><b>Game 0 is the model.</b> Title Case, ordered lists in order, unordered sets alphabetical (ignoring "The"), the numbers 1 to 10 as clues on plain lists, and line breaks for long text in the narrow top slots. Only Game 0 was opened.</li>
+    <li><b>Topics are Clyde's picks:</b> a general-knowledge mix for Brownsville Gamer viewers, one subject per list, with two clue lists like Game 0. Nothing repeats Game 0, Game 2, or the October 31 set.</li>
+    <li><b>Lists are pinned to fixed dates</b> so they don't go stale: the Heisman list runs 2016 to 2025, so the 2026 award won't change it, and the cities use the 2020 Census count, not yearly estimates. San Jose has shrunk since the count (a 2022 estimate put it at 971,233, below Austin's 2020 count), which is why the rule names the census.</li>
+    <li><b>Left out on purpose.</b> Mario isn't on the video game list, because his series is named after him. The vice presidents list skips anyone who served under two presidents, so every clue has one answer.</li>
+    <li><b>The Final's traps are fair but real.</b> The Rise of Skywalker (the 11th Star Wars film) and Austin (the 11th-largest city) sit just outside the lists, the way Tenable sets its traps.</li>
+    <li><b>Not in the kit:</b> the show's 500 default Final and its tea towel consolation prize.</li>
+    <li><b>Classroom-safe content</b> throughout.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Sources</h2>
+  <ul>
+    <li>Aubrey's kit: <code>TENABLE Rules.pdf</code>, <code>TENABLE - CPanel Operation Guide.pdf</code>, the Builder, panel, and game programs, and Game 0</li>
+    <li><a href="https://en.wikipedia.org/wiki/Tenable_(game_show)">Wikipedia: Tenable (game show)</a>, for dates, format, and hosts</li>
+    <li><a href="https://www.ukgameshows.com/ukgs/Tenable">UKGameShows: Tenable</a>, for rules, records, and the £500 Final</li>
+    <li><a href="https://www.whattowatch.com/news/tenable-itv-series-guide-622451">What to Watch: Tenable series guide</a></li>
+    <li>The rest of the show research is listed in the show bible. Sources for each answer are with the lists above.</li>
+  </ul>
+</section>
+
+</div></main>
+
+</body></html>

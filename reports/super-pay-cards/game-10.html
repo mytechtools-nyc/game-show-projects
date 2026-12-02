@@ -1,0 +1,212 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Pay Cards Game 10</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@600;700&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: a working report. Header, status, install steps, testing, the show, each board by rank, then reference tables. */
+:root {
+  --bg: #f1f4f1; --surface: #ffffff; --ink: #18231d; --muted: #566459; --line: #d3dcd5; --band: #e4ebe5;
+  --accent: #14603a; --crimson: #a81e3c; --good: #1a7a43; --warn: #a8600a;
+  --card: #ffffff; --card-line: #c8d0ca; --sp: #16181c; --he: #cf1020; --di: #1f66c4; --cl: #13802f; --wi: #d9620a;
+  --display: "Zilla Slab", Georgia, serif;
+  --body: "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0f1612; --surface: #17201a; --ink: #e4ebe6; --muted: #9dab9f; --line: #2b3a30; --band: #202c24;
+  --accent: #7fd1a3; --crimson: #f08da2; --good: #6fcf97; --warn: #f0b35a; --card-line: #6f7d73; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0f1612; --surface: #17201a; --ink: #e4ebe6; --muted: #9dab9f; --line: #2b3a30; --band: #202c24;
+  --accent: #7fd1a3; --crimson: #f08da2; --good: #6fcf97; --warn: #f0b35a; --card-line: #6f7d73; color-scheme: dark }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.5; }
+.wrap { max-width: 1040px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+header .wrap { padding-block: 36px 16px; display: grid; gap: 10px; }
+main .wrap { padding-block: 12px 56px; display: grid; gap: 34px; }
+.eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+h1 { font-family: var(--display); font-weight: 700; font-size: clamp(32px, 5.5vw, 48px); line-height: 1.05; margin: 0; text-wrap: balance; }
+h2 { font-family: var(--display); font-weight: 700; font-size: 24px; margin: 0; text-wrap: balance; }
+h3 { font-family: var(--display); font-weight: 600; font-size: 19px; margin: 8px 0 0; }
+p { margin: 0; max-width: 72ch; }
+.lead { color: var(--muted); }
+section { display: grid; gap: 12px; min-width: 0; }
+.counts { display: flex; flex-wrap: wrap; gap: 28px; margin-top: 6px; }
+.count { display: grid; }
+.count b { font-family: var(--display); font-size: 32px; line-height: 1; font-variant-numeric: tabular-nums; }
+.count span { font-size: 13px; color: var(--muted); }
+.tbl { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--accent); border-radius: 4px; min-width: 0; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; }
+th { text-align: left; font-family: var(--mono); font-size: 11px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding: 9px 12px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+td { padding: 8px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+tr:last-child td { border-bottom: 0; }
+td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+td.lab { font-weight: 600; white-space: nowrap; width: 150px; }
+code { font-family: var(--mono); font-size: 13px; background: var(--band); padding: 1px 6px; border-radius: 3px; overflow-wrap: anywhere; }
+pre { margin: 0; font-family: var(--mono); font-size: 13px; line-height: 1.6; background: var(--band); padding: 10px 12px; border-radius: 4px; overflow-x: auto; min-width: 0; }
+ol, ul { margin: 0; padding-left: 22px; display: grid; gap: 6px; max-width: 74ch; }
+a { color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ok { color: var(--good); font-weight: 700; white-space: nowrap; }
+.todo { color: var(--warn); font-weight: 700; white-space: nowrap; }
+.tag { font-family: var(--mono); font-size: 11px; font-weight: 500; color: var(--muted); }
+.set { display: inline-flex; gap: 3px; margin: 2px 12px 2px 0; }
+.c { display: inline-grid; place-items: center; min-width: 36px; height: 30px; padding: 0 4px; box-sizing: border-box; background: var(--card); border: 1px solid var(--card-line); border-radius: 4px; font-family: var(--display); font-weight: 700; font-size: 16px; line-height: 1; white-space: nowrap; }
+.sp { color: var(--sp); } .he { color: var(--he); } .di { color: var(--di); } .cl { color: var(--cl); }
+.wi { color: var(--wi); font-family: var(--mono); font-size: 12px; margin-right: 3px; }
+.key { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 14px; color: var(--muted); }
+</style>
+
+<header><div class="wrap">
+  <div class="eyebrow">Game Show Projects &middot; Project report &middot; November 23, 2026</div>
+  <h1>Pay Cards Game 10</h1>
+  <p class="lead">The second game built for Aubrey's Ultra Pay Cards kit: three boards and three bonus decks, built to the Game 0 standard, entered in the kit's Builder, and kept apart from Game 9.</p>
+  <div class="counts">
+    <div class="count"><b>6</b><span>decks built</span></div>
+    <div class="count"><b>84</b><span>cards placed</span></div>
+    <div class="count"><b>0</b><span>check errors or warnings</span></div>
+    <div class="count"><b>1</b><span>new rule added to the check</span></div>
+  </div>
+</div></header>
+
+<main><div class="wrap">
+
+<section>
+  <h2>Summary</h2>
+  <p>After the Headline Chasers game, Aubrey asked for Super Pay Cards next. Game 10 is the next free pack number in the kit's <code>Games</code> folder. It uses the Game 0 lineup (Five-Card Draw, Wild Card, and Strategy) plus all three bonus decks, so it's a complete pack. While building it, the check gained a rule: a straight flush must need a WILD, as on Game 0.</p>
+  <div class="tbl"><table>
+    <tr><th>Item</th><th>Where it is</th></tr>
+    <tr><td>Game 10 files (R1, R2, R3, bonus4, bonus8, bonus12)</td><td><code>Desktop\Pay Cards Game Files\Game10</code></td></tr>
+    <tr><td>Host sheet</td><td><code>Desktop\Pay Cards-style Game 10 Host Sheet.pdf</code></td></tr>
+    <tr><td>Copy sheet for Google Docs</td><td><code>Desktop\Pay Cards-style Game 10 Boards - Copy for Google Docs.txt</code></td></tr>
+    <tr><td>Programming guide</td><td><code>~/.claude/skills/gameshows-super-pay-cards/references/builder-guide.md</code></td></tr>
+    <tr><td>Show research</td><td><code>~/.claude/skills/gameshows-super-pay-cards/references/show-bible.md</code></td></tr>
+  </table></div>
+</section>
+
+<section>
+  <h2>Install Game 10</h2>
+  <ol>
+    <li>Copy the <code>Game10</code> folder from <code>Desktop\Pay Cards Game Files</code> into the kit's <code>PAY-CARDS-2025\Games</code> folder.</li>
+    <li>Open PayCards-Game-1920 and PayCards-CPanel.</li>
+    <li>Type <code>10</code> in the Game Pack Number box, click Set Info, then click Round 1.</li>
+    <li>Deal all three boards and all three bonus levels once before using them in front of an audience.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>Testing</h2>
+  <div class="tbl"><table>
+    <tr><th>Check</th><th>Result</th><th>Detail</th></tr>
+    <tr><td>Read Game 0</td><td class="ok">Pass</td><td>The tool read all six Game 0 files and measured the standard from them.</td></tr>
+    <tr><td>Game 10 against the standard</td><td class="ok">Pass</td><td>0 errors and 0 warnings. Rank shapes and suit spreads match Game 0 exactly. Hand odds differ by 0.00, 0.26, and 0.00 points across the three boards. The bonus decks match on rank and suit shape, and no card or same-rank set repeats between them.</td></tr>
+    <tr><td>Straight flush needs a WILD (new)</td><td class="ok">Fixed</td><td>The first draft's Wild Card board held 5&diams; 6&diams; 7&diams; 8&diams; 9&diams;, a straight flush with no WILD needed. Game 0 and Game 9 both need a WILD for one. The check didn't test for this, so it now does, the search skips such boards, and the board was rebuilt. Game 9 still passes the new rule.</td></tr>
+    <tr><td>Repeat check against Game 9</td><td class="ok">Pass</td><td>No deck matches Game 9's. The trips in Rounds 1 and 2 and every bonus-deck trap are new. Strategy shares 3 of 5 ranks (9, 5, 2): once Game 0's ranks are left out, only 8 ranks remain, so at least 2 must repeat.</td></tr>
+    <tr><td>The real Builder</td><td class="ok">Pass</td><td>All six decks were entered card by card in PayCards-Builder.exe, and the compiled text on screen matched each file. On the first pass the Builder dropped clicks on four decks and never compiled. Each was run again with a pause between decks, and all matched.</td></tr>
+    <tr><td>Read back from disk</td><td class="ok">Pass</td><td>All six delivered files were read back and matched byte for byte.</td></tr>
+    <tr><td>Deal in the live game</td><td class="todo">Not run</td><td>The panel ignores automated clicks (found while testing Game 9), so a live deal needs Aubrey at the controls. The checks and the Builder don't prove the pack deals on screen.</td></tr>
+  </table></div>
+</section>
+
+<section>
+  <h2>How the show works</h2>
+  <p>Super Pay Cards! ran from September 14, 1981, taped at CFCF-TV in Montreal, with Art James as host and Mary Lou Basaraba as co-host and announcer. It revived Pay Cards! (1968-69). It plays like poker crossed with Concentration: every called card is seen by everyone, so a card you turn back can end up in your opponent's hand. Sources disagree on the end date, April or September 1982.</p>
+  <div class="tbl"><table>
+    <tr><th>Round</th><th>How it plays on the show</th></tr>
+    <tr><td>Five Card Draw</td><td>Four cards are shown, then hidden. The player calls three. A pair or better must be kept. Otherwise keep them or turn them back and pass. After that, cards come one at a time.</td></tr>
+    <tr><td>Round 2</td><td>One of four hands: Four-of-a-Kind, Seven-Card Stud, Two-Three-Four-Five, or Strategy.</td></tr>
+    <tr><td>Wild Card Hand</td><td>Like Round 1, with one, two, or three jokers in the deck.</td></tr>
+    <tr><td>Bonus Round</td><td>Memorize 4, 8, then 12 cards for the same number of seconds, then find one card. Pays $50, $500, then $5,000.</td></tr>
+  </table></div>
+  <h3>Show and kit</h3>
+  <p>The kit is a modern take, so these rules differ from the 1981 show. The kit's rules govern Aubrey's games.</p>
+  <div class="tbl"><table>
+    <tr><th>Item</th><th>1981 show</th><th>Ultra Pay Cards kit</th></tr>
+    <tr><td>Players</td><td>2</td><td>3</td></tr>
+    <tr><td>Board</td><td>16 cards</td><td>20 cards</td></tr>
+    <tr><td>Hands that pay</td><td>Pairs through five of a kind</td><td>All nine poker hands</td></tr>
+    <tr><td>Payouts by round</td><td>Same each round</td><td>Round 2 doubles, Round 3 triples</td></tr>
+    <tr><td>Strategy hand</td><td>A Round 2 option</td><td>Round 3 only</td></tr>
+    <tr><td>Bonus Round payouts</td><td>$50, $500, $5,000</td><td>$100, $1,000, $10,000</td></tr>
+    <tr><td>Bonus target card</td><td>Drawn from the hostess's hand</td><td>Picked by a spinning wheel</td></tr>
+  </table></div>
+</section>
+
+<section>
+  <h2>Game 10</h2>
+  <p>Cards are shown by rank, in the kit's four-color deck. The game shuffles each deck when it deals, so this isn't a board layout. Under each board is the exact file text.</p>
+  <div class="key"><span class="c sp">A&spades;</span> spades <span class="c he">A&hearts;</span> hearts <span class="c di">A&diams;</span> diamonds <span class="c cl">A&clubs;</span> clubs</div>
+  <h3>Round 1: Five-Card Draw <span class="tag">R1.txt</span></h3>
+  <div class="tbl"><table><tr><td class=lab>Three of a kind</td><td><span class="set"><span class="c he">Q&hearts;</span><span class="c di">Q&diams;</span><span class="c cl">Q&clubs;</span></span> <span class="set"><span class="c sp">6&spades;</span><span class="c he">6&hearts;</span><span class="c di">6&diams;</span></span></td></tr><tr><td class=lab>Pairs</td><td><span class="set"><span class="c he">10&hearts;</span><span class="c cl">10&clubs;</span></span> <span class="set"><span class="c di">9&diams;</span><span class="c cl">9&clubs;</span></span> <span class="set"><span class="c he">5&hearts;</span><span class="c di">5&diams;</span></span> <span class="set"><span class="c sp">4&spades;</span><span class="c di">4&diams;</span></span> <span class="set"><span class="c sp">3&spades;</span><span class="c cl">3&clubs;</span></span></td></tr><tr><td class=lab>Single cards</td><td><span class="set"><span class="c di">A&diams;</span></span> <span class="set"><span class="c sp">K&spades;</span></span> <span class="set"><span class="c cl">8&clubs;</span></span> <span class="set"><span class="c sp">2&spades;</span></span></td></tr><tr><td class=lab>By suit</td><td>6 diamonds, 5 clubs, 5 spades, 4 hearts</td></tr></table></div>
+  <pre>&amp;handRules=FIVE-CARD DRAW&amp;
+&amp;deck=DQ|C9|HQ|D4|D5|S6|H6|CT|S4|H5|C8|SK|CQ|S3|D9|DA|S2|C3|D6|HT&amp;</pre>
+  <h3>Round 2: Wild Card <span class="tag">R2.txt</span></h3>
+  <div class="tbl"><table><tr><td class=lab>Wild cards</td><td><span class="c wi">WILD</span> <span class="c wi">WILD</span> <span class="c wi">WILD</span></td></tr><tr><td class=lab>Three of a kind</td><td><span class="set"><span class="c he">K&hearts;</span><span class="c di">K&diams;</span><span class="c cl">K&clubs;</span></span> <span class="set"><span class="c he">10&hearts;</span><span class="c di">10&diams;</span><span class="c cl">10&clubs;</span></span> <span class="set"><span class="c sp">4&spades;</span><span class="c he">4&hearts;</span><span class="c cl">4&clubs;</span></span></td></tr><tr><td class=lab>Pairs</td><td><span class="set"><span class="c he">8&hearts;</span><span class="c di">8&diams;</span></span></td></tr><tr><td class=lab>Single cards</td><td><span class="set"><span class="c cl">A&clubs;</span></span> <span class="set"><span class="c di">Q&diams;</span></span> <span class="set"><span class="c he">J&hearts;</span></span> <span class="set"><span class="c he">7&hearts;</span></span> <span class="set"><span class="c sp">6&spades;</span></span> <span class="set"><span class="c he">5&hearts;</span></span></td></tr><tr><td class=lab>By suit</td><td>7 hearts, 4 diamonds, 4 clubs, 2 spades</td></tr></table></div>
+  <pre>&amp;handRules=WILD CARD&amp;
+&amp;deck=DT|H4|WILD|HJ|CK|CT|CA|HK|WILD|C4|H8|H7|S6|S4|D8|H5|DK|HT|DQ|WILD&amp;</pre>
+  <h3>Round 3: Strategy <span class="tag">R3.txt</span></h3>
+  <div class="tbl"><table><tr><td class=lab>Four of a kind</td><td><span class="set"><span class="c sp">J&spades;</span><span class="c he">J&hearts;</span><span class="c di">J&diams;</span><span class="c cl">J&clubs;</span></span> <span class="set"><span class="c sp">9&spades;</span><span class="c he">9&hearts;</span><span class="c di">9&diams;</span><span class="c cl">9&clubs;</span></span> <span class="set"><span class="c sp">5&spades;</span><span class="c he">5&hearts;</span><span class="c di">5&diams;</span><span class="c cl">5&clubs;</span></span> <span class="set"><span class="c sp">3&spades;</span><span class="c he">3&hearts;</span><span class="c di">3&diams;</span><span class="c cl">3&clubs;</span></span> <span class="set"><span class="c sp">2&spades;</span><span class="c he">2&hearts;</span><span class="c di">2&diams;</span><span class="c cl">2&clubs;</span></span></td></tr><tr><td class=lab>By suit</td><td>5 hearts, 5 spades, 5 diamonds, 5 clubs</td></tr></table></div>
+  <pre>&amp;handRules=STRATEGY&amp;
+&amp;deck=HJ|SJ|DJ|CJ|H9|S9|D9|C9|H5|S5|D5|C5|H3|S3|D3|C3|H2|S2|D2|C2&amp;</pre>
+  <h3>Bonus Round</h3>
+  <p>The player studies the cards, then the wheel picks one exact card to find, so same-rank cards are the trap. A miss replays that level with the same cards reshuffled, and the top payout goes out of play.</p>
+  <h3>Level 1: 4 cards, 4 seconds, $100 <span class="tag">bonus4.txt</span></h3>
+  <div class="tbl"><table><tr><td class=lab>Pairs</td><td><span class="set"><span class="c he">4&hearts;</span><span class="c cl">4&clubs;</span></span></td></tr><tr><td class=lab>Single cards</td><td><span class="set"><span class="c he">9&hearts;</span></span> <span class="set"><span class="c di">6&diams;</span></span></td></tr><tr><td class=lab>By suit</td><td>2 hearts, 1 diamonds, 1 clubs</td></tr></table></div>
+  <pre>&amp;handRules=BONUS ROUND&amp;
+&amp;deck=H9|D6|H4|C4&amp;</pre>
+  <h3>Level 2: 8 cards, 8 seconds, $1,000 <span class="tag">bonus8.txt</span></h3>
+  <div class="tbl"><table><tr><td class=lab>Pairs</td><td><span class="set"><span class="c sp">6&spades;</span><span class="c he">6&hearts;</span></span> <span class="set"><span class="c sp">5&spades;</span><span class="c he">5&hearts;</span></span></td></tr><tr><td class=lab>Single cards</td><td><span class="set"><span class="c di">A&diams;</span></span> <span class="set"><span class="c di">K&diams;</span></span> <span class="set"><span class="c he">10&hearts;</span></span> <span class="set"><span class="c di">8&diams;</span></span></td></tr><tr><td class=lab>By suit</td><td>3 hearts, 3 diamonds, 2 spades</td></tr></table></div>
+  <pre>&amp;handRules=BONUS ROUND&amp;
+&amp;deck=H5|S5|D8|S6|DK|DA|HT|H6&amp;</pre>
+  <h3>Level 3: 12 cards, 12 seconds, $10,000 <span class="tag">bonus12.txt</span></h3>
+  <div class="tbl"><table><tr><td class=lab>Three of a kind</td><td><span class="set"><span class="c sp">A&spades;</span><span class="c he">A&hearts;</span><span class="c cl">A&clubs;</span></span> <span class="set"><span class="c sp">10&spades;</span><span class="c di">10&diams;</span><span class="c cl">10&clubs;</span></span> <span class="set"><span class="c sp">8&spades;</span><span class="c he">8&hearts;</span><span class="c cl">8&clubs;</span></span></td></tr><tr><td class=lab>Single cards</td><td><span class="set"><span class="c he">K&hearts;</span></span> <span class="set"><span class="c he">Q&hearts;</span></span> <span class="set"><span class="c di">2&diams;</span></span></td></tr><tr><td class=lab>By suit</td><td>4 hearts, 3 spades, 3 clubs, 2 diamonds</td></tr></table></div>
+  <pre>&amp;handRules=BONUS ROUND&amp;
+&amp;deck=SA|HK|H8|S8|HQ|ST|DT|D2|CA|CT|HA|C8&amp;</pre>
+</section>
+
+<section>
+  <h2>The Game 0 standard</h2>
+  <p>Aubrey named Game 0 as the model because its samples are perfect for play. Each Game 10 deck copies its Game 0 deck's shape with different headline ranks. The ten headline ranks across the three boards are all different, and none matches the same round of Game 0. The six same-rank sets in the bonus decks follow the same rule, and no card appears in two bonus decks.</p>
+  <div class="tbl"><table><tr><th>Rule</th><th>Board</th><th>Game 0</th><th>Game 10</th></tr><tr><td>Wild cards</td><td>Five-Card Draw</td><td>0</td><td>0</td></tr><tr><td>Rank shape</td><td></td><td>2 trips, 5 pairs, 4 singles</td><td>2 trips, 5 pairs, 4 singles</td></tr><tr><td>Suit spread</td><td></td><td>6, 5, 5, 4</td><td>6, 5, 5, 4</td></tr><tr><td>Best hand possible</td><td></td><td>Full House</td><td>Full House</td></tr><tr><td>Straight flush without a WILD</td><td></td><td>No</td><td>No</td></tr><tr><td>Wild cards</td><td>Wild Card</td><td>3</td><td>3</td></tr><tr><td>Rank shape</td><td></td><td>3 trips, 1 pair, 6 singles</td><td>3 trips, 1 pair, 6 singles</td></tr><tr><td>Suit spread</td><td></td><td>7, 4, 4, 2</td><td>7, 4, 4, 2</td></tr><tr><td>Best hand possible</td><td></td><td>Five of a Kind</td><td>Five of a Kind</td></tr><tr><td>Straight flush without a WILD</td><td></td><td>No</td><td>No</td></tr><tr><td>Wild cards</td><td>Strategy</td><td>0</td><td>0</td></tr><tr><td>Rank shape</td><td></td><td>5 four of a kinds</td><td>5 four of a kinds</td></tr><tr><td>Suit spread</td><td></td><td>5, 5, 5, 5</td><td>5, 5, 5, 5</td></tr><tr><td>Best hand possible</td><td></td><td>Four of a Kind</td><td>Four of a Kind</td></tr><tr><td>Straight flush without a WILD</td><td></td><td>No</td><td>No</td></tr><tr><td>Rank shape</td><td>Bonus Level 1</td><td>1 pair, 2 singles</td><td>1 pair, 2 singles</td></tr><tr><td>Suit spread</td><td></td><td>2, 1, 1</td><td>2, 1, 1</td></tr><tr><td>Rank shape</td><td>Bonus Level 2</td><td>2 pairs, 4 singles</td><td>2 pairs, 4 singles</td></tr><tr><td>Suit spread</td><td></td><td>3, 3, 2</td><td>3, 3, 2</td></tr><tr><td>Rank shape</td><td>Bonus Level 3</td><td>3 trips, 3 singles</td><td>3 trips, 3 singles</td></tr><tr><td>Suit spread</td><td></td><td>4, 3, 3, 2</td><td>4, 3, 3, 2</td></tr></table></div>
+  <h3>Against Game 9</h3>
+  <p>The ranks that define each deck: three of a kinds in Rounds 1 and 2, four of a kinds in Strategy, and the same-rank traps in the bonus decks.</p>
+  <div class="tbl"><table><tr><th>Deck</th><th>Game 9</th><th>Game 10</th><th>Shared</th></tr><tr><td>Round 1: Five-Card Draw</td><td>K 4</td><td>Q 6</td><td>None</td></tr><tr><td>Round 2: Wild Card</td><td>Q 7 3</td><td>K 10 4</td><td>None</td></tr><tr><td>Round 3: Strategy</td><td>A 9 6 5 2</td><td>J 9 5 3 2</td><td>9 5 2</td></tr><tr><td>Bonus Level 1</td><td>9</td><td>4</td><td>None</td></tr><tr><td>Bonus Level 2</td><td>A K</td><td>6 5</td><td>None</td></tr><tr><td>Bonus Level 3</td><td>Q J 3</td><td>A 10 8</td><td>None</td></tr></table></div>
+  <h3>Hand odds</h3>
+  <p>The share of all 15,504 possible 5-card hands on each board, with aces high or low. These are random hands, used only to compare boards. Real players pick their cards.</p>
+  <div class="tbl"><table><tr><th>Hand</th><th>Five-Card Draw<br>Game 0</th><th><br>Game 10</th><th>Wild Card<br>Game 0</th><th><br>Game 10</th><th>Strategy<br>Game 0</th><th><br>Game 10</th></tr><tr><td>Five of a Kind</td><td class=num>0.00%</td><td class=num>0.00%</td><td class=num>0.12%</td><td class=num>0.12%</td><td class=num>0.00%</td><td class=num>0.00%</td></tr><tr><td>Straight Flush</td><td class=num>0.00%</td><td class=num>0.00%</td><td class=num>0.45%</td><td class=num>0.42%</td><td class=num>0.00%</td><td class=num>0.00%</td></tr><tr><td>Four of a Kind</td><td class=num>0.00%</td><td class=num>0.00%</td><td class=num>4.19%</td><td class=num>4.21%</td><td class=num>0.52%</td><td class=num>0.52%</td></tr><tr><td>Full House</td><td class=num>0.10%</td><td class=num>0.10%</td><td class=num>0.83%</td><td class=num>0.83%</td><td class=num>3.10%</td><td class=num>3.10%</td></tr><tr><td>Flush</td><td class=num>0.05%</td><td class=num>0.05%</td><td class=num>1.39%</td><td class=num>1.41%</td><td class=num>0.03%</td><td class=num>0.03%</td></tr><tr><td>Straight</td><td class=num>0.21%</td><td class=num>0.21%</td><td class=num>3.59%</td><td class=num>3.52%</td><td class=num>0.00%</td><td class=num>0.00%</td></tr><tr><td>Three of a Kind</td><td class=num>1.65%</td><td class=num>1.65%</td><td class=num>25.52%</td><td class=num>25.62%</td><td class=num>12.38%</td><td class=num>12.38%</td></tr><tr><td>Two Pair</td><td class=num>4.75%</td><td class=num>4.75%</td><td class=num>2.61%</td><td class=num>2.61%</td><td class=num>27.86%</td><td class=num>27.86%</td></tr><tr><td>Pair</td><td class=num>43.03%</td><td class=num>43.03%</td><td class=num>44.67%</td><td class=num>44.65%</td><td class=num>49.54%</td><td class=num>49.54%</td></tr><tr><td>No Hand</td><td class=num>50.21%</td><td class=num>50.21%</td><td class=num>16.62%</td><td class=num>16.60%</td><td class=num>6.58%</td><td class=num>6.58%</td></tr><tr><td><b>Average random hand, Round 1 values</b></td><td class=num>$14.80</td><td class=num>$14.80</td><td class=num>$48.42</td><td class=num>$48.38</td><td class=num>$41.31</td><td class=num>$41.31</td></tr></table></div>
+</section>
+
+<section>
+  <h2>Value table</h2>
+  <p>From the kit's rules. The game's code multiplies the High Hand Bonus by the round number too.</p>
+  <div class="tbl"><table><tr><th>Hand</th><th>Round 1</th><th>Round 2</th><th>Round 3</th></tr><tr><td>Five of a Kind</td><td class=num>$400</td><td class=num>$800</td><td class=num>$1,200</td></tr><tr><td>Straight Flush</td><td class=num>$300</td><td class=num>$600</td><td class=num>$900</td></tr><tr><td>Four of a Kind</td><td class=num>$200</td><td class=num>$400</td><td class=num>$600</td></tr><tr><td>Full House</td><td class=num>$150</td><td class=num>$300</td><td class=num>$450</td></tr><tr><td>Flush</td><td class=num>$125</td><td class=num>$250</td><td class=num>$375</td></tr><tr><td>Straight</td><td class=num>$100</td><td class=num>$200</td><td class=num>$300</td></tr><tr><td>Three of a Kind</td><td class=num>$75</td><td class=num>$150</td><td class=num>$225</td></tr><tr><td>Two Pair</td><td class=num>$50</td><td class=num>$100</td><td class=num>$150</td></tr><tr><td>Pair</td><td class=num>$25</td><td class=num>$50</td><td class=num>$75</td></tr><tr><td>High Hand Bonus</td><td class=num>$100</td><td class=num>$200</td><td class=num>$300</td></tr></table></div>
+</section>
+
+<section>
+  <h2>House rules and simplifications</h2>
+  <ul>
+    <li><b>The kit's rules govern play.</b> Where the kit differs from the show, the kit wins.</li>
+    <li><b>Game 0 only.</b> Only the Game 0 boards were read from the kit. Game 9 was compared from its own build file, not the kit's folder. A folder listing gave the next free number, and no other pack was opened. A new board could still match one in Games 1 through 8.</li>
+    <li><b>Hands not built.</b> Game 10 follows the Game 0 lineup, like Game 9, so Four-of-a-Kind, 2-3-4-5-6, and Seven-Card Stud weren't built. Game 0 has no samples for those hands.</li>
+    <li><b>Straight flush rule.</b> On the Wild Card board, a straight flush has to use a WILD, the way Game 0's does. It keeps the $600 Round 2 hand a reward for using a WILD well.</li>
+    <li><b>Bonus file layout.</b> The Builder adds a BONUS ROUND line to bonus files, and Game 0's bonus files hold only the deck line. The game's code uses only the deck, so either loads.</li>
+    <li><b>Builder titles.</b> The Builder stamps FIVE-CARD DRAW and WILD CARD. Game 0's files say 5-Card Draw and Wild Card. Either loads, and the screen will show the Builder's capitals. STRATEGY must stay in capitals, because the panel checks for that exact text.</li>
+    <li><b>Three wilds.</b> The rules allow 1, 2, or 3. Game 0 uses 3, so this board does too.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Sources</h2>
+  <ul>
+    <li><a href="https://en.wikipedia.org/wiki/Pay_Cards!">Wikipedia: Pay Cards!</a>, for rules, dates, and production details</li>
+    <li><a href="https://illustriousgameshowpage.com/spc.html">The Illustrious Game Show Page: Super Pay Cards!</a>, for round rules, payouts, tiebreaker, and bonus rules</li>
+    <li><a href="https://www.loogslair.com/gameshow/rules/spcards.html">Loogs Lair: Super Pay Cards</a>, for rules and payouts</li>
+    <li><a href="https://www.buzzerblog.com/2019/10/03/tbt-pay-cards/">BuzzerBlog: #tbt: Pay Cards!</a>, for history and the set</li>
+    <li>Aubrey's kit: <code>ULTRA PAY CARDS Rules.pdf</code>, <code>ULTRA PAY CARDS - CPanel Operation Guide.pdf</code>, the Builder, panel, and game programs, and Game 0</li>
+  </ul>
+  <p class="lead">Fandom wikis, TV Tropes, The TV IV, and one fan page couldn't be read. The Brownsville Gamer playlists page came back empty, so Aubrey's own episodes weren't reviewed.</p>
+</section>
+
+</div></main>
+
+</body></html>

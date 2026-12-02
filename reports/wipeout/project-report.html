@@ -1,0 +1,305 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Wipeout Project Report</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: a working report. Header with counts, install, testing, the show, then each board drawn as the kit's monitor wall (brown frames, green screens, blue topic bar) with its answer table. */
+:root {
+  --bg: #eef1ee; --surface: #ffffff; --ink: #1b221f; --muted: #58635d; --line: #d5ddd7; --band: #e3e9e4;
+  --accent: #1f4fa8; --topic: #1f4fa8; --topic-ink: #ffffff;
+  --frame: #6b4423; --screen-top: #3f8a4d; --screen-bottom: #22562d; --screen-ink: #f4fff4;
+  --right: #1a7a43; --wipe: #b3261e; --hot: #9a5b00; --good: #1a7a43; --warn: #a8600a;
+  --display: "Barlow Condensed", "Arial Narrow", Arial, sans-serif;
+  --body: "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #111614; --surface: #19201c; --ink: #e6ece8; --muted: #9ca8a1; --line: #2c3631; --band: #222a26;
+  --accent: #9db8ff; --topic: #2a5cc0; --frame: #8a5a32; --right: #6fcf97; --wipe: #ff8a80; --hot: #f0c060;
+  --good: #6fcf97; --warn: #f0b35a; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #111614; --surface: #19201c; --ink: #e6ece8; --muted: #9ca8a1; --line: #2c3631; --band: #222a26;
+  --accent: #9db8ff; --topic: #2a5cc0; --frame: #8a5a32; --right: #6fcf97; --wipe: #ff8a80; --hot: #f0c060;
+  --good: #6fcf97; --warn: #f0b35a; color-scheme: dark }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.5; }
+.wrap { max-width: 1040px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+header .wrap { padding-block: 36px 16px; display: grid; gap: 10px; }
+main .wrap { padding-block: 12px 56px; display: grid; gap: 36px; }
+.eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+h1 { font-family: var(--display); font-weight: 700; font-size: clamp(36px, 6vw, 56px); line-height: 1; margin: 0; letter-spacing: .01em; text-transform: uppercase; text-wrap: balance; }
+h2 { font-family: var(--display); font-weight: 700; font-size: 28px; line-height: 1.1; margin: 0; text-transform: uppercase; letter-spacing: .02em; text-wrap: balance; }
+h3 { font-family: var(--display); font-weight: 600; font-size: 22px; margin: 0; letter-spacing: .02em; }
+p { margin: 0; max-width: 72ch; }
+.lead { color: var(--muted); }
+section { display: grid; gap: 12px; min-width: 0; }
+.counts { display: flex; flex-wrap: wrap; gap: 28px; margin-top: 6px; }
+.count { display: grid; }
+.count b { font-family: var(--display); font-size: 40px; line-height: 1; font-variant-numeric: tabular-nums; }
+.count span { font-size: 13px; color: var(--muted); }
+.tbl { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 4px; min-width: 0; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; }
+th { text-align: left; font-family: var(--mono); font-size: 11px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding: 9px 12px; border-bottom: 1px solid var(--line); white-space: nowrap; background: var(--band); }
+td { padding: 7px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+tr:last-child td { border-bottom: 0; }
+td.num { font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--muted); }
+td.ans { font-weight: 600; white-space: nowrap; }
+code { font-family: var(--mono); font-size: 13px; background: var(--band); padding: 1px 6px; border-radius: 3px; overflow-wrap: anywhere; }
+ol, ul { margin: 0; padding-left: 22px; display: grid; gap: 6px; max-width: 74ch; }
+a { color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ok { color: var(--good); font-weight: 700; white-space: nowrap; }
+.todo { color: var(--warn); font-weight: 700; white-space: nowrap; }
+.tag { font-family: var(--mono); font-size: 11px; font-weight: 500; color: var(--muted); letter-spacing: 0; }
+.board-block { display: grid; gap: 10px; min-width: 0; }
+.bhead { display: grid; gap: 2px; }
+.set { display: grid; gap: 8px; justify-self: start; width: 100%; max-width: 640px; }
+.topic { background: var(--topic); color: var(--topic-ink); font-family: var(--display); font-weight: 700; font-size: 18px; letter-spacing: .04em; text-align: center; padding: 8px 12px; border-radius: 3px; text-wrap: balance; }
+.grid { display: grid; gap: 6px; }
+.grid.c4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.mon { position: relative; display: grid; grid-template-rows: 1fr auto; place-items: center; min-height: 82px; padding: 16px 6px 6px; border: 5px solid var(--frame); border-radius: 4px; background: linear-gradient(var(--screen-top), var(--screen-bottom)); color: var(--screen-ink); text-align: center; }
+.mon .t { font-family: var(--display); font-weight: 700; font-size: 15px; line-height: 1.1; letter-spacing: .03em; overflow-wrap: anywhere; }
+.mon .n { position: absolute; top: 2px; left: 5px; font-family: var(--mono); font-size: 10px; opacity: .75; }
+.mon .k { font-family: var(--mono); font-size: 10px; letter-spacing: .06em; text-transform: uppercase; padding: 1px 5px; border-radius: 2px; margin-top: 4px; background: #ffffff; }
+.mon.r .k { color: #1a7a43; }
+.mon.w .k { color: #ffffff; background: #b3261e; }
+.mon.h .k { color: #1b221f; background: #f2c14e; }
+.mon.w { filter: saturate(.55); }
+.pill { font-family: var(--mono); font-size: 11px; letter-spacing: .05em; text-transform: uppercase; font-weight: 500; white-space: nowrap; }
+.pill.r { color: var(--right); }
+.pill.w { color: var(--wipe); }
+.pill.h { color: var(--hot); }
+.say { font-size: 15px; }
+.note { font-size: 14px; color: var(--warn); }
+.src { font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
+@media (max-width: 560px) { .mon { min-height: 70px; border-width: 3px; } .mon .t { font-size: 12px; } .mon .k { font-size: 8px; } }
+</style>
+
+<header><div class="wrap">
+  <div class="eyebrow">Game Show Projects &middot; Project report &middot; November 2, 2026</div>
+  <h1>Wipeout Project Report</h1>
+  <p class="lead">A new command, a programming guide, and a complete Game 6 for Aubrey's WIPEOUT-2025 kit, built on the 1988-89 Peter Tomarken show and the Game 0 standard.</p>
+  <div class="counts">
+    <div class="count"><b>7</b><span>boards built</span></div>
+    <div class="count"><b>88</b><span>answers fact-checked</span></div>
+    <div class="count"><b>33</b><span>Wipeouts planted</span></div>
+    <div class="count"><b>0</b><span>check errors</span></div>
+  </div>
+</div></header>
+
+<main><div class="wrap">
+
+<section>
+  <h2>Summary</h2>
+  <p>Aubrey picked Wipeout, the Peter Tomarken version, as the next show. The WIPEOUT-2025 kit was already in the Game Shows 2024 Edition folder, so the job became making files for it. Aubrey chose one game with a general mix, as Game 6, the empty pack folder already in the kit. The new command <code>/gameshows-wipeout</code> makes more on request.</p>
+  <div class="tbl"><table>
+    <tr><th>Item</th><th>Where it is</th></tr>
+    <tr><td>Game 6 files (7 boards)</td><td><code>Desktop\Wipeout Game Files\Game6</code></td></tr>
+    <tr><td>Host sheet</td><td><code>Desktop\Wipeout-style Game 6 Host Sheet.pdf</code></td></tr>
+    <tr><td>Copy sheet for Google Docs</td><td><code>Desktop\Wipeout-style Game 6 Questions - Copy for Google Docs.txt</code></td></tr>
+    <tr><td>Programming guide</td><td><code>~/.claude/skills/gameshows-wipeout/references/builder-guide.md</code></td></tr>
+    <tr><td>Show research</td><td><code>~/.claude/skills/gameshows-wipeout/references/show-bible.md</code></td></tr>
+  </table></div>
+  <div class="tbl"><table>
+    <tr><th>Board</th><th>File</th><th>Topic</th></tr><tr><td>Round 1</td><td><code>Round1.txt</code></td><td>STATES THAT SHARE A BORDER WITH CANADA</td></tr><tr><td>Round 1 tie-breaker</td><td><code>Round2-T.txt</code></td><td>CITIES THAT HAVE HOSTED THE SUMMER OLYMPICS</td></tr><tr><td>Challenge Round, board 1</td><td><code>Round2-1.txt</code></td><td>SITCOMS SET IN NEW YORK CITY</td></tr><tr><td>Challenge Round, board 2</td><td><code>Round2-2.txt</code></td><td>PRESIDENTS WHO SERVED AS VICE PRESIDENT FIRST</td></tr><tr><td>Challenge Round, board 3</td><td><code>Round2-3.txt</code></td><td>PLAYERS WHOSE NUMBERS THE YANKEES RETIRED</td></tr><tr><td>Bonus Round demo</td><td><code>Bonus-Demo.txt</code></td><td>THE SEVEN DWARFS IN DISNEY'S SNOW WHITE</td></tr><tr><td>Bonus Round</td><td><code>Bonus.txt</code></td><td>ELEMENTS WITH ONE-LETTER CHEMICAL SYMBOLS</td></tr>
+  </table></div>
+</section>
+
+<section>
+  <h2>Install Game 6</h2>
+  <ol>
+    <li>Copy the seven <code>.txt</code> files from <code>Desktop\Wipeout Game Files\Game6</code> into the kit's empty <code>WIPEOUT-2025\Games\Game6</code> folder.</li>
+    <li>Open Wipeout-Game-1920 and Wipeout-CPanel. Move the game screen to the second display and press Ctrl-F.</li>
+    <li>Type the player names and <code>6</code> in the Game Pack box, then click Set Info and Round 1.</li>
+    <li>Before going live, load every board once: Load Board, Load Tie-Break, Load Board 1 to 3, Load Demo Board, and Load Bonus Board.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>Testing</h2>
+  <div class="tbl"><table>
+    <tr><th>Check</th><th>Result</th><th>Detail</th></tr>
+    <tr><td>Rebuild Game 0</td><td class="ok">Pass</td><td>Five Game 0 files rebuilt byte for byte. The other two differ only by layout quirks in Game 0 itself, and all seven load the same.</td></tr>
+    <tr><td>Panel read</td><td class="ok">Pass</td><td>A copy of the panel's loader, written from its code, read all seven Game 6 files and returned every topic, answer, and mark unchanged. This is a simulation, not the panel itself.</td></tr>
+    <tr><td>Game 6 against the standard</td><td class="ok">Pass</td><td>0 errors. Every board has the right counts (10 right, 5 Wipeouts, and 1 Hot Spot in Round 1; 8 and 4 on Challenge boards; 6 and 6 on Bonus boards). No answer line is over 15 characters, and no topic is over 52. The one note: the kit's Game6 folder is empty, so the number is free.</td></tr>
+    <tr><td>Read back from disk</td><td class="ok">Pass</td><td>All seven delivered files were read back and matched the plan byte for byte.</td></tr>
+    <tr><td>Fact-check</td><td class="ok">Pass</td><td>All 88 answers, right and Wipeout, were checked against the pages listed under each board. Some long pages (Olympic hosts, vice presidents, the Yankees, chemical elements) were read partly from an extracted summary rather than word for word.</td></tr>
+    <tr><td>Other packs</td><td class="todo">Not checked</td><td>Games 1 to 5 stayed closed (Game 0 rule), so a topic here could repeat one of them.</td></tr>
+    <tr><td>The real Builder</td><td class="todo">Not run</td><td>Game 6 wasn't typed into Wipeout-Builder.exe. Its format comes from the Builder's code and the Game 0 rebuild.</td></tr>
+    <tr><td>Live game</td><td class="todo">Not run</td><td>Game 6 hasn't been loaded in the panel or shown on the game screen. Text fit and the Challenge Round screen layout are unproven until it runs.</td></tr>
+  </table></div>
+</section>
+
+<section>
+  <h2>What the kit's code showed</h2>
+  <p>The Builder, panel, and game are Flash programs. Reading their code turned up details the PDFs don't spell out.</p>
+  <ul>
+    <li><b>Seven files per game.</b> The panel loads <code>Round1</code>, <code>Round2-T</code> (the tie-breaker), <code>Round2-1</code> to <code>Round2-3</code>, <code>Bonus-Demo</code>, and <code>Bonus</code> from <code>Games/Game&lt;N&gt;/</code>.</li>
+    <li><b>A Wipeout wipes the whole score.</b> The Wipeout button sets the player's score to $0. The 1988 show took only the money from that turn.</li>
+    <li><b>The money counter is board-wide.</b> It starts at $25 and goes up $25 with each right answer, whoever finds it.</li>
+    <li><b>The Hot Spot can sit anywhere.</b> Both programs check all 16 positions for it.</li>
+    <li><b>Line breaks work in answers only.</b> The game turns <code>~</code> into a line break on the monitors, but the topic bar is one line.</li>
+    <li><b>Four characters need codes.</b> <code>&amp;</code>, <code>%</code>, <code>+</code>, and <code>=</code> are written <code>%26</code>, <code>%25</code>, <code>%2B</code>, and <code>%3D</code>. A plain <code>+</code> would show as a space.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>How the show works</h2>
+  <p>Wipeout ran in syndication from September 12, 1988, to June 9, 1989, for 195 episodes. Peter Tomarken of Press Your Luck hosted, Bob Fraser created it, and Dames-Fraser produced it with Paramount. Reruns aired on USA Network from 1989 to 1991.</p>
+  <div class="tbl"><table>
+    <tr><th>Stage</th><th>How it plays</th></tr>
+    <tr><td>Round 1</td><td>Three players face 16 answers: 11 right and 5 Wipeouts. They pick in turn. Each right answer pays $25 more than the last one found, and a player can keep going or pass. One right answer hides the Hot Spot prize. The top two advance.</td></tr>
+    <tr><td>Challenge Round</td><td>A best-two-of-three bidding duel on boards of 8 right and 4 Wipeouts, borrowed from Name That Tune. A Wipeout lets the opponent steal the board with one right answer.</td></tr>
+    <tr><td>Bonus Round</td><td>Twelve answers, 6 right. The player has 60 seconds to touch six monitors and hit the button, which reveals how many are right but not which ones. Six of six wins a car.</td></tr>
+  </table></div>
+  <h3>Show and kit</h3>
+  <p>The kit's rules govern Aubrey's games.</p>
+  <div class="tbl"><table>
+    <tr><th>Item</th><th>1988-89 show</th><th>Aubrey's kit</th></tr>
+    <tr><td>Wipeout penalty</td><td>Lose that turn's money (Wikipedia; two fan sites say all money)</td><td>Score set to $0</td></tr>
+    <tr><td>Lost Hot Spot</td><td>Another answer becomes the Hot Spot</td><td>The next right answer found wins it</td></tr>
+    <tr><td>Tie for 2nd</td><td>Coin toss picks who starts</td><td>The next player in line starts</td></tr>
+    <tr><td>Bonus without a touch screen</td><td>Not applicable</td><td>Untimed play, up to 5 lock-ins</td></tr>
+  </table></div>
+</section>
+
+<section>
+  <h2>Game 6</h2>
+  <p>Each board is drawn the way the kit's game screen lays out the monitors, with the key showing. Players see only the green screens. The Challenge boards appear in file order. On the game screen, those 12 monitors frame the bid display.</p>
+  <article class="board-block">
+    <div class="bhead">
+      <h3>Round 1 <span class="tag">Round1.txt</span></h3>
+      <p class="lead">11 right (one is the Hot Spot) and 5 Wipeouts. Right answers pay $25, $50, $75, and on up to $275.</p>
+    </div>
+    <div class="set">
+      <div class="topic">STATES THAT SHARE A BORDER WITH CANADA</div>
+      <div class="grid c4"><div class="mon r"><span class="n">1</span><span class="t">MINNESOTA</span><span class="k">Right</span></div><div class="mon w"><span class="n">2</span><span class="t">WISCONSIN</span><span class="k">Wipeout</span></div><div class="mon r"><span class="n">3</span><span class="t">ALASKA</span><span class="k">Right</span></div><div class="mon r"><span class="n">4</span><span class="t">NEW<br>HAMPSHIRE</span><span class="k">Right</span></div><div class="mon r"><span class="n">5</span><span class="t">MONTANA</span><span class="k">Right</span></div><div class="mon w"><span class="n">6</span><span class="t">OREGON</span><span class="k">Wipeout</span></div><div class="mon h"><span class="n">7</span><span class="t">IDAHO</span><span class="k">Hot Spot</span></div><div class="mon r"><span class="n">8</span><span class="t">NEW YORK</span><span class="k">Right</span></div><div class="mon r"><span class="n">9</span><span class="t">MICHIGAN</span><span class="k">Right</span></div><div class="mon w"><span class="n">10</span><span class="t">SOUTH<br>DAKOTA</span><span class="k">Wipeout</span></div><div class="mon r"><span class="n">11</span><span class="t">MAINE</span><span class="k">Right</span></div><div class="mon r"><span class="n">12</span><span class="t">NORTH<br>DAKOTA</span><span class="k">Right</span></div><div class="mon w"><span class="n">13</span><span class="t">MASSACHUSETTS</span><span class="k">Wipeout</span></div><div class="mon r"><span class="n">14</span><span class="t">WASHINGTON</span><span class="k">Right</span></div><div class="mon r"><span class="n">15</span><span class="t">VERMONT</span><span class="k">Right</span></div><div class="mon w"><span class="n">16</span><span class="t">WYOMING</span><span class="k">Wipeout</span></div></div>
+    </div>
+    <p class="say">Host says: &ldquo;Which of these states share a border with Canada?&rdquo;</p><p class="note">Host note: Thirteen states border Canada. Ohio and Pennsylvania (both border Ontario) are left off this board.</p>
+    <div class="tbl"><table>
+      <tr><th>#</th><th>Answer</th><th>Result</th><th>Why</th></tr><tr><td class="num">1</td><td class="ans">MINNESOTA</td><td><span class="pill r">Right</span></td><td>Borders Manitoba and Ontario (547 mi).</td></tr><tr><td class="num">2</td><td class="ans">WISCONSIN</td><td><span class="pill w">Wipeout</span></td><td>Not one of the 13 states on the Canada border, even with Lake Superior on its north side.</td></tr><tr><td class="num">3</td><td class="ans">ALASKA</td><td><span class="pill r">Right</span></td><td>Borders Yukon and British Columbia (1,538 mi, the longest of any state).</td></tr><tr><td class="num">4</td><td class="ans">NEW HAMPSHIRE</td><td><span class="pill r">Right</span></td><td>Borders Quebec (58 mi).</td></tr><tr><td class="num">5</td><td class="ans">MONTANA</td><td><span class="pill r">Right</span></td><td>Borders British Columbia, Alberta, and Saskatchewan (545 mi).</td></tr><tr><td class="num">6</td><td class="ans">OREGON</td><td><span class="pill w">Wipeout</span></td><td>Not on the border. Washington sits between Oregon and British Columbia.</td></tr><tr><td class="num">7</td><td class="ans">IDAHO</td><td><span class="pill h">Hot Spot</span></td><td>Borders British Columbia, with just 45 mi of border.</td></tr><tr><td class="num">8</td><td class="ans">NEW YORK</td><td><span class="pill r">Right</span></td><td>Borders Ontario and Quebec (445 mi).</td></tr><tr><td class="num">9</td><td class="ans">MICHIGAN</td><td><span class="pill r">Right</span></td><td>Borders Ontario (721 mi).</td></tr><tr><td class="num">10</td><td class="ans">SOUTH DAKOTA</td><td><span class="pill w">Wipeout</span></td><td>Not on the border. North Dakota sits between it and Canada.</td></tr><tr><td class="num">11</td><td class="ans">MAINE</td><td><span class="pill r">Right</span></td><td>Borders Quebec and New Brunswick (611 mi).</td></tr><tr><td class="num">12</td><td class="ans">NORTH DAKOTA</td><td><span class="pill r">Right</span></td><td>Borders Saskatchewan and Manitoba (310 mi).</td></tr><tr><td class="num">13</td><td class="ans">MASSACHUSETTS</td><td><span class="pill w">Wipeout</span></td><td>Not on the border. Vermont and New Hampshire sit between it and Quebec.</td></tr><tr><td class="num">14</td><td class="ans">WASHINGTON</td><td><span class="pill r">Right</span></td><td>Borders British Columbia (427 mi).</td></tr><tr><td class="num">15</td><td class="ans">VERMONT</td><td><span class="pill r">Right</span></td><td>Borders Quebec (90 mi).</td></tr><tr><td class="num">16</td><td class="ans">WYOMING</td><td><span class="pill w">Wipeout</span></td><td>Not on the border. Montana sits between it and Canada.</td></tr>
+    </table></div>
+    <p class="src">Sources: <a href="https://en.wikipedia.org/wiki/Canada%E2%80%93United_States_border">Canada–United States border</a>, <a href="https://en.wikipedia.org/wiki/Wisconsin">Wisconsin</a></p>
+  </article>
+  <article class="board-block">
+    <div class="bhead">
+      <h3>Round 1 tie-breaker <span class="tag">Round2-T.txt</span></h3>
+      <p class="lead">Only for a tie for 2nd. Tied players alternate. A Wipeout loses, and the 8th right answer wins.</p>
+    </div>
+    <div class="set">
+      <div class="topic">CITIES THAT HAVE HOSTED THE SUMMER OLYMPICS</div>
+      <div class="grid c4"><div class="mon r"><span class="n">1</span><span class="t">SEOUL</span><span class="k">Right</span></div><div class="mon w"><span class="n">2</span><span class="t">CHICAGO</span><span class="k">Wipeout</span></div><div class="mon r"><span class="n">3</span><span class="t">BARCELONA</span><span class="k">Right</span></div><div class="mon r"><span class="n">4</span><span class="t">HELSINKI</span><span class="k">Right</span></div><div class="mon r"><span class="n">5</span><span class="t">LONDON</span><span class="k">Right</span></div><div class="mon w"><span class="n">6</span><span class="t">TORONTO</span><span class="k">Wipeout</span></div><div class="mon r"><span class="n">7</span><span class="t">MEXICO<br>CITY</span><span class="k">Right</span></div><div class="mon r"><span class="n">8</span><span class="t">ATLANTA</span><span class="k">Right</span></div><div class="mon w"><span class="n">9</span><span class="t">MADRID</span><span class="k">Wipeout</span></div><div class="mon r"><span class="n">10</span><span class="t">MELBOURNE</span><span class="k">Right</span></div><div class="mon r"><span class="n">11</span><span class="t">TOKYO</span><span class="k">Right</span></div><div class="mon w"><span class="n">12</span><span class="t">ISTANBUL</span><span class="k">Wipeout</span></div></div>
+    </div>
+    <p class="say">Host says: &ldquo;Which of these cities have hosted the Summer Olympics?&rdquo;</p><p class="note">Host note: Use only on a tie for 2nd after Round 1. Tied players alternate one answer at a time.</p>
+    <div class="tbl"><table>
+      <tr><th>#</th><th>Answer</th><th>Result</th><th>Why</th></tr><tr><td class="num">1</td><td class="ans">SEOUL</td><td><span class="pill r">Right</span></td><td>Hosted in 1988.</td></tr><tr><td class="num">2</td><td class="ans">CHICAGO</td><td><span class="pill w">Wipeout</span></td><td>Has never hosted an Olympics, Summer or Winter.</td></tr><tr><td class="num">3</td><td class="ans">BARCELONA</td><td><span class="pill r">Right</span></td><td>Hosted in 1992.</td></tr><tr><td class="num">4</td><td class="ans">HELSINKI</td><td><span class="pill r">Right</span></td><td>Hosted in 1952.</td></tr><tr><td class="num">5</td><td class="ans">LONDON</td><td><span class="pill r">Right</span></td><td>Hosted three times: 1908, 1948, and 2012.</td></tr><tr><td class="num">6</td><td class="ans">TORONTO</td><td><span class="pill w">Wipeout</span></td><td>Has never hosted an Olympics, Summer or Winter.</td></tr><tr><td class="num">7</td><td class="ans">MEXICO CITY</td><td><span class="pill r">Right</span></td><td>Hosted in 1968.</td></tr><tr><td class="num">8</td><td class="ans">ATLANTA</td><td><span class="pill r">Right</span></td><td>Hosted in 1996.</td></tr><tr><td class="num">9</td><td class="ans">MADRID</td><td><span class="pill w">Wipeout</span></td><td>Has never hosted an Olympics, Summer or Winter.</td></tr><tr><td class="num">10</td><td class="ans">MELBOURNE</td><td><span class="pill r">Right</span></td><td>Hosted in 1956 (the equestrian events were held in Stockholm).</td></tr><tr><td class="num">11</td><td class="ans">TOKYO</td><td><span class="pill r">Right</span></td><td>Hosted in 1964 and 2020 (held in 2021).</td></tr><tr><td class="num">12</td><td class="ans">ISTANBUL</td><td><span class="pill w">Wipeout</span></td><td>Has never hosted an Olympics, Summer or Winter.</td></tr>
+    </table></div>
+    <p class="src">Sources: <a href="https://en.wikipedia.org/wiki/List_of_Olympic_Games_host_cities">List of Olympic Games host cities</a></p>
+  </article>
+  <article class="board-block">
+    <div class="bhead">
+      <h3>Challenge Round, board 1 <span class="tag">Round2-1.txt</span></h3>
+      <p class="lead">8 right, 4 Wipeouts. The Round 1 leader opens the bidding.</p>
+    </div>
+    <div class="set">
+      <div class="topic">SITCOMS SET IN NEW YORK CITY</div>
+      <div class="grid c4"><div class="mon w"><span class="n">1</span><span class="t">FRASIER</span><span class="k">Wipeout</span></div><div class="mon r"><span class="n">2</span><span class="t">SEINFELD</span><span class="k">Right</span></div><div class="mon r"><span class="n">3</span><span class="t">TAXI</span><span class="k">Right</span></div><div class="mon r"><span class="n">4</span><span class="t">WILL &amp;<br>GRACE</span><span class="k">Right</span></div><div class="mon w"><span class="n">5</span><span class="t">HAPPY DAYS</span><span class="k">Wipeout</span></div><div class="mon r"><span class="n">6</span><span class="t">FRIENDS</span><span class="k">Right</span></div><div class="mon r"><span class="n">7</span><span class="t">30 ROCK</span><span class="k">Right</span></div><div class="mon r"><span class="n">8</span><span class="t">THE<br>JEFFERSONS</span><span class="k">Right</span></div><div class="mon w"><span class="n">9</span><span class="t">CHEERS</span><span class="k">Wipeout</span></div><div class="mon r"><span class="n">10</span><span class="t">BROOKLYN<br>NINE-NINE</span><span class="k">Right</span></div><div class="mon r"><span class="n">11</span><span class="t">MAD ABOUT<br>YOU</span><span class="k">Right</span></div><div class="mon w"><span class="n">12</span><span class="t">MURPHY<br>BROWN</span><span class="k">Wipeout</span></div></div>
+    </div>
+    <p class="say">Host says: &ldquo;Which of these sitcoms are set in New York City?&rdquo;</p>
+    <div class="tbl"><table>
+      <tr><th>#</th><th>Answer</th><th>Result</th><th>Why</th></tr><tr><td class="num">1</td><td class="ans">FRASIER</td><td><span class="pill w">Wipeout</span></td><td>Set in Seattle (1993-2004).</td></tr><tr><td class="num">2</td><td class="ans">SEINFELD</td><td><span class="pill r">Right</span></td><td>Set on Manhattan's Upper West Side.</td></tr><tr><td class="num">3</td><td class="ans">TAXI</td><td><span class="pill r">Right</span></td><td>Set in a Manhattan taxi garage.</td></tr><tr><td class="num">4</td><td class="ans">WILL &amp; GRACE</td><td><span class="pill r">Right</span></td><td>Set in New York City.</td></tr><tr><td class="num">5</td><td class="ans">HAPPY DAYS</td><td><span class="pill w">Wipeout</span></td><td>Set in Milwaukee, Wisconsin.</td></tr><tr><td class="num">6</td><td class="ans">FRIENDS</td><td><span class="pill r">Right</span></td><td>Set in Manhattan.</td></tr><tr><td class="num">7</td><td class="ans">30 ROCK</td><td><span class="pill r">Right</span></td><td>Named for 30 Rockefeller Plaza in Manhattan, home of NBC Studios.</td></tr><tr><td class="num">8</td><td class="ans">THE JEFFERSONS</td><td><span class="pill r">Right</span></td><td>Set in a high-rise on Manhattan's Upper East Side.</td></tr><tr><td class="num">9</td><td class="ans">CHEERS</td><td><span class="pill w">Wipeout</span></td><td>Set in a bar in Boston.</td></tr><tr><td class="num">10</td><td class="ans">BROOKLYN NINE-NINE</td><td><span class="pill r">Right</span></td><td>Set in the NYPD's fictional 99th Precinct in Brooklyn.</td></tr><tr><td class="num">11</td><td class="ans">MAD ABOUT YOU</td><td><span class="pill r">Right</span></td><td>Set in Greenwich Village, Manhattan.</td></tr><tr><td class="num">12</td><td class="ans">MURPHY BROWN</td><td><span class="pill w">Wipeout</span></td><td>Set in Washington, D.C.</td></tr>
+    </table></div>
+    <p class="src">Sources: <a href="https://en.wikipedia.org/wiki/Frasier">Frasier</a>, <a href="https://en.wikipedia.org/wiki/Seinfeld">Seinfeld</a>, <a href="https://en.wikipedia.org/wiki/Taxi_(TV_series)">Taxi (TV series)</a>, <a href="https://en.wikipedia.org/wiki/Will_%26_Grace">Will &amp; Grace</a>, <a href="https://en.wikipedia.org/wiki/Happy_Days">Happy Days</a>, <a href="https://en.wikipedia.org/wiki/Friends">Friends</a>, <a href="https://en.wikipedia.org/wiki/30_Rock">30 Rock</a>, <a href="https://en.wikipedia.org/wiki/The_Jeffersons">The Jeffersons</a>, <a href="https://en.wikipedia.org/wiki/Cheers">Cheers</a>, <a href="https://en.wikipedia.org/wiki/Brooklyn_Nine-Nine">Brooklyn Nine-Nine</a>, <a href="https://en.wikipedia.org/wiki/Mad_About_You">Mad About You</a>, <a href="https://en.wikipedia.org/wiki/Murphy_Brown">Murphy Brown</a></p>
+  </article>
+  <article class="board-block">
+    <div class="bhead">
+      <h3>Challenge Round, board 2 <span class="tag">Round2-2.txt</span></h3>
+      <p class="lead">8 right, 4 Wipeouts. The other player opens the bidding.</p>
+    </div>
+    <div class="set">
+      <div class="topic">PRESIDENTS WHO SERVED AS VICE PRESIDENT FIRST</div>
+      <div class="grid c4"><div class="mon r"><span class="n">1</span><span class="t">JOHN<br>ADAMS</span><span class="k">Right</span></div><div class="mon w"><span class="n">2</span><span class="t">JAMES<br>MADISON</span><span class="k">Wipeout</span></div><div class="mon r"><span class="n">3</span><span class="t">GERALD<br>FORD</span><span class="k">Right</span></div><div class="mon r"><span class="n">4</span><span class="t">MARTIN<br>VAN BUREN</span><span class="k">Right</span></div><div class="mon r"><span class="n">5</span><span class="t">RICHARD<br>NIXON</span><span class="k">Right</span></div><div class="mon w"><span class="n">6</span><span class="t">ULYSSES S.<br>GRANT</span><span class="k">Wipeout</span></div><div class="mon r"><span class="n">7</span><span class="t">THOMAS<br>JEFFERSON</span><span class="k">Right</span></div><div class="mon w"><span class="n">8</span><span class="t">HERBERT<br>HOOVER</span><span class="k">Wipeout</span></div><div class="mon r"><span class="n">9</span><span class="t">CALVIN<br>COOLIDGE</span><span class="k">Right</span></div><div class="mon r"><span class="n">10</span><span class="t">HARRY<br>TRUMAN</span><span class="k">Right</span></div><div class="mon w"><span class="n">11</span><span class="t">DWIGHT<br>EISENHOWER</span><span class="k">Wipeout</span></div><div class="mon r"><span class="n">12</span><span class="t">GEORGE H.W.<br>BUSH</span><span class="k">Right</span></div></div>
+    </div>
+    <p class="say">Host says: &ldquo;Which of these presidents served as vice president before becoming president?&rdquo;</p>
+    <div class="tbl"><table>
+      <tr><th>#</th><th>Answer</th><th>Result</th><th>Why</th></tr><tr><td class="num">1</td><td class="ans">JOHN ADAMS</td><td><span class="pill r">Right</span></td><td>Vice president 1789-1797 under George Washington.</td></tr><tr><td class="num">2</td><td class="ans">JAMES MADISON</td><td><span class="pill w">Wipeout</span></td><td>Never vice president. President 1809-1817.</td></tr><tr><td class="num">3</td><td class="ans">GERALD FORD</td><td><span class="pill r">Right</span></td><td>Vice president 1973-1974 under Richard Nixon.</td></tr><tr><td class="num">4</td><td class="ans">MARTIN VAN BUREN</td><td><span class="pill r">Right</span></td><td>Vice president 1833-1837, then president 1837-1841.</td></tr><tr><td class="num">5</td><td class="ans">RICHARD NIXON</td><td><span class="pill r">Right</span></td><td>Vice president 1953-1961 under Dwight Eisenhower.</td></tr><tr><td class="num">6</td><td class="ans">ULYSSES S. GRANT</td><td><span class="pill w">Wipeout</span></td><td>Never vice president. President 1869-1877.</td></tr><tr><td class="num">7</td><td class="ans">THOMAS JEFFERSON</td><td><span class="pill r">Right</span></td><td>Vice president 1797-1801 under John Adams.</td></tr><tr><td class="num">8</td><td class="ans">HERBERT HOOVER</td><td><span class="pill w">Wipeout</span></td><td>Never vice president. President 1929-1933.</td></tr><tr><td class="num">9</td><td class="ans">CALVIN COOLIDGE</td><td><span class="pill r">Right</span></td><td>Vice president 1921-1923 under Warren G. Harding.</td></tr><tr><td class="num">10</td><td class="ans">HARRY TRUMAN</td><td><span class="pill r">Right</span></td><td>Vice president in 1945 under Franklin D. Roosevelt.</td></tr><tr><td class="num">11</td><td class="ans">DWIGHT EISENHOWER</td><td><span class="pill w">Wipeout</span></td><td>Never vice president. President 1953-1961 (Nixon was his vice president).</td></tr><tr><td class="num">12</td><td class="ans">GEORGE H.W. BUSH</td><td><span class="pill r">Right</span></td><td>Vice president 1981-1989 under Ronald Reagan.</td></tr>
+    </table></div>
+    <p class="src">Sources: <a href="https://en.wikipedia.org/wiki/List_of_vice_presidents_of_the_United_States">List of vice presidents of the United States</a>, <a href="https://en.wikipedia.org/wiki/List_of_presidents_of_the_United_States">List of presidents of the United States</a></p>
+  </article>
+  <article class="board-block">
+    <div class="bhead">
+      <h3>Challenge Round, board 3 <span class="tag">Round2-3.txt</span></h3>
+      <p class="lead">Played only if the boards split 1-1. The Round 1 leader opens.</p>
+    </div>
+    <div class="set">
+      <div class="topic">PLAYERS WHOSE NUMBERS THE YANKEES RETIRED</div>
+      <div class="grid c4"><div class="mon w"><span class="n">1</span><span class="t">ROGER<br>CLEMENS</span><span class="k">Wipeout</span></div><div class="mon r"><span class="n">2</span><span class="t">LOU<br>GEHRIG</span><span class="k">Right</span></div><div class="mon r"><span class="n">3</span><span class="t">PAUL<br>O'NEILL</span><span class="k">Right</span></div><div class="mon r"><span class="n">4</span><span class="t">MICKEY<br>MANTLE</span><span class="k">Right</span></div><div class="mon w"><span class="n">5</span><span class="t">DAVE<br>WINFIELD</span><span class="k">Wipeout</span></div><div class="mon r"><span class="n">6</span><span class="t">BABE<br>RUTH</span><span class="k">Right</span></div><div class="mon r"><span class="n">7</span><span class="t">DON<br>MATTINGLY</span><span class="k">Right</span></div><div class="mon w"><span class="n">8</span><span class="t">ALEX<br>RODRIGUEZ</span><span class="k">Wipeout</span></div><div class="mon r"><span class="n">9</span><span class="t">YOGI<br>BERRA</span><span class="k">Right</span></div><div class="mon r"><span class="n">10</span><span class="t">JOE<br>DIMAGGIO</span><span class="k">Right</span></div><div class="mon w"><span class="n">11</span><span class="t">GOOSE<br>GOSSAGE</span><span class="k">Wipeout</span></div><div class="mon r"><span class="n">12</span><span class="t">DEREK<br>JETER</span><span class="k">Right</span></div></div>
+    </div>
+    <p class="say">Host says: &ldquo;Which of these players had their uniform numbers retired by the Yankees?&rdquo;</p><p class="note">Host note: Current as of November 2026 (Wikipedia's New York Yankees article).</p>
+    <div class="tbl"><table>
+      <tr><th>#</th><th>Answer</th><th>Result</th><th>Why</th></tr><tr><td class="num">1</td><td class="ans">ROGER CLEMENS</td><td><span class="pill w">Wipeout</span></td><td>His No. 22 is not retired.</td></tr><tr><td class="num">2</td><td class="ans">LOU GEHRIG</td><td><span class="pill r">Right</span></td><td>No. 4, retired in 1939, the first retired number in baseball.</td></tr><tr><td class="num">3</td><td class="ans">PAUL O'NEILL</td><td><span class="pill r">Right</span></td><td>No. 21, retired in 2022.</td></tr><tr><td class="num">4</td><td class="ans">MICKEY MANTLE</td><td><span class="pill r">Right</span></td><td>No. 7, retired in 1969.</td></tr><tr><td class="num">5</td><td class="ans">DAVE WINFIELD</td><td><span class="pill w">Wipeout</span></td><td>His No. 31 is not retired (he is in the Hall of Fame).</td></tr><tr><td class="num">6</td><td class="ans">BABE RUTH</td><td><span class="pill r">Right</span></td><td>No. 3, retired in 1948.</td></tr><tr><td class="num">7</td><td class="ans">DON MATTINGLY</td><td><span class="pill r">Right</span></td><td>No. 23, retired in 1997.</td></tr><tr><td class="num">8</td><td class="ans">ALEX RODRIGUEZ</td><td><span class="pill w">Wipeout</span></td><td>His No. 13 is not retired.</td></tr><tr><td class="num">9</td><td class="ans">YOGI BERRA</td><td><span class="pill r">Right</span></td><td>No. 8, retired in 1972 (shared with Bill Dickey).</td></tr><tr><td class="num">10</td><td class="ans">JOE DIMAGGIO</td><td><span class="pill r">Right</span></td><td>No. 5, retired in 1952.</td></tr><tr><td class="num">11</td><td class="ans">GOOSE GOSSAGE</td><td><span class="pill w">Wipeout</span></td><td>His No. 54 is not retired (he is in the Hall of Fame).</td></tr><tr><td class="num">12</td><td class="ans">DEREK JETER</td><td><span class="pill r">Right</span></td><td>No. 2, retired on May 14, 2017.</td></tr>
+    </table></div>
+    <p class="src">Sources: <a href="https://en.wikipedia.org/wiki/New_York_Yankees">New York Yankees</a></p>
+  </article>
+  <article class="board-block">
+    <div class="bhead">
+      <h3>Bonus Round demo <span class="tag">Bonus-Demo.txt</span></h3>
+      <p class="lead">The host demos the round before the real board. 6 right, 6 wrong.</p>
+    </div>
+    <div class="set">
+      <div class="topic">THE SEVEN DWARFS IN DISNEY'S SNOW WHITE</div>
+      <div class="grid c4"><div class="mon r"><span class="n">1</span><span class="t">DOC</span><span class="k">Right</span></div><div class="mon w"><span class="n">2</span><span class="t">JUMPY</span><span class="k">Wipeout</span></div><div class="mon r"><span class="n">3</span><span class="t">GRUMPY</span><span class="k">Right</span></div><div class="mon w"><span class="n">4</span><span class="t">WHEEZY</span><span class="k">Wipeout</span></div><div class="mon r"><span class="n">5</span><span class="t">HAPPY</span><span class="k">Right</span></div><div class="mon w"><span class="n">6</span><span class="t">DIZZY</span><span class="k">Wipeout</span></div><div class="mon r"><span class="n">7</span><span class="t">SLEEPY</span><span class="k">Right</span></div><div class="mon w"><span class="n">8</span><span class="t">STUFFY</span><span class="k">Wipeout</span></div><div class="mon r"><span class="n">9</span><span class="t">BASHFUL</span><span class="k">Right</span></div><div class="mon w"><span class="n">10</span><span class="t">SNIFFY</span><span class="k">Wipeout</span></div><div class="mon r"><span class="n">11</span><span class="t">SNEEZY</span><span class="k">Right</span></div><div class="mon w"><span class="n">12</span><span class="t">BURPY</span><span class="k">Wipeout</span></div></div>
+    </div>
+    <p class="say">Host says: &ldquo;Watch me find six of the Seven Dwarfs from Disney's 1937 film.&rdquo;</p><p class="note">Host note: The seventh dwarf, Dopey, isn't on the board. Every Wipeout is a name Disney considered while developing the film.</p>
+    <div class="tbl"><table>
+      <tr><th>#</th><th>Answer</th><th>Result</th><th>Why</th></tr><tr><td class="num">1</td><td class="ans">DOC</td><td><span class="pill r">Right</span></td><td>One of the seven.</td></tr><tr><td class="num">2</td><td class="ans">JUMPY</td><td><span class="pill w">Wipeout</span></td><td>A name considered during development, not used.</td></tr><tr><td class="num">3</td><td class="ans">GRUMPY</td><td><span class="pill r">Right</span></td><td>One of the seven.</td></tr><tr><td class="num">4</td><td class="ans">WHEEZY</td><td><span class="pill w">Wipeout</span></td><td>A name considered during development, not used.</td></tr><tr><td class="num">5</td><td class="ans">HAPPY</td><td><span class="pill r">Right</span></td><td>One of the seven.</td></tr><tr><td class="num">6</td><td class="ans">DIZZY</td><td><span class="pill w">Wipeout</span></td><td>A name considered during development, not used.</td></tr><tr><td class="num">7</td><td class="ans">SLEEPY</td><td><span class="pill r">Right</span></td><td>One of the seven.</td></tr><tr><td class="num">8</td><td class="ans">STUFFY</td><td><span class="pill w">Wipeout</span></td><td>A name considered during development, not used.</td></tr><tr><td class="num">9</td><td class="ans">BASHFUL</td><td><span class="pill r">Right</span></td><td>One of the seven.</td></tr><tr><td class="num">10</td><td class="ans">SNIFFY</td><td><span class="pill w">Wipeout</span></td><td>A name considered during development, not used.</td></tr><tr><td class="num">11</td><td class="ans">SNEEZY</td><td><span class="pill r">Right</span></td><td>One of the seven.</td></tr><tr><td class="num">12</td><td class="ans">BURPY</td><td><span class="pill w">Wipeout</span></td><td>A name considered during development, not used.</td></tr>
+    </table></div>
+    <p class="src">Sources: <a href="https://en.wikipedia.org/wiki/Seven_Dwarfs">Seven Dwarfs</a>, <a href="https://en.wikipedia.org/wiki/Snow_White_and_the_Seven_Dwarfs_(film)">Snow White and the Seven Dwarfs (film)</a></p>
+  </article>
+  <article class="board-block">
+    <div class="bhead">
+      <h3>Bonus Round <span class="tag">Bonus.txt</span></h3>
+      <p class="lead">6 right, 6 wrong. Sixty seconds to light all six right answers for the car.</p>
+    </div>
+    <div class="set">
+      <div class="topic">ELEMENTS WITH ONE-LETTER CHEMICAL SYMBOLS</div>
+      <div class="grid c4"><div class="mon w"><span class="n">1</span><span class="t">SODIUM</span><span class="k">Wipeout</span></div><div class="mon r"><span class="n">2</span><span class="t">CARBON</span><span class="k">Right</span></div><div class="mon w"><span class="n">3</span><span class="t">NEON</span><span class="k">Wipeout</span></div><div class="mon r"><span class="n">4</span><span class="t">TUNGSTEN</span><span class="k">Right</span></div><div class="mon r"><span class="n">5</span><span class="t">IODINE</span><span class="k">Right</span></div><div class="mon w"><span class="n">6</span><span class="t">CALCIUM</span><span class="k">Wipeout</span></div><div class="mon w"><span class="n">7</span><span class="t">HELIUM</span><span class="k">Wipeout</span></div><div class="mon r"><span class="n">8</span><span class="t">HYDROGEN</span><span class="k">Right</span></div><div class="mon w"><span class="n">9</span><span class="t">IRON</span><span class="k">Wipeout</span></div><div class="mon r"><span class="n">10</span><span class="t">URANIUM</span><span class="k">Right</span></div><div class="mon w"><span class="n">11</span><span class="t">CHLORINE</span><span class="k">Wipeout</span></div><div class="mon r"><span class="n">12</span><span class="t">POTASSIUM</span><span class="k">Right</span></div></div>
+    </div>
+    <p class="say">Host says: &ldquo;Find the six elements whose chemical symbol is a single letter.&rdquo;</p><p class="note">Host note: Fourteen elements have one-letter symbols: H, B, C, N, O, F, P, S, K, V, Y, I, W, U.</p>
+    <div class="tbl"><table>
+      <tr><th>#</th><th>Answer</th><th>Result</th><th>Why</th></tr><tr><td class="num">1</td><td class="ans">SODIUM</td><td><span class="pill w">Wipeout</span></td><td>Na, from the Neo-Latin natrium.</td></tr><tr><td class="num">2</td><td class="ans">CARBON</td><td><span class="pill r">Right</span></td><td>C.</td></tr><tr><td class="num">3</td><td class="ans">NEON</td><td><span class="pill w">Wipeout</span></td><td>Ne.</td></tr><tr><td class="num">4</td><td class="ans">TUNGSTEN</td><td><span class="pill r">Right</span></td><td>W, from wolfram (its German name).</td></tr><tr><td class="num">5</td><td class="ans">IODINE</td><td><span class="pill r">Right</span></td><td>I.</td></tr><tr><td class="num">6</td><td class="ans">CALCIUM</td><td><span class="pill w">Wipeout</span></td><td>Ca.</td></tr><tr><td class="num">7</td><td class="ans">HELIUM</td><td><span class="pill w">Wipeout</span></td><td>He.</td></tr><tr><td class="num">8</td><td class="ans">HYDROGEN</td><td><span class="pill r">Right</span></td><td>H.</td></tr><tr><td class="num">9</td><td class="ans">IRON</td><td><span class="pill w">Wipeout</span></td><td>Fe, from the Latin ferrum.</td></tr><tr><td class="num">10</td><td class="ans">URANIUM</td><td><span class="pill r">Right</span></td><td>U.</td></tr><tr><td class="num">11</td><td class="ans">CHLORINE</td><td><span class="pill w">Wipeout</span></td><td>Cl.</td></tr><tr><td class="num">12</td><td class="ans">POTASSIUM</td><td><span class="pill r">Right</span></td><td>K, from the Latin kalium.</td></tr>
+    </table></div>
+    <p class="src">Sources: <a href="https://en.wikipedia.org/wiki/List_of_chemical_elements">List of chemical elements</a>, <a href="https://en.wikipedia.org/wiki/Chemical_symbol">Chemical symbol</a></p>
+  </article>
+</section>
+
+<section>
+  <h2>House rules and simplifications</h2>
+  <ul>
+    <li><b>The kit's rules govern play.</b> Where the kit differs from the show, the kit wins.</li>
+    <li><b>Game 0 only.</b> Only Game 0 was opened. Games 1 to 5 stayed closed.</li>
+    <li><b>Round 1 leaves out Ohio and Pennsylvania.</b> Both border Ontario, but leaving them off keeps the 11 right answers clear-cut.</li>
+    <li><b>The Yankees board is current as of November 2026.</b> If the team retires one of the four Wipeout numbers later, the board needs an update.</li>
+    <li><b>The demo board's Wipeouts are real history.</b> All six are names Disney considered for the dwarfs during development.</li>
+    <li><b>Prizes are up to the host.</b> The sources don't name the Hot Spot or Challenge Round prizes.</li>
+    <li><b>Classroom-safe content.</b> Game 0's prank-call board set the format, not the tone.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Sources</h2>
+  <ul>
+    <li><a href="https://en.wikipedia.org/wiki/Wipeout_(1988_game_show)">Wikipedia: Wipeout (1988 game show)</a>, for rules, dates, and production details</li>
+    <li><a href="https://www.loogslair.com/gameshow/rules/wipeout.html">Loogslair: Wipeout rules</a> and <a href="https://allthetropes.org/wiki/Wipeout_(1988_game_show)">All The Tropes</a>, for play details</li>
+    <li><a href="https://www.thetvdb.com/series/wipeout/allseasons/official">TheTVDB episode guide</a>, for real 1988 categories</li>
+    <li><a href="https://illustriousgameshowpage.com/tomarkentribute.html">The Illustrious Game Show Page: A Tribute to Tomarken</a></li>
+    <li>Aubrey's kit: <code>WIPEOUT Rules.pdf</code>, <code>WIPEOUT - CPanel Operation Guide.pdf</code>, the Builder, panel, and game programs, and Game 0</li>
+    <li>Sources for each answer are listed under its board above</li>
+  </ul>
+  <p class="lead">Fandom, TV Tropes, Game Show Central, and tviv.org couldn't be read. The Brownsville Gamer playlists page came back empty, so Aubrey's own Wipeout episodes weren't reviewed.</p>
+</section>
+
+</div></main>
+
+</body></html>

@@ -1,0 +1,376 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Headline Chasers Project Report</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@600;700&family=Source+Sans+3:wght@400;600;700&family=Courier+Prime:wght@400;700&family=UnifrakturMaguntia&display=swap">
+<style>
+/* Layout: a press-room proof sheet. Each headline is a small paper proof (masthead, gapped headline, red date bar) beside its clues and follow-ups. */
+:root {
+  --bg: #eef0ec; --surface: #ffffff; --ink: #15191c; --muted: #58616a; --line: #d3d8d1; --band: #e4e8e2;
+  --accent: #b3122e; --on-accent: #ffffff; --paper: #f8f8f4; --gap: #9aa39a; --good: #1f7a45; --warn: #a2600c;
+  --head: "Archivo Narrow", "Arial Narrow", "Helvetica Neue", sans-serif;
+  --body: "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
+  --type: "Courier Prime", "Courier New", ui-monospace, monospace;
+  --mast: "UnifrakturMaguntia", "Old English Text MT", Georgia, serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #111417; --surface: #191d21; --ink: #e6e8ea; --muted: #9ca5ad; --line: #2b3137; --band: #20262b;
+  --accent: #ff6b80; --on-accent: #1a0a0e; --paper: #1d2226; --gap: #5f6a72; --good: #6fcf97; --warn: #f0b35a; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #111417; --surface: #191d21; --ink: #e6e8ea; --muted: #9ca5ad; --line: #2b3137; --band: #20262b;
+  --accent: #ff6b80; --on-accent: #1a0a0e; --paper: #1d2226; --gap: #5f6a72; --good: #6fcf97; --warn: #f0b35a; color-scheme: dark }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.5; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+header { background: var(--surface); border-bottom: 1px solid var(--line); }
+header .wrap { padding-block: 34px 26px; display: grid; gap: 10px; }
+main .wrap { padding-block: 28px 60px; display: grid; gap: 44px; }
+.eyebrow { font-family: var(--type); font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+h1 { font-family: var(--head); font-weight: 700; font-size: clamp(40px, 6.5vw, 64px); line-height: .95; margin: 0; letter-spacing: -.01em; text-wrap: balance; }
+h1 em { font-style: normal; color: var(--accent); }
+h2 { font-family: var(--head); font-weight: 700; font-size: 30px; line-height: 1.05; margin: 0; text-transform: uppercase; letter-spacing: .01em; text-wrap: balance; }
+h3 { font-family: var(--head); font-weight: 600; font-size: 21px; margin: 6px 0 0; }
+p { margin: 0; max-width: 72ch; }
+.lead { color: var(--muted); font-size: 18px; }
+.muted { color: var(--muted); }
+section { display: grid; gap: 14px; min-width: 0; }
+.counts { display: flex; flex-wrap: wrap; gap: 30px; margin-top: 6px; }
+.count { display: grid; }
+.count b { font-family: var(--head); font-size: 44px; line-height: 1; font-variant-numeric: tabular-nums; }
+.count span { font-size: 13px; color: var(--muted); }
+.tbl { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 3px; min-width: 0; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; }
+th { text-align: left; font-family: var(--type); font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); padding: 9px 12px; border-bottom: 1px solid var(--line); white-space: nowrap; background: var(--band); }
+td { padding: 8px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+tr:last-child td { border-bottom: 0; }
+td.num { font-variant-numeric: tabular-nums; color: var(--muted); white-space: nowrap; }
+td.mono { font-family: var(--type); white-space: nowrap; }
+tr.wager td { background: var(--band); }
+small { font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
+code { font-family: var(--type); font-size: 14px; background: var(--band); padding: 1px 6px; border-radius: 3px; overflow-wrap: anywhere; }
+ol, ul { margin: 0; padding-left: 22px; display: grid; gap: 6px; max-width: 78ch; }
+a { color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ok { color: var(--good); font-weight: 700; white-space: nowrap; }
+.todo { color: var(--warn); font-weight: 700; white-space: nowrap; }
+.story { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: 18px; align-items: start; padding-top: 14px; border-top: 1px solid var(--line); }
+@media (max-width: 860px) { .story { grid-template-columns: minmax(0, 1fr); } }
+.paper { background: var(--paper); border: 1px solid var(--line); box-shadow: 0 1px 0 var(--line), 0 6px 14px -10px rgba(0,0,0,.35); padding: 14px 16px 12px; display: grid; gap: 6px; min-width: 0; }
+.tagline { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-family: var(--type); font-size: 11.5px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); border-bottom: 2px solid var(--ink); padding-bottom: 4px; }
+.masthead { font-family: var(--mast); font-size: 26px; line-height: 1.1; text-align: center; overflow-wrap: anywhere; }
+.alt { font-family: var(--type); font-weight: 700; font-size: 19px; letter-spacing: .12em; text-align: center; color: var(--gap); overflow-wrap: anywhere; }
+.full { font-family: var(--type); font-weight: 700; font-size: 17px; text-align: center; overflow-wrap: anywhere; }
+.date { justify-self: center; font-family: var(--type); font-weight: 700; font-size: 14px; color: var(--on-accent); background: var(--accent); padding: 2px 12px; }
+.detail { display: grid; gap: 8px; min-width: 0; }
+.clues { display: flex; flex-wrap: wrap; gap: 6px; }
+.clue { font-family: var(--type); font-size: 14px; font-weight: 700; border: 1px solid var(--accent); color: var(--accent); padding: 2px 8px; border-radius: 2px; }
+.clue i { font-style: normal; color: var(--muted); margin-right: 6px; }
+.note { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--accent); padding: 12px 14px; display: grid; gap: 6px; }
+.sources { font-size: 13.5px; columns: 2 340px; display: block; }
+.sources li { break-inside: avoid; margin-bottom: 4px; overflow-wrap: anywhere; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<header><div class="wrap">
+  <div class="eyebrow">Game Show Projects &middot; Project report &middot; November 23, 2026</div>
+  <h1>Headline Chasers <em>Project Report</em></h1>
+  <p class="lead">A new /gameshows-headline-chasers command for Aubrey's HEADLINE-2026 kit, built from the kit's own code and the 1985-86 Wink Martindale show, plus Game 5: every headline and newsmaker from October 8 to November 20, 2026.</p>
+  <div class="counts">
+    <div class="count"><b>16</b><span>altered headlines</span></div>
+    <div class="count"><b>6</b><span>voices and covers</span></div>
+    <div class="count"><b>30</b><span>follow-ups + 1 wager</span></div>
+    <div class="count"><b>23</b><span>game text files</span></div>
+    <div class="count"><b>0</b><span>check errors</span></div>
+  </div>
+</div></header>
+<main><div class="wrap">
+
+<section>
+  <h2>Summary</h2>
+  <p>Aubrey picked Headline Chasers as a new show, then asked for a new game built from current events: the past two months up to this past week. The kit was already in the Game Shows 2024 Edition folder, so the job had three parts: research the real show, learn the kit's file format from its programs, and make a game for it. Game 5 is a complete pack: 5 Round 1 headlines, 6 Round 2 newsmakers, 5 Round 3 headlines with the wager question, a tiebreaker, and 5 Headline Extra sections. Every date, clue, and answer was checked against at least one news source, most against two.</p>
+  <div class="tbl"><table>
+    <tr><th>Item</th><th>Where it is</th></tr>
+    <tr><td>Game folder (23 text files, 6 answer cards)</td><td><code>Desktop\Headline Chasers Game Files\Game5</code></td></tr>
+    <tr><td>Round 2 media list</td><td><code>Desktop\Headline Chasers Game Files\Game5 - Round 2 media to add.txt</code></td></tr>
+    <tr><td>Host sheet (14 pages)</td><td><code>Desktop\Headline Chasers-style Game 5 Host Sheet.pdf</code></td></tr>
+    <tr><td>Copy sheet for Google Docs</td><td><code>Desktop\Headline Chasers-style Game 5 Questions - Copy for Google Docs.txt</code></td></tr>
+    <tr><td>New command</td><td><code>~/.claude/skills/gameshows-headline-chasers/SKILL.md</code></td></tr>
+    <tr><td>Programming guide</td><td><code>~/.claude/skills/gameshows-headline-chasers/references/builder-guide.md</code></td></tr>
+    <tr><td>Show bible</td><td><code>~/.claude/skills/gameshows-headline-chasers/references/show-bible.md</code></td></tr>
+    <tr><td>Full research report</td><td><code>reports\Headline Chasers game show format.md</code></td></tr>
+    <tr><td>Pack tool</td><td><code>~/.claude/skills/gameshows-headline-chasers/scripts/hc_pack.py</code></td></tr>
+  </table></div>
+</section>
+
+<section>
+  <h2>Install and finish</h2>
+  <ol>
+    <li>Copy the <code>Game5</code> folder from <code>Desktop\Headline Chasers Game Files</code> into the kit's <code>HEADLINE-2026\Games</code> folder.</li>
+    <li>Add the Round 2 media to <code>Game5\R2</code>: three voice clips as FLV (<code>vid1.flv</code> Taylor Swift, <code>vid3.flv</code> Bruno Mars, <code>vid5.flv</code> Chuck Schumer) and three face-hidden pictures as 960x720 JPG (<code>pix2.jpg</code> Hakeem Jeffries, <code>pix4.jpg</code> Angel Reese, <code>pix6.jpg</code> Kathy Hochul). The media list says what to look for.</li>
+    <li>The answer cards <code>proveout1.jpg</code> to <code>proveout6.jpg</code> are already in <code>R2</code>. They're plain name cards; swap in photos with the same names if you like.</li>
+    <li>Open Headline-Game-1920 and Headline-CPanel, move the game screen to the second display, press Ctrl-F, type the team names and Game Pack Number 5, and click Set Info.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>Testing</h2>
+  <div class="tbl"><table>
+    <tr><th>Check</th><th>Result</th><th>Detail</th></tr>
+    <tr><td>Rebuild Game 0</td><td class="ok">Pass</td><td>The pack tool rebuilt all five Game 0 files byte for byte: CRLF line breaks, the blank line after <code>avMedia</code>, and no break after the last <code>&amp;</code>.</td></tr>
+    <tr><td>Loader read</td><td class="ok">Pass</td><td>A copy of the programs' Flash loader (split on <code>&amp;</code>, then <code>=</code>, then URL-decode) read every file back unchanged, including <code>BOOKS %26 AUTHORS</code>.</td></tr>
+    <tr><td>Game 5 against the standard</td><td class="ok">Pass</td><td>0 errors, 0 warnings: 5 + 5 headlines, 2 lines of 26 characters at most, 4 clues of 20 characters at most with no headline word repeated, real dates, sections, sources, follow-up counts, and no repeat of Game 0.</td></tr>
+    <tr><td>Read back from disk</td><td class="ok">Pass</td><td>All 23 text files on the Desktop match the pack byte for byte, and all six answer cards are present.</td></tr>
+    <tr><td>Dates</td><td class="ok">Pass</td><td>Every event's weekday matches its sources (for example, the World Series clincher on Wednesday, Oct. 28; the CMA Awards on Wednesday, Nov. 18). Papers are dated the morning after.</td></tr>
+    <tr><td>Live game screen</td><td class="todo">Not tested</td><td>Nothing built here has run in the kit yet. The tiebreaker as <code>R3\headline6.txt</code> (a sixth <code>+</code>) follows the panel's code but is unproven.</td></tr>
+  </table></div>
+</section>
+
+<section>
+  <h2>What the kit's code showed</h2>
+  <ul>
+    <li><b>Random letters.</b> The game hides only A-Z and 0-9; spaces and punctuation always show. It deals a third of the letters at the start, then about two-fifteenths more at each of four clues, in a fresh random order every time. The gray proofs below show one sample start.</li>
+    <li><b>Files.</b> <code>R1</code> and <code>R3</code> hold <code>headline1.txt</code> and up; <code>R2</code> holds <code>media#.txt</code> plus <code>vid#.flv</code>, <code>pix#.jpg</code>, and <code>proveout#.jpg</code>; <code>Extra</code> holds <code>bonus.txt</code> and five bonus headlines in category order.</li>
+    <li><b>Not in any file:</b> the paper's section, follow-ups, the wager question, the host's video clue, and every answer. They live on the host sheet.</li>
+    <li><b>Squeeze, not cut.</b> The headline block caps at 885 x 172 and the paper name at 860 wide; long text gets thin instead of cut off.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>How the show works</h2>
+  <p>Headline Chasers ran in syndication from September 9, 1985 to May 23, 1986 (185 episodes), created and hosted by Wink Martindale for Merv Griffin Enterprises, with Johnny Gilbert announcing. Two couples solved &ldquo;Altered Headlines&rdquo;: real events in made-up papers, shown with letters missing. The kit's rules govern play; the 1985 counts are in the right column.</p>
+  <div class="tbl"><table>
+    <tr><th>Round</th><th>The kit</th><th>The 1985 show</th></tr>
+    <tr><td>Round 1 (First Edition)</td><td>5 headlines, $500 down $100 per clue; two $100 follow-ups each</td><td>3 headlines, same values; two $100 toss-ups</td></tr>
+    <tr><td>Round 2</td><td>Up to 3 videos and 3 pictures, $500 down $100; freeze on a wrong buzz; follow-ups</td><td>2 voices and 2 magazine covers; no follow-ups</td></tr>
+    <tr><td>Round 3 (Final Edition)</td><td>5 headlines: $1,000, $800, $600, $200, $100; $200 follow-ups after 1-4</td><td>4 headlines, same ladder (confirmed on tape); follow-ups after 1-3</td></tr>
+    <tr><td>Wager</td><td>After headline 5; higher wager answers first</td><td>After headline 4; &ldquo;play or pass&rdquo;</td></tr>
+    <tr><td>Headline Extra</td><td>5 sections; 5 seconds; $5,000 less $1,000 per clue; exact words</td><td>Same; every couple on tape that bought a clue lost</td></tr>
+  </table></div>
+</section>
+
+<section>
+  <h2>Game 5 &middot; Round 1</h2>
+  <p class="muted">Gray line: one sample of the starting look. Red boxes: the four clues in reveal order.</p>
+  
+<article class="story">
+  <div class="paper">
+    <div class="tagline"><span>Round 1 · Headline 1</span><span>sports section</span></div>
+    <div class="masthead">The Great Lakes Sentinel-Courier</div>
+    <div class="alt" aria-label="Sample starting look">B__W__S __N __R__ W__L_ _E__E_</div>
+    <div class="full">BREWERS WIN FIRST WORLD SERIES</div>
+    <div class="date">October 29, 2026</div>
+  </div>
+  <div class="detail">
+    <p class="clues"><span class="clue"><i>1</i>FALL CLASSIC</span> <span class="clue"><i>2</i>GAME 5 CLINCHER</span> <span class="clue"><i>3</i>MILWAUKEE NINE</span> <span class="clue"><i>4</i>BEER CITY CHAMPS</span></p>
+    <p><b>Solved when:</b> Word for word: BREWERS WIN FIRST WORLD SERIES. &#x27;Milwaukee wins...&#x27; is wrong.</p>
+    <p class="muted">Oct. 28, 2026: Milwaukee beat Tampa Bay 4-1 in Game 5 at Tropicana Field for the franchise&#x27;s first title. <small><a href="https://www.mlb.com/brewers/news/brewers-beat-rays-game-5-win-2026-world-series">mlb.com</a> <a href="https://6abc.com/post/milwaukee-brewers-win-1st-world-series-title-franchise-history-beating-tampa-bay-rays/19988093/">6abc.com</a></small></p>
+    <div class="tbl"><table><tr><th>Value</th><th>Question</th><th>Answer</th><th>Source</th></tr><tr><td class="num">$100</td><td>Which team did the Brewers beat in the World Series?</td><td><b>The Tampa Bay Rays</b> <small>(also: Rays, Tampa Bay)</small></td><td><small><a href="https://www.mlb.com/brewers/news/brewers-beat-rays-game-5-win-2026-world-series">mlb.com</a> <a href="https://6abc.com/post/milwaukee-brewers-win-1st-world-series-title-franchise-history-beating-tampa-bay-rays/19988093/">6abc.com</a></small></td></tr><tr><td class="num">$100</td><td>Which Brewers catcher was named World Series MVP?</td><td><b>William Contreras</b> <small>(also: Contreras)</small></td><td><small><a href="https://www.mlb.com/brewers/news/brewers-beat-rays-game-5-win-2026-world-series">mlb.com</a> <a href="https://thescore.com/mlb/news/3630845">thescore.com</a></small></td></tr></table></div>
+  </div>
+</article>
+<article class="story">
+  <div class="paper">
+    <div class="tagline"><span>Round 1 · Headline 2</span><span>front page section</span></div>
+    <div class="masthead">The Capitol Hill Herald-Dispatch</div>
+    <div class="alt" aria-label="Sample starting look">D__O__A__ W__ C__T__L __ C__G__S_</div>
+    <div class="full">DEMOCRATS WIN CONTROL OF CONGRESS</div>
+    <div class="date">November 4, 2026</div>
+  </div>
+  <div class="detail">
+    <p class="clues"><span class="clue"><i>1</i>MIDTERMS</span> <span class="clue"><i>2</i>HOUSE AND SENATE</span> <span class="clue"><i>3</i>BLUE WAVE</span> <span class="clue"><i>4</i>TRIFECTA ENDS</span></p>
+    <p><b>Solved when:</b> Word for word: DEMOCRATS WIN CONTROL OF CONGRESS.</p>
+    <p class="muted">Nov. 3, 2026: Democrats won majorities in both the House and the Senate, ending the Republicans&#x27; hold on the White House, House, and Senate together. <small><a href="https://www.opb.org/article/2026/11/04/2026-midterms-democrats-win-the-senate/">opb.org</a> <a href="https://www.kuow.org/npr-news/2026-11-03/democrats-win-full-control-of-congress-ushering-in-a-new-era-of-divided-government">kuow.org</a></small></p>
+    <div class="tbl"><table><tr><th>Value</th><th>Question</th><th>Answer</th><th>Source</th></tr><tr><td class="num">$100</td><td>On election night, how many Senate seats did Democrats flip: 3, 5, or 7?</td><td><b>7</b> <small>(also: Seven)</small></td><td><small><a href="https://www.opb.org/article/2026/11/04/2026-midterms-democrats-win-the-senate/">opb.org</a> <a href="https://www.kuow.org/npr-news/2026-11-03/democrats-win-full-control-of-congress-ushering-in-a-new-era-of-divided-government">kuow.org</a></small></td></tr><tr><td class="num">$100</td><td>Which Louisiana Republican is set to lose the Speaker&#x27;s gavel?</td><td><b>Mike Johnson</b> <small>(also: Johnson)</small></td><td><small><a href="https://www.opb.org/article/2026/11/04/2026-midterms-democrats-win-the-senate/">opb.org</a> <a href="https://en.wikipedia.org/wiki/Mike_Johnson">en.wikipedia.org</a></small></td></tr></table></div>
+  </div>
+</article>
+<article class="story">
+  <div class="paper">
+    <div class="tagline"><span>Round 1 · Headline 3</span><span>sports section</span></div>
+    <div class="masthead">The Bay Area Clarion</div>
+    <div class="alt" aria-label="Sample starting look">V__K__I__ W__ W__A __T__ I_ _E__N_ _E__O_</div>
+    <div class="full">VALKYRIES WIN WNBA TITLE IN SECOND SEASON</div>
+    <div class="date">November 1, 2026</div>
+  </div>
+  <div class="detail">
+    <p class="clues"><span class="clue"><i>1</i>EXPANSION TEAM</span> <span class="clue"><i>2</i>GOLDEN STATE</span> <span class="clue"><i>3</i>GAME 7 THRILLER</span> <span class="clue"><i>4</i>68-63 FINAL</span></p>
+    <p><b>Solved when:</b> Word for word: VALKYRIES WIN WNBA TITLE IN SECOND SEASON.</p>
+    <p class="muted">Oct. 31, 2026: Golden State beat the Atlanta Dream 68-63 at Chase Center in the first Game 7 in WNBA Finals history, the fastest title ever for an expansion team. <small><a href="https://www.ajc.com/news/2026/10/gabby-williams-leads-valkyries-to-wnba-championship-in-second-season-beating-dream-68-63-in-game-7/">ajc.com</a> <a href="https://www.thescore.com/wnba/news/3640862">thescore.com</a></small></p>
+    <div class="tbl"><table><tr><th>Value</th><th>Question</th><th>Answer</th><th>Source</th></tr><tr><td class="num">$100</td><td>Which team did the Valkyries beat in Game 7?</td><td><b>The Atlanta Dream</b> <small>(also: Dream, Atlanta)</small></td><td><small><a href="https://www.ajc.com/news/2026/10/gabby-williams-leads-valkyries-to-wnba-championship-in-second-season-beating-dream-68-63-in-game-7/">ajc.com</a></small></td></tr><tr><td class="num">$100</td><td>Who was named Finals MVP after scoring 30 points in Game 7?</td><td><b>Gabby Williams</b> <small>(also: Williams)</small></td><td><small><a href="https://www.thescore.com/wnba/news/3640862">thescore.com</a> <a href="https://sfstandard.com/2026/10/31/gabby-williams-wnba-finals-mvp-valkyries-dream/">sfstandard.com</a></small></td></tr></table></div>
+  </div>
+</article>
+<article class="story">
+  <div class="paper">
+    <div class="tagline"><span>Round 1 · Headline 4</span><span>national news section</span></div>
+    <div class="masthead">The Gulf Coast Tribune-Ledger</div>
+    <div class="alt" aria-label="Sample starting look">I__I__ S__M_ _L__I__ P__H__D__</div>
+    <div class="full">ISAIAS SLAMS FLORIDA PANHANDLE</div>
+    <div class="date">October 10, 2026</div>
+  </div>
+  <div class="detail">
+    <p class="clues"><span class="clue"><i>1</i>HURRICANE</span> <span class="clue"><i>2</i>CATEGORY 2</span> <span class="clue"><i>3</i>GULF COAST</span> <span class="clue"><i>4</i>NEAR DESTIN</span></p>
+    <p><b>Solved when:</b> Word for word: ISAIAS SLAMS FLORIDA PANHANDLE.</p>
+    <p class="muted">Oct. 9, 2026: Hurricane Isaias made landfall near Destin as a Category 2 with 105 mph winds, the only hurricane of a record-quiet season so far. <small><a href="https://www.foxweather.com/weather-news/hurricane-isaias-landfall-destructive-winds-life-threatening-flooding">foxweather.com</a> <a href="https://kutv.com/news/nation-world/hurricane-isaias-forecast-to-reach-category-3-over-the-gulf-this-afternoon">kutv.com</a></small></p>
+    <div class="tbl"><table><tr><th>Value</th><th>Question</th><th>Answer</th><th>Source</th></tr><tr><td class="num">$100</td><td>Forecasters blamed the quiet 2026 hurricane season on which Pacific climate pattern?</td><td><b>El Nino</b> <small>(also: El Niño)</small></td><td><small><a href="https://www.natureworldnews.com/articles/73725/20261104/atlantic-has-produced-just-one-hurricane-2026-el-nino-wind-shear-holds-four-weeks-left.htm">natureworldnews.com</a> <a href="https://www.wlrn.org/2026-10-02/will-october-end-the-atlantics-historic-hurricane-pause">wlrn.org</a></small></td></tr><tr><td class="num">$100</td><td>Isaias was the first U.S. hurricane landfall since which October 2024 storm?</td><td><b>Hurricane Milton</b> <small>(also: Milton)</small></td><td><small><a href="https://www.foxweather.com/weather-news/hurricane-isaias-landfall-destructive-winds-life-threatening-flooding">foxweather.com</a> <a href="https://kutv.com/news/nation-world/hurricane-isaias-forecast-to-reach-category-3-over-the-gulf-this-afternoon">kutv.com</a></small></td></tr></table></div>
+  </div>
+</article>
+<article class="story">
+  <div class="paper">
+    <div class="tagline"><span>Round 1 · Headline 5</span><span>entertainment section</span></div>
+    <div class="masthead">The Music Row Chronicle</div>
+    <div class="alt" aria-label="Sample starting look">L__G__Y __M__ C__ E__E__A__E_ _F __A_</div>
+    <div class="full">LANGLEY NAMED CMA ENTERTAINER OF YEAR</div>
+    <div class="date">November 19, 2026</div>
+  </div>
+  <div class="detail">
+    <p class="clues"><span class="clue"><i>1</i>COUNTRY MUSIC</span> <span class="clue"><i>2</i>NASHVILLE GALA</span> <span class="clue"><i>3</i>ALABAMA SINGER</span> <span class="clue"><i>4</i>&#x27;DANDELION&#x27; STAR</span></p>
+    <p><b>Solved when:</b> Word for word: LANGLEY NAMED CMA ENTERTAINER OF YEAR.</p>
+    <p class="muted">Nov. 18, 2026: Ella Langley won Entertainer of the Year at the 60th CMA Awards at Nashville&#x27;s Bridgestone Arena, among a record-setting night of wins. <small><a href="https://www.wsbtv.com/news/local/ella-langley-dominates-cma-awards-2026/3H3JWSHLGZG7PDP242OAF6ZOSA/">wsbtv.com</a> <a href="https://www.nbcnewyork.com/entertainment/entertainment-news/cma-awards-2026-winners/">nbcnewyork.com</a></small></p>
+    <div class="tbl"><table><tr><th>Value</th><th>Question</th><th>Answer</th><th>Source</th></tr><tr><td class="num">$100</td><td>Which singer hosted the CMA Awards and had won Entertainer of the Year the year before?</td><td><b>Lainey Wilson</b> <small>(also: Wilson)</small></td><td><small><a href="https://www.nbcnewyork.com/entertainment/entertainment-news/cma-awards-2026-winners/">nbcnewyork.com</a> <a href="https://www.wsbtv.com/news/local/ella-langley-dominates-cma-awards-2026/3H3JWSHLGZG7PDP242OAF6ZOSA/">wsbtv.com</a></small></td></tr><tr><td class="num">$100</td><td>Fill in the title of Langley&#x27;s Grammy-nominated hit: &quot;Choosin&#x27; ___.&quot;</td><td><b>Texas</b></td><td><small><a href="https://www.wsbtv.com/news/trending/grammy-nominations-announced-who-made-list/OHLOAGDVDZE5XDFCCYZM7KEPCA/">wsbtv.com</a></small></td></tr></table></div>
+  </div>
+</article>
+</section>
+
+<section>
+  <h2>Game 5 &middot; Round 2: voices and covers</h2>
+  <div class="tbl"><table>
+    <tr><th>#</th><th>Who</th><th>Hint or clues</th><th>Follow-ups ($100)</th></tr>
+    <tr><td class="num">1</td><td><b>Taylor Swift</b><br><small>Voice &middot; you add <code>vid1.flv</code></small></td><td>Host: “I want you to think... pop superstar.”</td><td>Her Album of the Year nominee is &quot;The Life of a ___&quot;? <b>Showgirl</b><br>At the Nov. 18 CMA Awards she performed there for the first time in how many years: 3, 13, or 23? <b>13</b> <small>(also: Thirteen)</small></td></tr><tr><td class="num">2</td><td><b>Hakeem Jeffries</b><br><small>Cover &middot; you add <code>pix2.jpg</code></small></td><td>HOUSE DEMOCRAT / NEW YORK LAWMAKER / MINORITY LEADER / SPEAKER-IN-WAITING</td><td>He succeeded which Californian as leader of the House Democrats in 2023? <b>Nancy Pelosi</b> <small>(also: Pelosi)</small><br>Which New York City borough is the heart of his district? <b>Brooklyn</b></td></tr><tr><td class="num">3</td><td><b>Bruno Mars</b><br><small>Voice &middot; you add <code>vid3.flv</code></small></td><td>Host: “I want you to think... pop showman.”</td><td>He&#x27;s the only man nominated for Album of the Year at the next Grammys. Name the album. <b>The Romantic</b> <small>(also: Romantic)</small><br>Which of his albums won Album of the Year in 2018: &quot;24K Magic,&quot; &quot;Unorthodox Jukebox,&quot; or &quot;Doo-Wops &amp; Hooligans&quot;? <b>24K Magic</b></td></tr><tr><td class="num">4</td><td><b>Angel Reese</b><br><small>Cover &middot; you add <code>pix4.jpg</code></small></td><td>WNBA FORWARD / TRADED IN APRIL / BAYOU BARBIE / ATLANTA DREAM</td><td>From which team was she traded to Atlanta? <b>The Chicago Sky</b> <small>(also: Sky, Chicago)</small><br>She won a 2023 national championship at which college? <b>LSU</b> <small>(also: Louisiana State)</small></td></tr><tr><td class="num">5</td><td><b>Chuck Schumer</b><br><small>Voice &middot; you add <code>vid5.flv</code></small></td><td>Host: “I want you to think... Senate.”</td><td>Which South Dakota Republican is set to lose the Majority Leader&#x27;s job to him? <b>John Thune</b> <small>(also: Thune)</small><br>Schumer first became Senate Majority Leader in which year: 2017, 2021, or 2023? <b>2021</b></td></tr><tr><td class="num">6</td><td><b>Kathy Hochul</b><br><small>Cover &middot; you add <code>pix6.jpg</code></small></td><td>NEW YORK DEMOCRAT / ALBANY&#x27;S CHIEF / BUFFALO NATIVE / REELECTED NOV. 3</td><td>Which Nassau County Republican did she defeat? <b>Bruce Blakeman</b> <small>(also: Blakeman)</small><br>Her running mate helped form the first all-women ticket to win statewide in New York. Who is she? <b>Adrienne Adams</b> <small>(also: Adams)</small></td></tr>
+  </table></div>
+</section>
+
+<section>
+  <h2>Game 5 &middot; Round 3</h2>
+  
+<article class="story">
+  <div class="paper">
+    <div class="tagline"><span>Round 3 · Headline 1</span><span>international section</span></div>
+    <div class="masthead">The International Herald-Journal</div>
+    <div class="alt" aria-label="Sample starting look">P__L__ W__S __B__ P__C_ _R__E</div>
+    <div class="full">PILLAY WINS NOBEL PEACE PRIZE</div>
+    <div class="date">October 10, 2026</div>
+  </div>
+  <div class="detail">
+    <p class="clues"><span class="clue"><i>1</i>NORWEGIAN HONOR</span> <span class="clue"><i>2</i>SOUTH AFRICAN JUDGE</span> <span class="clue"><i>3</i>EX-UN RIGHTS CHIEF</span> <span class="clue"><i>4</i>MANDELA&#x27;S LAWYER</span></p>
+    <p><b>Solved when:</b> Word for word: PILLAY WINS NOBEL PEACE PRIZE.</p>
+    <p class="muted">Oct. 9, 2026: South African jurist Navi Pillay, former UN High Commissioner for Human Rights, won the Nobel Peace Prize &quot;for her efforts to promote peace and international law.&quot; <small><a href="https://www.nobelprize.org/prizes/peace/2026/summary/">nobelprize.org</a> <a href="https://www.aljazeera.com/news/2026/10/9/2026-nobel-peace-prize-awarded-to-navi-pillay">aljazeera.com</a></small></p>
+    <div class="tbl"><table><tr><th>Value</th><th>Question</th><th>Answer</th><th>Source</th></tr><tr><td class="num">$200</td><td>She served as president of the UN&#x27;s international criminal tribunal for which African country?</td><td><b>Rwanda</b></td><td><small><a href="https://courthousenews.com/jurist-navi-pillay-wins-nobel-peace-prize-for-work-from-apartheid-to-global-justice/">courthousenews.com</a> <a href="https://en.wikipedia.org/wiki/Navi_Pillay">en.wikipedia.org</a></small></td></tr><tr><td class="num">$200</td><td>In which city will she receive the prize on December 10?</td><td><b>Oslo</b></td><td><small><a href="https://www.aljazeera.com/news/2026/10/9/2026-nobel-peace-prize-awarded-to-navi-pillay">aljazeera.com</a></small></td></tr></table></div>
+  </div>
+</article>
+<article class="story">
+  <div class="paper">
+    <div class="tagline"><span>Round 3 · Headline 2</span><span>movies section</span></div>
+    <div class="masthead">The Hollywood Marquee Gazette</div>
+    <div class="alt" aria-label="Sample starting look">G__Z__L_ _E__E_ _E__ B__ O__I__ R__O__</div>
+    <div class="full">GODZILLA SEQUEL SETS BOX OFFICE RECORD</div>
+    <div class="date">November 9, 2026</div>
+  </div>
+  <div class="detail">
+    <p class="clues"><span class="clue"><i>1</i>MONSTER MOVIE</span> <span class="clue"><i>2</i>MINUS ZERO</span> <span class="clue"><i>3</i>SUBTITLED SMASH</span> <span class="clue"><i>4</i>TOHO&#x27;S KING</span></p>
+    <p><b>Solved when:</b> Word for word: GODZILLA SEQUEL SETS BOX OFFICE RECORD.</p>
+    <p class="muted">Nov. 6-8, 2026: Godzilla Minus Zero opened to about $31 million, the best North American opening ever for a foreign-language live-action film. <small><a href="https://cinemablend.com/movies/box-office/godzilla-minus-zero-ruled-weekend-box-office-monstrous-milestone">cinemablend.com</a> <a href="https://tribune.com.pk/story/2639319/godzilla-minus-zero-sets-foreign-language-opening-weekend-record">tribune.com.pk</a></small></p>
+    <div class="tbl"><table><tr><th>Value</th><th>Question</th><th>Answer</th><th>Source</th></tr><tr><td class="num">$200</td><td>Minus Zero follows which 2023 Godzilla film that won the Oscar for visual effects?</td><td><b>Godzilla Minus One</b> <small>(also: Minus One)</small></td><td><small><a href="https://en.wikipedia.org/wiki/Godzilla_Minus_One">en.wikipedia.org</a> <a href="https://cinemablend.com/movies/box-office/godzilla-minus-zero-ruled-weekend-box-office-monstrous-milestone">cinemablend.com</a></small></td></tr><tr><td class="num">$200</td><td>The record it broke belonged to which Jet Li martial-arts epic?</td><td><b>Hero</b></td><td><small><a href="https://tribune.com.pk/story/2639319/godzilla-minus-zero-sets-foreign-language-opening-weekend-record">tribune.com.pk</a> <a href="https://en.wikipedia.org/wiki/Hero_(2002_film)">en.wikipedia.org</a></small></td></tr></table></div>
+  </div>
+</article>
+<article class="story">
+  <div class="paper">
+    <div class="tagline"><span>Round 3 · Headline 3</span><span>sports section</span></div>
+    <div class="masthead">The Wrigleyville Daily Ledger</div>
+    <div class="alt" aria-label="Sample starting look">C__W-__M__R__G, __V__E_ _I_ _V_ _W__D_</div>
+    <div class="full">CROW-ARMSTRONG, ALVAREZ WIN MVP AWARDS</div>
+    <div class="date">November 13, 2026</div>
+  </div>
+  <div class="detail">
+    <p class="clues"><span class="clue"><i>1</i>BASEBALL HONORS</span> <span class="clue"><i>2</i>UNANIMOUS VOTES</span> <span class="clue"><i>3</i>CUBS AND ASTROS</span> <span class="clue"><i>4</i>FIRST-TIME WINNERS</span></p>
+    <p><b>Solved when:</b> Word for word: CROW-ARMSTRONG, ALVAREZ WIN MVP AWARDS. Names in either order is the host&#x27;s call.</p>
+    <p class="muted">Nov. 12, 2026: The Cubs&#x27; Pete Crow-Armstrong (NL) and the Astros&#x27; Yordan Alvarez (AL) each won MVP unanimously, both for the first time. <small><a href="https://www.mlb.com/news/2026-mlb-mvp-award-winners">mlb.com</a> <a href="https://www.thelines.com/mlb/pete-crow-armstrong-and-yordan-alvarez-win-2026-mlb-mvp-awards/">thelines.com</a></small></p>
+    <div class="tbl"><table><tr><th>Value</th><th>Question</th><th>Answer</th><th>Source</th></tr><tr><td class="num">$200</td><td>Crow-Armstrong led the majors in home runs with how many: 38, 45, or 52?</td><td><b>45</b> <small>(also: Forty-five)</small></td><td><small><a href="https://www.thelines.com/mlb/pete-crow-armstrong-and-yordan-alvarez-win-2026-mlb-mvp-awards/">thelines.com</a> <a href="https://www.nbcbayarea.com/mlb/yordan-alvarez-pete-crow-armstrong-mlb-mvp-award-astros-cubs/4174114/">nbcbayarea.com</a></small></td></tr><tr><td class="num">$200</td><td>Which four-time MVP finished second in the National League voting?</td><td><b>Shohei Ohtani</b> <small>(also: Ohtani)</small></td><td><small><a href="https://www.thelines.com/mlb/pete-crow-armstrong-and-yordan-alvarez-win-2026-mlb-mvp-awards/">thelines.com</a> <a href="https://abc7.com/post/dodgers-star-shohei-ohtani-wins-second-nl-mvp-award/18152903/">abc7.com</a></small></td></tr></table></div>
+  </div>
+</article>
+<article class="story">
+  <div class="paper">
+    <div class="tagline"><span>Round 3 · Headline 4</span><span>city life section</span></div>
+    <div class="masthead">The Manhattan Morning Courier</div>
+    <div class="alt" aria-label="Sample starting look">S__D_ _I__ N__ Y__K __R__H__ I_ _E__T</div>
+    <div class="full">SWEDE WINS NEW YORK MARATHON IN DEBUT</div>
+    <div class="date">November 2, 2026</div>
+  </div>
+  <div class="detail">
+    <p class="clues"><span class="clue"><i>1</i>ROAD RACE</span> <span class="clue"><i>2</i>FIVE BOROUGHS</span> <span class="clue"><i>3</i>SCANDINAVIAN</span> <span class="clue"><i>4</i>FIRST 26.2</span></p>
+    <p><b>Solved when:</b> Word for word: SWEDE WINS NEW YORK MARATHON IN DEBUT.</p>
+    <p class="muted">Nov. 1, 2026: Sweden&#x27;s Andreas Almgren won the NYC Marathon in 2:06:01 in his first marathon, pulling away from Italy&#x27;s Yemaneberhan Crippa in the last mile. <small><a href="https://www.tpr.org/news/2026-11-01/new-york-city-marathon-swedens-almgren-and-kenyas-chepkirui-win-as-60-000-take-part">tpr.org</a> <a href="https://marathonhandbook.com/2026-nyc-marathon-results/">marathonhandbook.com</a></small></p>
+    <div class="tbl"><table><tr><th>Value</th><th>Question</th><th>Answer</th><th>Source</th></tr><tr><td class="num">$200</td><td>Which Kenyan runner won the women&#x27;s race?</td><td><b>Sheila Chepkirui</b> <small>(also: Chepkirui)</small></td><td><small><a href="https://www.tpr.org/news/2026-11-01/new-york-city-marathon-swedens-almgren-and-kenyas-chepkirui-win-as-60-000-take-part">tpr.org</a> <a href="https://marathonhandbook.com/2026-nyc-marathon-results/">marathonhandbook.com</a></small></td></tr><tr><td class="num">$200</td><td>About how many runners took part: 30,000, 45,000, or 60,000?</td><td><b>60,000</b> <small>(also: Sixty thousand)</small></td><td><small><a href="https://www.tpr.org/news/2026-11-01/new-york-city-marathon-swedens-almgren-and-kenyas-chepkirui-win-as-60-000-take-part">tpr.org</a></small></td></tr></table></div>
+  </div>
+</article>
+<article class="story">
+  <div class="paper">
+    <div class="tagline"><span>Round 3 · Headline 5</span><span>political section</span></div>
+    <div class="masthead">The Northern Lights Star-Beacon</div>
+    <div class="alt" aria-label="Sample starting look">P__T__A __S__T_ _U__I__N __ A__S__</div>
+    <div class="full">PELTOLA UNSEATS SULLIVAN IN ALASKA</div>
+    <div class="date">November 18, 2026</div>
+  </div>
+  <div class="detail">
+    <p class="clues"><span class="clue"><i>1</i>FINAL RACE CALLED</span> <span class="clue"><i>2</i>DEMOCRATIC PICKUP</span> <span class="clue"><i>3</i>LAST FRONTIER</span> <span class="clue"><i>4</i>56TH SEAT</span></p>
+    <p><b>Solved when:</b> Word for word: PELTOLA UNSEATS SULLIVAN IN ALASKA.</p>
+    <p class="muted">Nov. 17, 2026: The AP called Alaska&#x27;s Senate race for Democrat Mary Peltola over Republican Sen. Dan Sullivan, the last Senate race of the midterms. She will be the first Alaska Native person in the U.S. Senate. <small><a href="https://alaskapublic.org/news/politics/elections/2026-11-17/mary-peltola-wins-u-s-senate-seat-in-alaska">alaskapublic.org</a> <a href="https://www.adn.com/politics/2026/11/17/democrat-mary-peltola-wins-us-senate-race-in-alaska-beating-incumbent-republican-dan-sullivan/">adn.com</a></small></p>
+    <div class="tbl"><table><tr><th>Value</th><th>Question</th><th>Answer</th><th>Source</th></tr><tr class="wager"><td class="num">Wager</td><td>Before this race, Mary Peltola represented Alaska in which chamber of Congress?</td><td><b>The U.S. House of Representatives</b> <small>(also: The House)</small></td><td><small><a href="https://en.wikipedia.org/wiki/Mary_Peltola">en.wikipedia.org</a> <a href="https://alaskapublic.org/news/politics/elections/2026-11-17/mary-peltola-wins-u-s-senate-seat-in-alaska">alaskapublic.org</a></small></td></tr></table></div>
+  </div>
+</article>
+  <h3>Only if tied after the wager</h3>
+  
+<article class="story">
+  <div class="paper">
+    <div class="tagline"><span>Tiebreaker · R3 file 6</span><span>movies section</span></div>
+    <div class="masthead">The Capitol City Picayune</div>
+    <div class="alt" aria-label="Sample starting look">N__ H__G__ G__E_ _I__ O__N_</div>
+    <div class="full">NEW HUNGER GAMES FILM OPENS</div>
+    <div class="date">November 20, 2026</div>
+  </div>
+  <div class="detail">
+    <p class="clues"><span class="clue"><i>1</i>PANEM PREQUEL</span> <span class="clue"><i>2</i>YOUNG HAYMITCH</span> <span class="clue"><i>3</i>SUNRISE ON REAPING</span> <span class="clue"><i>4</i>LIONSGATE RELEASE</span></p>
+    <p><b>Solved when:</b> Word for word: NEW HUNGER GAMES FILM OPENS. First team to solve it wins the game.</p>
+    <p class="muted">Nov. 20, 2026: The Hunger Games: Sunrise on the Reaping opened in theaters, the story of young Haymitch Abernathy&#x27;s Games. <small><a href="https://www.boxofficemojo.com/title/tt32558705/">boxofficemojo.com</a> <a href="https://www.the-numbers.com/movie/Hunger-Games-The-Sunrise-on-the-Reaping-(2026)">the-numbers.com</a></small></p>
+    
+  </div>
+</article>
+</section>
+
+<section>
+  <h2>Game 5 &middot; Headline Extra</h2>
+  <p class="muted">All five run in &ldquo;The Headline Chasers Gazette,&rdquo; the bonus paper named on the 1985 show. Exact words only.</p>
+  <div class="tbl"><table>
+    <tr><th>#</th><th>Section</th><th>Sample start</th><th>Headline</th><th>Clues ($1,000 each)</th><th>Source</th></tr>
+    <tr><td class="num">1</td><td>SPORTS</td><td class="mono">K__E __N_ _A__O_ _&#x27;O_</td><td class="mono"><b>KANE WINS BALLON D&#x27;OR</b></td><td><small>ENGLAND CAPTAIN / BAYERN STRIKER / LONDON GALA / GOLDEN BALL</small></td><td><small><a href="https://www.itv.com/news/2026-10-26/harry-kane-crowned-first-english-ballon-dor-winner-in-25-years">itv.com</a> <a href="https://www.si.com/soccer/harry-kane-25-year-win-2026-men-ballon-dor">si.com</a></small></td></tr><tr><td class="num">2</td><td>POLITICS</td><td class="mono">B__E__A __E__E_ _A__F__N__ G__E__O_</td><td class="mono"><b>BECERRA ELECTED CALIFORNIA GOVERNOR</b></td><td><small>GOLDEN STATE / SUCCEEDS NEWSOM / BEAT STEVE HILTON / HISTORIC LATINO WIN</small></td><td><small><a href="https://www.nbclosangeles.com/elections/california-governor-election-map-counties-becerra-hilton/3965776/">nbclosangeles.com</a> <a href="https://www.aljazeera.com/amp/news/2026/11/4/key-takeaways-from-the-2026-midterm-elections-in-california">aljazeera.com</a></small></td></tr><tr><td class="num">3</td><td>WORLD AFFAIRS</td><td class="mono">L__A __N_ _O__T_ _E__</td><td class="mono"><b>LULA WINS FOURTH TERM</b></td><td><small>BRAZIL RUNOFF / LEFTIST LEADER / BEAT BOLSONARO / COMEBACK VOTE</small></td><td><small><a href="https://aljazeera.com/news/2026/10/26/lula-holds-off-far-right-with-victory-in-brazil-presidential-election">aljazeera.com</a> <a href="https://www.opb.org/article/2026/10/26/in-stunning-victory-brazils-lula-wins-fourth-presidential-term/">opb.org</a></small></td></tr><tr><td class="num">4</td><td>MUSIC</td><td class="mono">R__E __A__ G__M__ N__I__T__N_</td><td class="mono"><b>RAYE LEADS GRAMMY NOMINATIONS</b></td><td><small>BRITISH SINGER / 11 NODS / TIES BEYONCE / FEBRUARY SHOW</small></td><td><small><a href="https://www.thefader.com/2026/11/16/2027-grammy-nominations-raye-underscores">thefader.com</a> <a href="https://www.deseret.com/entertainment/2026/11/16/grammy-award-nominations-2027">deseret.com</a></small></td></tr><tr><td class="num">5</td><td>BOOKS &amp; AUTHORS</td><td class="mono">C__A__A_ _O__ W__S __B__</td><td class="mono"><b>CANADIAN POET WINS NOBEL</b></td><td><small>STOCKHOLM HONOR / LITERATURE PRIZE / CLASSICS SCHOLAR / ANNE CARSON</small></td><td><small><a href="https://www.nobelprize.org/prizes/literature/2026/summary/">nobelprize.org</a> <a href="https://www.aljazeera.com/news/2026/10/8/canadian-anne-carson-wins-2026-nobel-prize-in-literature">aljazeera.com</a></small></td></tr>
+  </table></div>
+</section>
+
+<section>
+  <h2>House rules and choices</h2>
+  <ul>
+    <li><b>Kit rules govern.</b> Counts and values follow <code>HEADLINE CHASERS Rules.pdf</code>, not the 1985 show.</li>
+    <li><b>Current events only</b> (Aubrey's request for this game): October 8 to November 20, 2026, with three stories from this past week. The real show mixed in &ldquo;way back&rdquo; stories; Game 0 does too.</li>
+    <li><b>Word-for-word judging</b> on headlines, as the show did; each headline's &ldquo;solved when&rdquo; line spells it out.</li>
+    <li><b>Follow-ups are toss-ups</b>, as on the tapes. No penalty for misses (kit rule).</li>
+    <li><b>Equal wagers:</b> the trailing team answers first. The kit and the show leave this open.</li>
+    <li><b>Tiebreaker:</b> one more headline, first to solve wins (the show's rule), written as <code>R3\headline6.txt</code>.</li>
+    <li><b>Answer cards:</b> plain name cards stand in for photos, so the pack is playable once the clips and pictures are in.</li>
+    <li><b>Newspapers are made up</b> and seldom match the story's city, like the show's. Sections follow the show's habit of fitting the story.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Research notes</h2>
+  <div class="note">
+    <p>The written sources on the show are thin: two Wikipedia versions and a fan page that share wording. Most detail came from YouTube auto-captions of seven tapes (the 1984 pilot and six broadcast episodes), which supplied 42 real headlines, the clue style, follow-ups, wagers, and six bonus rounds. To read those captions, the research opened each episode in a new tab in Aubrey's Chrome, used YouTube's transcript panel, and closed the tab. The fan wiki, TV Tropes, and gameshowforum.org blocked access. The Brownsville Gamer channel has no Headline Chasers videos.</p>
+    <p>Game 5's news comes from web searches on November 23, 2026, cross-checked across outlets (AP member stations, MLB.com, NPR, Al Jazeera, nobelprize.org, and others). The Hunger Games prequel's box office wasn't reported yet, so its tiebreaker headline sticks to the release.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Sources</h2>
+  <p class="muted">Show research: <a href="https://en.wikipedia.org/wiki/Headline_Chasers">Wikipedia</a>, <a href="https://timstelevisionshowcase.neocities.org/headlinechasers">Tim's Television Showcase</a>, <a href="https://www.avid.wiki/Merv_Griffin_Enterprises">AVID</a>, and the episode tapes (<a href="https://www.youtube.com/watch?v=YwtyJclypG4">Sept. 10, 1985</a>, <a href="https://www.youtube.com/watch?v=Ngcyb2c3O10">premiere</a>, <a href="https://www.youtube.com/watch?v=6L9xuvi33Nk">1984 pilot</a>). Kit: <code>HEADLINE CHASERS Rules.pdf</code>, the CPanel Operation Guide, and the code in the three programs.</p>
+  <ul class="sources"><li><a href="https://www.mlb.com/brewers/news/brewers-beat-rays-game-5-win-2026-world-series">https://www.mlb.com/brewers/news/brewers-beat-rays-game-5-win-2026-world-series</a></li><li><a href="https://6abc.com/post/milwaukee-brewers-win-1st-world-series-title-franchise-history-beating-tampa-bay-rays/19988093/">https://6abc.com/post/milwaukee-brewers-win-1st-world-series-title-franchise-history-beating-tampa-bay-rays/19988093/</a></li><li><a href="https://thescore.com/mlb/news/3630845">https://thescore.com/mlb/news/3630845</a></li><li><a href="https://www.opb.org/article/2026/11/04/2026-midterms-democrats-win-the-senate/">https://www.opb.org/article/2026/11/04/2026-midterms-democrats-win-the-senate/</a></li><li><a href="https://www.kuow.org/npr-news/2026-11-03/democrats-win-full-control-of-congress-ushering-in-a-new-era-of-divided-government">https://www.kuow.org/npr-news/2026-11-03/democrats-win-full-control-of-congress-ushering-in-a-new-era-of-divided-government</a></li><li><a href="https://en.wikipedia.org/wiki/Mike_Johnson">https://en.wikipedia.org/wiki/Mike_Johnson</a></li><li><a href="https://www.ajc.com/news/2026/10/gabby-williams-leads-valkyries-to-wnba-championship-in-second-season-beating-dream-68-63-in-game-7/">https://www.ajc.com/news/2026/10/gabby-williams-leads-valkyries-to-wnba-championship-in-second-season-beating-dream-68-63-in-game-7/</a></li><li><a href="https://www.thescore.com/wnba/news/3640862">https://www.thescore.com/wnba/news/3640862</a></li><li><a href="https://sfstandard.com/2026/10/31/gabby-williams-wnba-finals-mvp-valkyries-dream/">https://sfstandard.com/2026/10/31/gabby-williams-wnba-finals-mvp-valkyries-dream/</a></li><li><a href="https://www.foxweather.com/weather-news/hurricane-isaias-landfall-destructive-winds-life-threatening-flooding">https://www.foxweather.com/weather-news/hurricane-isaias-landfall-destructive-winds-life-threatening-flooding</a></li><li><a href="https://kutv.com/news/nation-world/hurricane-isaias-forecast-to-reach-category-3-over-the-gulf-this-afternoon">https://kutv.com/news/nation-world/hurricane-isaias-forecast-to-reach-category-3-over-the-gulf-this-afternoon</a></li><li><a href="https://www.natureworldnews.com/articles/73725/20261104/atlantic-has-produced-just-one-hurricane-2026-el-nino-wind-shear-holds-four-weeks-left.htm">https://www.natureworldnews.com/articles/73725/20261104/atlantic-has-produced-just-one-hurricane-2026-el-nino-wind-shear-holds-four-weeks-left.htm</a></li><li><a href="https://www.wlrn.org/2026-10-02/will-october-end-the-atlantics-historic-hurricane-pause">https://www.wlrn.org/2026-10-02/will-october-end-the-atlantics-historic-hurricane-pause</a></li><li><a href="https://www.wsbtv.com/news/local/ella-langley-dominates-cma-awards-2026/3H3JWSHLGZG7PDP242OAF6ZOSA/">https://www.wsbtv.com/news/local/ella-langley-dominates-cma-awards-2026/3H3JWSHLGZG7PDP242OAF6ZOSA/</a></li><li><a href="https://www.nbcnewyork.com/entertainment/entertainment-news/cma-awards-2026-winners/">https://www.nbcnewyork.com/entertainment/entertainment-news/cma-awards-2026-winners/</a></li><li><a href="https://www.wsbtv.com/news/trending/grammy-nominations-announced-who-made-list/OHLOAGDVDZE5XDFCCYZM7KEPCA/">https://www.wsbtv.com/news/trending/grammy-nominations-announced-who-made-list/OHLOAGDVDZE5XDFCCYZM7KEPCA/</a></li><li><a href="https://newschannel9.com/news/entertainment/gallery/taylor-swift-performing-at-60th-annual-cma-awards-in-nashville-tennessee-country-music-i-knew-it-i-knew-you-single-of-the-year-nomination">https://newschannel9.com/news/entertainment/gallery/taylor-swift-performing-at-60th-annual-cma-awards-in-nashville-tennessee-country-music-i-knew-it-i-knew-you-single-of-the-year-nomination</a></li><li><a href="https://stereogum.com/2518141/album-of-the-year-grammy-nominees-2027-include-rosalia-phoebe-bridgers-taylor-swift/news">https://stereogum.com/2518141/album-of-the-year-grammy-nominees-2027-include-rosalia-phoebe-bridgers-taylor-swift/news</a></li><li><a href="https://en.wikipedia.org/wiki/Hakeem_Jeffries">https://en.wikipedia.org/wiki/Hakeem_Jeffries</a></li><li><a href="https://en.wikipedia.org/wiki/24K_Magic_(album)">https://en.wikipedia.org/wiki/24K_Magic_(album)</a></li><li><a href="https://www.wnba.com/news/chicago-sky-trade-angel-reese-to-atlanta-dream">https://www.wnba.com/news/chicago-sky-trade-angel-reese-to-atlanta-dream</a></li><li><a href="https://www.cbsnews.com/chicago/news/chicago-sky-trade-angel-reese-atlanta-dream-draft-picks">https://www.cbsnews.com/chicago/news/chicago-sky-trade-angel-reese-atlanta-dream-draft-picks</a></li><li><a href="https://en.wikipedia.org/wiki/Angel_Reese">https://en.wikipedia.org/wiki/Angel_Reese</a></li><li><a href="https://en.wikipedia.org/wiki/John_Thune">https://en.wikipedia.org/wiki/John_Thune</a></li><li><a href="https://en.wikipedia.org/wiki/Chuck_Schumer">https://en.wikipedia.org/wiki/Chuck_Schumer</a></li><li><a href="https://www.wamc.org/2026-11-03/kathy-hochul-re-elected-new-york-governor-defeats-bruce-blakeman">https://www.wamc.org/2026-11-03/kathy-hochul-re-elected-new-york-governor-defeats-bruce-blakeman</a></li><li><a href="https://en.wikipedia.org/wiki/Kathy_Hochul">https://en.wikipedia.org/wiki/Kathy_Hochul</a></li><li><a href="https://www.fox5ny.com/news/ny-election-results-2026-new-york">https://www.fox5ny.com/news/ny-election-results-2026-new-york</a></li><li><a href="https://www.nobelprize.org/prizes/peace/2026/summary/">https://www.nobelprize.org/prizes/peace/2026/summary/</a></li><li><a href="https://www.aljazeera.com/news/2026/10/9/2026-nobel-peace-prize-awarded-to-navi-pillay">https://www.aljazeera.com/news/2026/10/9/2026-nobel-peace-prize-awarded-to-navi-pillay</a></li><li><a href="https://courthousenews.com/jurist-navi-pillay-wins-nobel-peace-prize-for-work-from-apartheid-to-global-justice/">https://courthousenews.com/jurist-navi-pillay-wins-nobel-peace-prize-for-work-from-apartheid-to-global-justice/</a></li><li><a href="https://en.wikipedia.org/wiki/Navi_Pillay">https://en.wikipedia.org/wiki/Navi_Pillay</a></li><li><a href="https://cinemablend.com/movies/box-office/godzilla-minus-zero-ruled-weekend-box-office-monstrous-milestone">https://cinemablend.com/movies/box-office/godzilla-minus-zero-ruled-weekend-box-office-monstrous-milestone</a></li><li><a href="https://tribune.com.pk/story/2639319/godzilla-minus-zero-sets-foreign-language-opening-weekend-record">https://tribune.com.pk/story/2639319/godzilla-minus-zero-sets-foreign-language-opening-weekend-record</a></li><li><a href="https://en.wikipedia.org/wiki/Godzilla_Minus_One">https://en.wikipedia.org/wiki/Godzilla_Minus_One</a></li><li><a href="https://en.wikipedia.org/wiki/Hero_(2002_film)">https://en.wikipedia.org/wiki/Hero_(2002_film)</a></li><li><a href="https://www.mlb.com/news/2026-mlb-mvp-award-winners">https://www.mlb.com/news/2026-mlb-mvp-award-winners</a></li><li><a href="https://www.thelines.com/mlb/pete-crow-armstrong-and-yordan-alvarez-win-2026-mlb-mvp-awards/">https://www.thelines.com/mlb/pete-crow-armstrong-and-yordan-alvarez-win-2026-mlb-mvp-awards/</a></li><li><a href="https://www.nbcbayarea.com/mlb/yordan-alvarez-pete-crow-armstrong-mlb-mvp-award-astros-cubs/4174114/">https://www.nbcbayarea.com/mlb/yordan-alvarez-pete-crow-armstrong-mlb-mvp-award-astros-cubs/4174114/</a></li><li><a href="https://abc7.com/post/dodgers-star-shohei-ohtani-wins-second-nl-mvp-award/18152903/">https://abc7.com/post/dodgers-star-shohei-ohtani-wins-second-nl-mvp-award/18152903/</a></li><li><a href="https://www.tpr.org/news/2026-11-01/new-york-city-marathon-swedens-almgren-and-kenyas-chepkirui-win-as-60-000-take-part">https://www.tpr.org/news/2026-11-01/new-york-city-marathon-swedens-almgren-and-kenyas-chepkirui-win-as-60-000-take-part</a></li><li><a href="https://marathonhandbook.com/2026-nyc-marathon-results/">https://marathonhandbook.com/2026-nyc-marathon-results/</a></li><li><a href="https://alaskapublic.org/news/politics/elections/2026-11-17/mary-peltola-wins-u-s-senate-seat-in-alaska">https://alaskapublic.org/news/politics/elections/2026-11-17/mary-peltola-wins-u-s-senate-seat-in-alaska</a></li><li><a href="https://www.adn.com/politics/2026/11/17/democrat-mary-peltola-wins-us-senate-race-in-alaska-beating-incumbent-republican-dan-sullivan/">https://www.adn.com/politics/2026/11/17/democrat-mary-peltola-wins-us-senate-race-in-alaska-beating-incumbent-republican-dan-sullivan/</a></li><li><a href="https://en.wikipedia.org/wiki/Mary_Peltola">https://en.wikipedia.org/wiki/Mary_Peltola</a></li><li><a href="https://www.boxofficemojo.com/title/tt32558705/">https://www.boxofficemojo.com/title/tt32558705/</a></li><li><a href="https://www.the-numbers.com/movie/Hunger-Games-The-Sunrise-on-the-Reaping-(2026)">https://www.the-numbers.com/movie/Hunger-Games-The-Sunrise-on-the-Reaping-(2026)</a></li><li><a href="https://www.itv.com/news/2026-10-26/harry-kane-crowned-first-english-ballon-dor-winner-in-25-years">https://www.itv.com/news/2026-10-26/harry-kane-crowned-first-english-ballon-dor-winner-in-25-years</a></li><li><a href="https://www.si.com/soccer/harry-kane-25-year-win-2026-men-ballon-dor">https://www.si.com/soccer/harry-kane-25-year-win-2026-men-ballon-dor</a></li><li><a href="https://www.nbclosangeles.com/elections/california-governor-election-map-counties-becerra-hilton/3965776/">https://www.nbclosangeles.com/elections/california-governor-election-map-counties-becerra-hilton/3965776/</a></li><li><a href="https://www.aljazeera.com/amp/news/2026/11/4/key-takeaways-from-the-2026-midterm-elections-in-california">https://www.aljazeera.com/amp/news/2026/11/4/key-takeaways-from-the-2026-midterm-elections-in-california</a></li><li><a href="https://aljazeera.com/news/2026/10/26/lula-holds-off-far-right-with-victory-in-brazil-presidential-election">https://aljazeera.com/news/2026/10/26/lula-holds-off-far-right-with-victory-in-brazil-presidential-election</a></li><li><a href="https://www.opb.org/article/2026/10/26/in-stunning-victory-brazils-lula-wins-fourth-presidential-term/">https://www.opb.org/article/2026/10/26/in-stunning-victory-brazils-lula-wins-fourth-presidential-term/</a></li><li><a href="https://www.thefader.com/2026/11/16/2027-grammy-nominations-raye-underscores">https://www.thefader.com/2026/11/16/2027-grammy-nominations-raye-underscores</a></li><li><a href="https://www.deseret.com/entertainment/2026/11/16/grammy-award-nominations-2027">https://www.deseret.com/entertainment/2026/11/16/grammy-award-nominations-2027</a></li><li><a href="https://www.nobelprize.org/prizes/literature/2026/summary/">https://www.nobelprize.org/prizes/literature/2026/summary/</a></li><li><a href="https://www.aljazeera.com/news/2026/10/8/canadian-anne-carson-wins-2026-nobel-prize-in-literature">https://www.aljazeera.com/news/2026/10/8/canadian-anne-carson-wins-2026-nobel-prize-in-literature</a></li></ul>
+</section>
+
+</div></main>
+
+</body></html>

@@ -1,0 +1,328 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Tenable Game 2 Report</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800;900&family=Source+Sans+3:wght@400;600;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: a working report. Header with counts, then files, install, testing, kit-code findings, the show,
+   and each list with its tower drawn to the kit's real bar widths (190 px top to 965 px bottom) in the
+   kit's own colors: green for players' lists, blue for the Captain's List, gold for the Final. Montserrat
+   stands in for the kit's Metropolis face. */
+:root {
+  --bg: #f1f0f5; --surface: #ffffff; --ink: #1b1930; --muted: #5c5973; --line: #dcdae6; --band: #e8e6f0;
+  --accent: #5b2d8c; --good: #13795b; --warn: #a3600b;
+  --studio: #0d0c16; --studio-line: #2a2840; --led-ink: #06130e;
+  --green: #22d39b; --blue: #36a9ee; --gold: #f2c230; --tag: #7b3fa0;
+  --display: "Montserrat", "Arial Black", Arial, sans-serif;
+  --body: "Source Sans 3", "Segoe UI", Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #111019; --surface: #191825; --ink: #e9e7f2; --muted: #a29fb8; --line: #2c2a3d; --band: #211f2e;
+  --accent: #c7a4ef; --good: #5fd3a8; --warn: #f0b35a; --studio: #08070f; --studio-line: #2f2c46; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #111019; --surface: #191825; --ink: #e9e7f2; --muted: #a29fb8; --line: #2c2a3d; --band: #211f2e;
+  --accent: #c7a4ef; --good: #5fd3a8; --warn: #f0b35a; --studio: #08070f; --studio-line: #2f2c46; color-scheme: dark }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.5; }
+.wrap { max-width: 1100px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+header { background: var(--studio); color: #f4f2fb; }
+header .wrap { padding-block: 34px 26px; display: grid; gap: 10px; }
+main .wrap { padding-block: 28px 56px; display: grid; gap: 40px; }
+.eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+header .eyebrow { color: #b9b4d6; }
+h1 { font-family: var(--display); font-weight: 900; font-size: clamp(34px, 6vw, 56px); line-height: 1.02; margin: 0; letter-spacing: -.01em; text-wrap: balance; }
+h1 em { font-style: normal; color: var(--green); }
+h2 { font-family: var(--display); font-weight: 800; font-size: 26px; line-height: 1.15; margin: 0; color: var(--accent); text-wrap: balance; }
+h3 { font-family: var(--display); font-weight: 800; font-size: 21px; line-height: 1.2; margin: 2px 0 0; text-wrap: balance; }
+p { margin: 0; max-width: 74ch; }
+.lead { color: var(--muted); }
+header .lead { color: #cfcbe6; }
+section { display: grid; gap: 12px; min-width: 0; }
+.counts { display: flex; flex-wrap: wrap; gap: 28px; margin-top: 8px; }
+.count { display: grid; }
+.count b { font-family: var(--display); font-weight: 900; font-size: 36px; line-height: 1; color: var(--green); font-variant-numeric: tabular-nums; }
+.count span { font-size: 13px; color: #b9b4d6; }
+.tbl { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 4px; min-width: 0; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; }
+th { text-align: left; font-family: var(--mono); font-size: 11px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding: 9px 12px; border-bottom: 1px solid var(--line); white-space: nowrap; background: var(--band); }
+td { padding: 8px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+tr:last-child td { border-bottom: 0; }
+td.num { font-variant-numeric: tabular-nums; color: var(--muted); }
+td.ans { font-weight: 700; }
+small { font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
+small.clue { font-weight: 600; color: var(--accent); }
+code { font-family: var(--mono); font-size: 13px; background: var(--band); padding: 1px 6px; border-radius: 3px; overflow-wrap: anywhere; }
+ol, ul { margin: 0; padding-left: 22px; display: grid; gap: 6px; max-width: 78ch; }
+a { color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ok { color: var(--good); font-weight: 700; white-space: nowrap; }
+.todo { color: var(--warn); font-weight: 700; white-space: nowrap; }
+.list { display: grid; gap: 10px; min-width: 0; padding-top: 14px; border-top: 3px solid var(--line); }
+.lhead { display: grid; gap: 2px; }
+.split { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 16px; align-items: start; }
+@media (max-width: 860px) { .split { grid-template-columns: minmax(0, 1fr); } }
+.tower { margin: 0; background: var(--studio); border: 1px solid var(--studio-line); border-radius: 6px; padding: 14px 12px 12px; display: grid; gap: 8px; min-width: 0; }
+.tower .stack { display: grid; gap: 3px; justify-items: center; }
+.tower .bar { display: flex; align-items: center; justify-content: center; gap: 4px; min-height: 26px; padding: 2px 4px; border-radius: 2px; background: var(--led); color: var(--led-ink); text-align: center; max-width: 100%; }
+.tower .slot { font-family: var(--mono); font-size: 9px; opacity: .55; }
+.tower .txt { font-family: var(--display); font-weight: 800; font-size: 11px; line-height: 1.1; overflow-wrap: anywhere; min-width: 0; }
+.tower figcaption { font-family: var(--display); font-weight: 800; font-size: 11.5px; line-height: 1.25; text-align: center; color: var(--led-ink); background: var(--led); border-radius: 999px; padding: 6px 12px; }
+.tower .tcat { justify-self: center; font-family: var(--display); font-weight: 900; font-size: 15px; color: #f4f2fb; border: 2px solid var(--led); border-radius: 4px; padding: 3px 12px; }
+.tower.green { --led: var(--green); }
+.tower.blue { --led: var(--blue); }
+.tower.gold { --led: var(--gold); }
+.srcs { font-size: 14px; }
+.key { display: flex; flex-wrap: wrap; gap: 14px; font-size: 14px; color: var(--muted); }
+.key span::before { content: ""; display: inline-block; width: 12px; height: 12px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; background: var(--c); }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto; } }
+</style>
+
+<header><div class="wrap">
+  <div class="eyebrow">Game Show Projects &middot; Project report &middot; November 12, 2026</div>
+  <h1>Tenable <em>Game 2</em> Report</h1>
+  <p class="lead">Game 2 for Aubrey's TENABLE-2025 kit: five lists, a two-choice Final, and a host sheet, built to the Game 0 standard and fact-checked for Brownsville Gamer viewers. The /gameshows-tenable command now makes kit files.</p>
+  <div class="counts">
+    <div class="count"><b>7</b><span>lists</span></div>
+    <div class="count"><b>70</b><span>answers, all sourced</span></div>
+    <div class="count"><b>6</b><span>kit files</span></div>
+    <div class="count"><b>24</b><span>source pages</span></div>
+    <div class="count"><b>0</b><span>check errors</span></div>
+  </div>
+</div></header>
+
+<main><div class="wrap">
+
+<section>
+  <h2>Summary</h2>
+  <p>Aubrey asked for kit game files: one game, a general-knowledge mix, played by the kit's rules. The TENABLE-2025 kit was downloaded after the first Tenable session (October 31), so this is the first set written in the kit's own format. Game 2 is the next free pack number; Game 1 already exists in the kit.</p>
+  <div class="tbl"><table>
+    <tr><th>Item</th><th>Where it is</th></tr>
+    <tr><td>Game files (6)</td><td><code>Desktop\Tenable Game Files\Game2\</code> <code>list1.txt</code> to <code>list5.txt</code> and <code>final.txt</code></td></tr>
+    <tr><td>Host sheet</td><td><code>Desktop\Tenable-style Game 2 Host Sheet.pdf</code> (12 pages)</td></tr>
+    <tr><td>Copy sheet for Google Docs</td><td><code>Desktop\Tenable-style Game 2 Questions - Copy for Google Docs.txt</code></td></tr>
+    <tr><td>Programming guide</td><td><code>~/.claude/skills/gameshows-tenable/references/builder-guide.md</code></td></tr>
+    <tr><td>Pack tool</td><td><code>~/.claude/skills/gameshows-tenable/scripts/tenable_pack.py</code></td></tr>
+    <tr><td>Show research</td><td><code>~/.claude/skills/gameshows-tenable/references/show-bible.md</code></td></tr>
+  </table></div>
+  <div class="tbl"><table>
+    <tr><th>File</th><th>Round</th><th>Subject</th><th>Topic on screen</th><th>Type</th></tr><tr><td><code>list1.txt</code></td><td>Round 1</td><td>Video Games</td><td><a href="#list1">The First 10 Pokémon in the National Pokédex</a></td><td>First 10</td></tr><tr><td><code>list2.txt</code></td><td>Round 2</td><td>Food</td><td><a href="#list2">10 Breakfast Cereals by Their Mascots</a></td><td>Clue list</td></tr><tr><td><code>list3.txt</code></td><td>Round 3</td><td>Movies</td><td><a href="#list3">The First 10 Official Disney Princesses</a></td><td>First 10</td></tr><tr><td><code>list4.txt</code></td><td>Round 4</td><td>Music</td><td><a href="#list4">10 Music Stars by Their Birth Names</a></td><td>Clue list</td></tr><tr><td><code>list5.txt</code></td><td>Captain's List</td><td>Sports</td><td><a href="#list5">The 10 Events of the Decathlon</a></td><td>Exact-ten set</td></tr><tr><td><code>final.txt (A)</code></td><td>Final: Choice A</td><td>Geography</td><td><a href="#final-a">The 10 Provinces of Canada</a><br><small>Category: Canada</small></td><td>Exact-ten set</td></tr><tr><td><code>final.txt (B)</code></td><td>Final: Choice B</td><td>History</td><td><a href="#final-b">The First 10 States to Ratify the U.S. Constitution</a><br><small>Category: We the People</small></td><td>First 10</td></tr>
+  </table></div>
+</section>
+
+<section>
+  <h2>Install</h2>
+  <ol>
+    <li>Copy the <code>Game2</code> folder from <code>Desktop\Tenable Game Files</code> into the kit's <code>TENABLE-2025\Games</code> folder, next to <code>Game0</code> and <code>Game1</code>.</li>
+    <li>Open Tenable-Game-1920 and Tenable-CPanel. Move the game screen to the second display (1920x1080) and press Ctrl-F.</li>
+    <li>Type the captain and four players, type <code>2</code> in Game Pack, and click <code>$</code>.</li>
+    <li>Before going live, load each list once (the Q counter, then Captain's List and Final List) to see the towers on the game screen.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>Testing</h2>
+  <div class="tbl"><table>
+    <tr><th>Check</th><th>Result</th><th>Detail</th></tr>
+    <tr><td>Rebuild Game 0</td><td class="ok">Pass</td><td>The pack tool rebuilt <code>list1</code>, <code>list3</code>, <code>list4</code>, <code>list5</code>, and <code>final.txt</code> byte for byte, escapes and line breaks included. <code>list2.txt</code> uses an older hand-made layout (topic last) and reads back the same.</td></tr>
+    <tr><td>Loader read</td><td class="ok">Pass</td><td>A copy of the kit's loader, written from its code, read all six Game 2 files and returned every topic, clue, and answer unchanged. This is a simulation, not the panel itself.</td></tr>
+    <tr><td>Game 2 against the standard</td><td class="ok">Pass</td><td>0 errors and 0 warnings: 7 lists of exactly 10, no box over 2 lines, every glyph in the kit's font, topics unsqueezed, one subject per list, no topic from Game 0 or the October 31 set, no answer given away in the read-aloud text, and a fact and source for every answer.</td></tr>
+    <tr><td>Tower fit</td><td class="ok">Pass</td><td>Every box was measured with the kit's own font widths against its bar. Tightest answer: Snow White in slot 1 of list3.txt, at 78% width. Tightest clue: Sonny the Cuckoo Bird in slot 1, at 77% on two lines. Game 0 goes down to 64% for answers and 45% for clues.</td></tr>
+    <tr><td>Checker catches mistakes</td><td class="ok">Pass</td><td>15 planted problems (a missing answer, a repeat, a giveaway, a reused topic, a missing glyph, a taken pack number, and more) were each caught.</td></tr>
+    <tr><td>Write safety</td><td class="ok">Pass</td><td>The tool refused to write into the kit's folder and refused to overwrite <code>Game2</code>. The kit's <code>Games</code> folder is unchanged.</td></tr>
+    <tr><td>Read back from disk</td><td class="ok">Pass</td><td>All six Desktop files match the plan byte for byte. This page was built only after that check passed.</td></tr>
+    <tr><td>Host sheet</td><td class="ok">Pass</td><td>Text copied from the PDF comes out in one column, with each clue before its answer and the footer last. The copy sheet is UTF-8 with a byte-order mark and Windows line breaks.</td></tr>
+    <tr><td>Fact-check</td><td class="ok">Pass</td><td>All 70 answers were checked against the pages listed with each list. Pokemon.com blocked two pages behind a bot check, so Squirtle and Wartortle come from the Pokemon Database's National Pokédex. Britannica blocked automated reads, so the birth names come from Wikipedia. The Disney lineup's membership sentences and film years were read word for word; the lineup table came through a page summary.</td></tr>
+    <tr><td>Game 1 and GameX</td><td class="todo">Not opened</td><td>Only Game 0 was read (Aubrey's rule). Game 1's files date from minutes after the October 31 list bank, so it likely holds those lists; none of Game 2's topics repeat them.</td></tr>
+    <tr><td>The real Builder</td><td class="todo">Not run</td><td>Game 2 wasn't typed into Tenable-Builder.exe. The format comes from the Builder's code, which writes the same layout.</td></tr>
+    <tr><td>Live game</td><td class="todo">Not run</td><td>No pack built here has been loaded in the panel or shown on the game screen yet. The é in list1's topic matches Game 0's "Café Nervosa", which the kit shows.</td></tr>
+  </table></div>
+</section>
+
+<section>
+  <h2>What the kit's code showed</h2>
+  <p>The Builder, control panel, and game screen are Flash programs. Reading their code settled details the two PDFs leave out.</p>
+  <ul>
+    <li><b>One folder per game.</b> The panel's Q counter loads <code>Games/Game&lt;N&gt;/list&lt;Q&gt;.txt</code> for the players' lists, Captain's List loads <code>list5.txt</code>, and Final List loads <code>final.txt</code>. The game screen reads the same files.</li>
+    <li><b>The panel never shows clues.</b> It shows each answer on one line (<code>~</code> becomes a space). On a clue list the host needs the sheet to match clues to answers.</li>
+    <li><b>The tower is a real triangle.</b> Slot 1 at the top is 190 pixels wide and slot 10 at the bottom is 965. Text is set in Metropolis Extra Bold at 40 pixels and squeezed to fit, never cut off. Two lines always squeeze to 71% height.</li>
+    <li><b>Topics fit two lines at full size</b> (1100 by 84 pixels). Final categories are 125-pixel Metropolis Black squeezed into 450 by 129, so short names read best.</li>
+    <li><b>The Builder escapes for you.</b> It writes <code>%</code>, <code>&amp;</code>, <code>+</code>, and <code>=</code> as <code>%25</code>, <code>%26</code>, <code>%2B</code>, and <code>%3D</code>, turns line breaks into <code>~</code>, and allows 2 lines per box. A list with no clues uses the numbers 1 to 10.</li>
+    <li><b>Accents work.</b> Files are UTF-8, and the font has 288 glyphs (Latin-1 plus Latin Extended-A).</li>
+    <li><b>The money is built in.</b> The panel's ladder is $1,000 to $25,000, with 3 Nominates and 1 Life. The currency button only changes the symbol.</li>
+    <li><b>Sounds load by file name</b> from the kit's <code>SFX</code> folder (the nine answer tracks, Correct, 5th Correct, Untenable Answer, and Walk-Up), so that folder has to stay next to the programs.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>How the show works</h2>
+  <p>Tenable was an ITV daytime quiz hosted by Warwick Davis, from 14 November 2016 to 30 August 2024. One team of five friends, family, or colleagues plays against lists of ten.</p>
+  <div class="tbl"><table>
+    <tr><th>Stage</th><th>How it plays</th></tr>
+    <tr><td>Rounds 1-4</td><td>The captain sends one teammate to each list. The player names items one at a time, and each answer is checked by the tower lighting from the bottom up. One Life covers a mistake; a second ends the round. Five right qualifies the player for the Final and banks 1,000; each further answer climbs the ladder to 25,000 for all ten, with a stick-or-play-on choice after each.</td></tr>
+    <tr><td>Lifelines</td><td>3 Nominates per team (ask a teammate) and an Overrule per round (the captain swaps the answer), both until the fifth right answer.</td></tr>
+    <tr><td>Captain's List</td><td>The captain can't be eliminated and can spend right answers to rescue knocked-out teammates, each one lowering the ladder.</td></tr>
+    <tr><td>The Final</td><td>The team picks one of two categories. Players answer one at a time, captain first; a wrong answer knocks that player out. Ten right wins the whole prize fund (up to 125,000); anything less wins nothing.</td></tr>
+  </table></div>
+  <h3>Show and kit</h3>
+  <p>Aubrey chose the kit's rules. Where the two differ, the kit wins.</p>
+  <div class="tbl"><table>
+    <tr><th>Item</th><th>Real show</th><th>Aubrey's kit</th></tr>
+    <tr><td>Money</td><td>£1,000 to £25,000 per round, up to £125,000</td><td>The same numbers with any currency symbol; Aubrey plays in dollars</td></tr>
+    <tr><td>Overrule on a wrong answer</td><td>If the captain's answer is also wrong, it's one mistake; the rest isn't documented</td><td>The player's wrong answer costs nothing; the captain's answer is then checked as normal</td></tr>
+    <tr><td>Overrule on a right answer</td><td>Shown, no credit</td><td>Same</td></tr>
+    <tr><td>Captain's rescues</td><td>After any money answer, one ladder step each</td><td>From the 5th right answer, before any cash; each removes the top value, down to $2,500 for four rescues</td></tr>
+    <tr><td>Captain's two mistakes</td><td>No money, rescued teammates stay out</td><td>Same</td></tr>
+    <tr><td>Final order</td><td>Captain first, then the order of Rounds 1-4</td><td>Same</td></tr>
+    <tr><td>Nothing banked</td><td>A 500 Final, captain alone</td><td>Not covered; the prize fund starts at zero</td></tr>
+    <tr><td>Repeated answer</td><td>Not documented</td><td>Free retry (Aubrey's house rule)</td></tr>
+  </table></div>
+</section>
+
+<section>
+  <h2>What's in Game 2</h2>
+  <p>Each tower below is drawn to the kit's bar widths, in the kit's colors for that part of the game. The answers show in tower order, slot 1 at the top. On the game screen they stay hidden (or show their clues) until a player names them.</p>
+  <div class="key"><span style="--c: var(--green)">Players' lists (green)</span><span style="--c: var(--blue)">Captain's List (blue)</span><span style="--c: var(--gold)">Final (gold)</span></div>
+  <article class="list" id="list1">
+    <div class="lhead"><span class="eyebrow">list1.txt &middot; Round 1 &middot; Video Games &middot; First 10</span>
+      <h3>The First 10 Pokémon in the National Pokédex</h3></div>
+    
+    <p><b>Read aloud:</b> Name the first 10 Pokémon in the National Pokédex: numbers 1 through 10.</p>
+    <p class="lead"><b>Rules:</b> Pokédex numbers 1 to 10, from the official Pokédex at pokemon.com, checked November 12, 2026. Name the Pokémon; you don't need the numbers. Answers can come in any order.</p>
+    <div class="split">
+      <figure class="tower green" aria-label="Tower for The First 10 Pokémon in the National Pokédex"><div class="stack"><div class="bar" style="width:19.7%"><span class="slot">1</span><span class="txt">Bulbasaur</span></div><div class="bar" style="width:29.5%"><span class="slot">2</span><span class="txt">Ivysaur</span></div><div class="bar" style="width:39.4%"><span class="slot">3</span><span class="txt">Venusaur</span></div><div class="bar" style="width:48.7%"><span class="slot">4</span><span class="txt">Charmander</span></div><div class="bar" style="width:58.0%"><span class="slot">5</span><span class="txt">Charmeleon</span></div><div class="bar" style="width:65.8%"><span class="slot">6</span><span class="txt">Charizard</span></div><div class="bar" style="width:73.6%"><span class="slot">7</span><span class="txt">Squirtle</span></div><div class="bar" style="width:83.4%"><span class="slot">8</span><span class="txt">Wartortle</span></div><div class="bar" style="width:91.2%"><span class="slot">9</span><span class="txt">Blastoise</span></div><div class="bar" style="width:100.0%"><span class="slot">10</span><span class="txt">Caterpie</span></div></div><figcaption>The First 10 Pokémon in the National Pokédex</figcaption></figure>
+      <div class="tbl"><table>
+        <tr><th>Slot</th><th>Answer</th><th>Also accept</th><th>Host's fact and source</th></tr><tr><td class="num">1</td><td class="ans">Bulbasaur</td><td>&ndash;</td><td>No. 1. The Grass starter in Pokémon Red and Blue; evolves into Ivysaur.<br><small><a href="https://www.pokemon.com/us/pokedex/bulbasaur">pokemon.com: bulbasaur</a></small></td></tr><tr><td class="num">2</td><td class="ans">Ivysaur</td><td>&ndash;</td><td>No. 2. Bulbasaur's evolution.<br><small><a href="https://www.pokemon.com/us/pokedex/bulbasaur">pokemon.com: bulbasaur</a></small></td></tr><tr><td class="num">3</td><td class="ans">Venusaur</td><td>&ndash;</td><td>No. 3. Ivysaur's evolution.<br><small><a href="https://www.pokemon.com/us/pokedex/bulbasaur">pokemon.com: bulbasaur</a></small></td></tr><tr><td class="num">4</td><td class="ans">Charmander</td><td>&ndash;</td><td>No. 4. The Fire starter; evolves into Charmeleon.<br><small><a href="https://www.pokemon.com/us/pokedex/charmander">pokemon.com: charmander</a></small></td></tr><tr><td class="num">5</td><td class="ans">Charmeleon</td><td>&ndash;</td><td>No. 5. Charmander's evolution.<br><small><a href="https://www.pokemon.com/us/pokedex/charmander">pokemon.com: charmander</a></small></td></tr><tr><td class="num">6</td><td class="ans">Charizard</td><td>&ndash;</td><td>No. 6. Charmeleon's evolution.<br><small><a href="https://www.pokemon.com/us/pokedex/charmander">pokemon.com: charmander</a></small></td></tr><tr><td class="num">7</td><td class="ans">Squirtle</td><td>&ndash;</td><td>No. 7. The Water starter; evolves into Wartortle.<br><small><a href="https://pokemondb.net/pokedex/national">pokemondb.net: national</a></small></td></tr><tr><td class="num">8</td><td class="ans">Wartortle</td><td>&ndash;</td><td>No. 8. Squirtle's evolution.<br><small><a href="https://pokemondb.net/pokedex/national">pokemondb.net: national</a></small></td></tr><tr><td class="num">9</td><td class="ans">Blastoise</td><td>&ndash;</td><td>No. 9. Wartortle's evolution.<br><small><a href="https://www.pokemon.com/us/pokedex/caterpie">pokemon.com: caterpie</a>, <a href="https://pokemondb.net/pokedex/national">pokemondb.net: national</a></small></td></tr><tr><td class="num">10</td><td class="ans">Caterpie</td><td>&ndash;</td><td>No. 10. A Bug type that evolves into Metapod (No. 11). The brutal one.<br><small><a href="https://www.pokemon.com/us/pokedex/caterpie">pokemon.com: caterpie</a></small></td></tr>
+      </table></div>
+    </div>
+    <p><b>Rulings:</b> Name the species. Spelling doesn't matter out loud, and close pronunciation is fine. A form of a listed Pokémon (Mega Charizard, Gigantamax Venusaur) counts as that Pokémon. A nickname doesn't count.</p>
+    <p><b>Watch for:</b> Metapod (No. 11), Butterfree (No. 12), and Pikachu (No. 25) are wrong. So are the other early Pokémon players reach for, like Weedle, Pidgey, and Rattata.</p>
+    <ul class="srcs"><li><a href="https://www.pokemon.com/us/pokedex/bulbasaur">Pokémon.com Pokédex: Bulbasaur (#0001, with Ivysaur #0002 and Venusaur #0003)</a></li><li><a href="https://www.pokemon.com/us/pokedex/charmander">Pokémon.com Pokédex: Charmander (#0004, with Charmeleon #0005 and Charizard #0006)</a></li><li><a href="https://www.pokemon.com/us/pokedex/caterpie">Pokémon.com Pokédex: Caterpie (#0010, with Blastoise #0009 and Metapod #0011)</a></li><li><a href="https://pokemondb.net/pokedex/national">Pokémon Database: National Pokédex (#0001-#0011, including Squirtle #0007 and Wartortle #0008)</a></li></ul>
+  </article>
+  <article class="list" id="list2">
+    <div class="lhead"><span class="eyebrow">list2.txt &middot; Round 2 &middot; Food &middot; Clue list</span>
+      <h3>10 Breakfast Cereals by Their Mascots</h3></div>
+    
+    <p><b>Read aloud:</b> The tower shows 10 cereal mascots. Name the cereals they sell.</p>
+    <p class="lead"><b>Rules:</b> Name the cereal, not the company. Each mascot goes with one cereal on the board. Checked against Wikipedia's list of breakfast cereal advertising characters and each cereal's article on November 12, 2026. Answers can come in any order.</p>
+    <div class="split">
+      <figure class="tower green" aria-label="Tower for 10 Breakfast Cereals by Their Mascots"><div class="stack"><div class="bar" style="width:19.7%"><span class="slot">1</span><span class="txt">Cocoa Puffs</span></div><div class="bar" style="width:29.5%"><span class="slot">2</span><span class="txt">Corn Flakes</span></div><div class="bar" style="width:39.4%"><span class="slot">3</span><span class="txt">Froot Loops</span></div><div class="bar" style="width:48.7%"><span class="slot">4</span><span class="txt">Frosted Flakes</span></div><div class="bar" style="width:58.0%"><span class="slot">5</span><span class="txt">Golden Crisp</span></div><div class="bar" style="width:65.8%"><span class="slot">6</span><span class="txt">Honey Nut Cheerios</span></div><div class="bar" style="width:73.6%"><span class="slot">7</span><span class="txt">Honey Smacks</span></div><div class="bar" style="width:83.4%"><span class="slot">8</span><span class="txt">Lucky Charms</span></div><div class="bar" style="width:91.2%"><span class="slot">9</span><span class="txt">Raisin Bran</span></div><div class="bar" style="width:100.0%"><span class="slot">10</span><span class="txt">Rice Krispies</span></div></div><figcaption>10 Breakfast Cereals by Their Mascots</figcaption></figure>
+      <div class="tbl"><table>
+        <tr><th>Slot</th><th>Clue, then answer</th><th>Also accept</th><th>Host's fact and source</th></tr><tr><td class="num">1</td><td class="ans"><small class="clue">Sonny the Cuckoo Bird</small><br>Cocoa Puffs</td><td>&ndash;</td><td>General Mills. Sonny has been the mascot since the 1960s.<br><small><a href="https://en.wikipedia.org/wiki/List_of_breakfast_cereal_advertising_characters">en.wikipedia.org: List of breakfast cereal advertising characters</a></small></td></tr><tr><td class="num">2</td><td class="ans"><small class="clue">Cornelius the Rooster</small><br>Corn Flakes</td><td>&ndash;</td><td>Kellogg's. Cornelius, or Corny, debuted on the box in 1957.<br><small><a href="https://en.wikipedia.org/wiki/Corn_flakes">en.wikipedia.org: Corn flakes</a></small></td></tr><tr><td class="num">3</td><td class="ans"><small class="clue">Toucan Sam</small><br>Froot Loops</td><td>Fruit Loops</td><td>Kellogg's.<br><small><a href="https://en.wikipedia.org/wiki/List_of_breakfast_cereal_advertising_characters">en.wikipedia.org: List of breakfast cereal advertising characters</a></small></td></tr><tr><td class="num">4</td><td class="ans"><small class="clue">Tony the Tiger</small><br>Frosted Flakes</td><td>&ndash;</td><td>Kellogg's. Tony has been on the box since the early 1950s.<br><small><a href="https://en.wikipedia.org/wiki/List_of_breakfast_cereal_advertising_characters">en.wikipedia.org: List of breakfast cereal advertising characters</a></small></td></tr><tr><td class="num">5</td><td class="ans"><small class="clue">Sugar Bear</small><br>Golden Crisp</td><td>Sugar Crisp, Super Sugar Crisp, Super Golden Crisp</td><td>Post. Sold as Sugar Crisp from 1949 and Super Sugar Crisp from 1967.<br><small><a href="https://en.wikipedia.org/wiki/Golden_Crisp">en.wikipedia.org: Golden Crisp</a></small></td></tr><tr><td class="num">6</td><td class="ans"><small class="clue">Buzz the Bee</small><br>Honey Nut Cheerios</td><td>&ndash;</td><td>General Mills. The bee got the name BuzzBee in a 2000 contest won by a fifth grader.<br><small><a href="https://en.wikipedia.org/wiki/Honey_Nut_Cheerios">en.wikipedia.org: Honey Nut Cheerios</a></small></td></tr><tr><td class="num">7</td><td class="ans"><small class="clue">Dig 'Em Frog</small><br>Honey Smacks</td><td>Smacks, Sugar Smacks</td><td>Kellogg's. Dig 'Em took over in 1972, when the cereal was still called Sugar Smacks.<br><small><a href="https://en.wikipedia.org/wiki/Honey_Smacks">en.wikipedia.org: Honey Smacks</a></small></td></tr><tr><td class="num">8</td><td class="ans"><small class="clue">Lucky the Leprechaun</small><br>Lucky Charms</td><td>&ndash;</td><td>General Mills. Lucky has been the mascot since 1964.<br><small><a href="https://en.wikipedia.org/wiki/List_of_breakfast_cereal_advertising_characters">en.wikipedia.org: List of breakfast cereal advertising characters</a></small></td></tr><tr><td class="num">9</td><td class="ans"><small class="clue">Sunny the Sun</small><br>Raisin Bran</td><td>&ndash;</td><td>Kellogg's. Sunny is a smiling sun, on the box since 1966.<br><small><a href="https://en.wikipedia.org/wiki/List_of_breakfast_cereal_advertising_characters">en.wikipedia.org: List of breakfast cereal advertising characters</a></small></td></tr><tr><td class="num">10</td><td class="ans"><small class="clue">Snap, Crackle and Pop</small><br>Rice Krispies</td><td>&ndash;</td><td>Kellogg's.<br><small><a href="https://en.wikipedia.org/wiki/List_of_breakfast_cereal_advertising_characters">en.wikipedia.org: List of breakfast cereal advertising characters</a></small></td></tr>
+      </table></div>
+    </div>
+    <p><b>Rulings:</b> Name the cereal; Kellogg's, General Mills, or Post isn't needed. An older name of the same cereal counts (Sugar Crisp, Super Sugar Crisp, Sugar Smacks). "Fruit Loops" sounds the same as Froot Loops, so it counts. "Cheerios" alone for Buzz isn't enough: ask which Cheerios, no penalty.</p>
+    <p><b>Watch for:</b> Not on the board: Trix, Cap'n Crunch, Cookie Crisp, Count Chocula, Fruity Pebbles, Apple Jacks, Cinnamon Toast Crunch, and plain Cheerios.</p>
+    <ul class="srcs"><li><a href="https://en.wikipedia.org/wiki/List_of_breakfast_cereal_advertising_characters">Wikipedia: List of breakfast cereal advertising characters</a></li><li><a href="https://en.wikipedia.org/wiki/Honey_Smacks">Wikipedia: Honey Smacks (Dig 'Em Frog, 1972; earlier names)</a></li><li><a href="https://en.wikipedia.org/wiki/Corn_flakes">Wikipedia: Corn flakes (Cornelius the Rooster, 1957)</a></li><li><a href="https://en.wikipedia.org/wiki/Golden_Crisp">Wikipedia: Golden Crisp (Sugar Bear; earlier names)</a></li><li><a href="https://en.wikipedia.org/wiki/Honey_Nut_Cheerios">Wikipedia: Honey Nut Cheerios (Buzz the Bee)</a></li></ul>
+  </article>
+  <article class="list" id="list3">
+    <div class="lhead"><span class="eyebrow">list3.txt &middot; Round 3 &middot; Movies &middot; First 10</span>
+      <h3>The First 10 Official Disney Princesses</h3></div>
+    
+    <p><b>Read aloud:</b> Name the first 10 members of Disney's official Disney Princess lineup, counting in the order their movies came out.</p>
+    <p class="lead"><b>Rules:</b> The official lineup has 13 princesses, numbered by film release. Name the first 10. Based on Wikipedia's Disney Princess article and princess.disney.com, checked November 12, 2026. Give the princess's name. Answers can come in any order.</p>
+    <div class="split">
+      <figure class="tower green" aria-label="Tower for The First 10 Official Disney Princesses"><div class="stack"><div class="bar" style="width:19.7%"><span class="slot">1</span><span class="txt">Snow White</span></div><div class="bar" style="width:29.5%"><span class="slot">2</span><span class="txt">Cinderella</span></div><div class="bar" style="width:39.4%"><span class="slot">3</span><span class="txt">Aurora</span></div><div class="bar" style="width:48.7%"><span class="slot">4</span><span class="txt">Ariel</span></div><div class="bar" style="width:58.0%"><span class="slot">5</span><span class="txt">Belle</span></div><div class="bar" style="width:65.8%"><span class="slot">6</span><span class="txt">Jasmine</span></div><div class="bar" style="width:73.6%"><span class="slot">7</span><span class="txt">Pocahontas</span></div><div class="bar" style="width:83.4%"><span class="slot">8</span><span class="txt">Mulan</span></div><div class="bar" style="width:91.2%"><span class="slot">9</span><span class="txt">Tiana</span></div><div class="bar" style="width:100.0%"><span class="slot">10</span><span class="txt">Rapunzel</span></div></div><figcaption>The First 10 Official Disney Princesses</figcaption></figure>
+      <div class="tbl"><table>
+        <tr><th>Slot</th><th>Answer</th><th>Also accept</th><th>Host's fact and source</th></tr><tr><td class="num">1</td><td class="ans">Snow White</td><td>&ndash;</td><td>Snow White and the Seven Dwarfs (1937).<br><small><a href="https://en.wikipedia.org/wiki/Disney_Princess">en.wikipedia.org: Disney Princess</a></small></td></tr><tr><td class="num">2</td><td class="ans">Cinderella</td><td>&ndash;</td><td>Cinderella (1950).<br><small><a href="https://en.wikipedia.org/wiki/Disney_Princess">en.wikipedia.org: Disney Princess</a></small></td></tr><tr><td class="num">3</td><td class="ans">Aurora</td><td>Sleeping Beauty, Briar Rose</td><td>Sleeping Beauty (1959).<br><small><a href="https://en.wikipedia.org/wiki/Disney_Princess">en.wikipedia.org: Disney Princess</a></small></td></tr><tr><td class="num">4</td><td class="ans">Ariel</td><td>The Little Mermaid</td><td>The Little Mermaid (1989).<br><small><a href="https://en.wikipedia.org/wiki/Disney_Princess">en.wikipedia.org: Disney Princess</a></small></td></tr><tr><td class="num">5</td><td class="ans">Belle</td><td>&ndash;</td><td>Beauty and the Beast (1991).<br><small><a href="https://en.wikipedia.org/wiki/Disney_Princess">en.wikipedia.org: Disney Princess</a></small></td></tr><tr><td class="num">6</td><td class="ans">Jasmine</td><td>&ndash;</td><td>Aladdin (1992).<br><small><a href="https://en.wikipedia.org/wiki/Disney_Princess">en.wikipedia.org: Disney Princess</a></small></td></tr><tr><td class="num">7</td><td class="ans">Pocahontas</td><td>&ndash;</td><td>Pocahontas (1995).<br><small><a href="https://en.wikipedia.org/wiki/Disney_Princess">en.wikipedia.org: Disney Princess</a></small></td></tr><tr><td class="num">8</td><td class="ans">Mulan</td><td>Fa Mulan</td><td>Mulan (1998).<br><small><a href="https://en.wikipedia.org/wiki/Disney_Princess">en.wikipedia.org: Disney Princess</a></small></td></tr><tr><td class="num">9</td><td class="ans">Tiana</td><td>&ndash;</td><td>The Princess and the Frog (2009).<br><small><a href="https://en.wikipedia.org/wiki/Disney_Princess">en.wikipedia.org: Disney Princess</a></small></td></tr><tr><td class="num">10</td><td class="ans">Rapunzel</td><td>&ndash;</td><td>Tangled (2010). The 10th; Merida from Brave (2012) is 11th.<br><small><a href="https://en.wikipedia.org/wiki/Disney_Princess">en.wikipedia.org: Disney Princess</a></small></td></tr>
+      </table></div>
+    </div>
+    <p><b>Rulings:</b> Give her name. Sleeping Beauty counts for Aurora, and The Little Mermaid counts for Ariel. Any other film title (Tangled, Aladdin, Beauty and the Beast): ask for her name, no penalty.</p>
+    <p><b>Watch for:</b> Merida (No. 11, Brave), Moana (No. 12), and Raya (No. 13) came later. Elsa and Anna aren't in the official lineup. Neither are Esmeralda, Megara, Alice, or Tinker Bell.</p>
+    <ul class="srcs"><li><a href="https://en.wikipedia.org/wiki/Disney_Princess">Wikipedia: Disney Princess (lineup, membership, and film years)</a></li><li><a href="https://princess.disney.com/">Disney Princess official site (the 13 princesses)</a></li></ul>
+  </article>
+  <article class="list" id="list4">
+    <div class="lhead"><span class="eyebrow">list4.txt &middot; Round 4 &middot; Music &middot; Clue list</span>
+      <h3>10 Music Stars by Their Birth Names</h3></div>
+    
+    <p><b>Read aloud:</b> The tower shows the birth names of 10 music stars. Name the stars by the names they perform under.</p>
+    <p class="lead"><b>Rules:</b> Give the stage name. Birth names checked against each star's Wikipedia article on November 12, 2026. Answers can come in any order.</p>
+    <div class="split">
+      <figure class="tower green" aria-label="Tower for 10 Music Stars by Their Birth Names"><div class="stack"><div class="bar" style="width:19.7%"><span class="slot">1</span><span class="txt">Bruno Mars</span></div><div class="bar" style="width:29.5%"><span class="slot">2</span><span class="txt">Drake</span></div><div class="bar" style="width:39.4%"><span class="slot">3</span><span class="txt">Elton John</span></div><div class="bar" style="width:48.7%"><span class="slot">4</span><span class="txt">Eminem</span></div><div class="bar" style="width:58.0%"><span class="slot">5</span><span class="txt">Freddie Mercury</span></div><div class="bar" style="width:65.8%"><span class="slot">6</span><span class="txt">Jay-Z</span></div><div class="bar" style="width:73.6%"><span class="slot">7</span><span class="txt">Lady Gaga</span></div><div class="bar" style="width:83.4%"><span class="slot">8</span><span class="txt">Rihanna</span></div><div class="bar" style="width:91.2%"><span class="slot">9</span><span class="txt">Snoop Dogg</span></div><div class="bar" style="width:100.0%"><span class="slot">10</span><span class="txt">The Weeknd</span></div></div><figcaption>10 Music Stars by Their Birth Names</figcaption></figure>
+      <div class="tbl"><table>
+        <tr><th>Slot</th><th>Clue, then answer</th><th>Also accept</th><th>Host's fact and source</th></tr><tr><td class="num">1</td><td class="ans"><small class="clue">Peter Hernandez</small><br>Bruno Mars</td><td>&ndash;</td><td>Born Peter Gene Hernandez.<br><small><a href="https://en.wikipedia.org/wiki/Bruno_Mars">en.wikipedia.org: Bruno Mars</a></small></td></tr><tr><td class="num">2</td><td class="ans"><small class="clue">Aubrey Graham</small><br>Drake</td><td>&ndash;</td><td>Born Aubrey Drake Graham.<br><small><a href="https://en.wikipedia.org/wiki/Drake_(musician)">en.wikipedia.org: Drake (musician)</a></small></td></tr><tr><td class="num">3</td><td class="ans"><small class="clue">Reginald Dwight</small><br>Elton John</td><td>Sir Elton John, Elton</td><td>Born Reginald Kenneth Dwight.<br><small><a href="https://en.wikipedia.org/wiki/Elton_John">en.wikipedia.org: Elton John</a></small></td></tr><tr><td class="num">4</td><td class="ans"><small class="clue">Marshall Mathers</small><br>Eminem</td><td>Slim Shady</td><td>Born Marshall Bruce Mathers III.<br><small><a href="https://en.wikipedia.org/wiki/Eminem">en.wikipedia.org: Eminem</a></small></td></tr><tr><td class="num">5</td><td class="ans"><small class="clue">Farrokh Bulsara</small><br>Freddie Mercury</td><td>Freddie</td><td>Born Farrokh Bulsara. Queen's lead singer.<br><small><a href="https://en.wikipedia.org/wiki/Freddie_Mercury">en.wikipedia.org: Freddie Mercury</a></small></td></tr><tr><td class="num">6</td><td class="ans"><small class="clue">Shawn Carter</small><br>Jay-Z</td><td>Jay Z</td><td>Born Shawn Corey Carter.<br><small><a href="https://en.wikipedia.org/wiki/Jay-Z">en.wikipedia.org: Jay-Z</a></small></td></tr><tr><td class="num">7</td><td class="ans"><small class="clue">Stefani Germanotta</small><br>Lady Gaga</td><td>Gaga</td><td>Born Stefani Joanne Angelina Germanotta.<br><small><a href="https://en.wikipedia.org/wiki/Lady_Gaga">en.wikipedia.org: Lady Gaga</a></small></td></tr><tr><td class="num">8</td><td class="ans"><small class="clue">Robyn Fenty</small><br>Rihanna</td><td>&ndash;</td><td>Born Robyn Rihanna Fenty.<br><small><a href="https://en.wikipedia.org/wiki/Rihanna">en.wikipedia.org: Rihanna</a></small></td></tr><tr><td class="num">9</td><td class="ans"><small class="clue">Calvin Broadus</small><br>Snoop Dogg</td><td>Snoop, Snoop Doggy Dogg, Snoop Lion</td><td>Born Calvin Cordozar Broadus Jr.<br><small><a href="https://en.wikipedia.org/wiki/Snoop_Dogg">en.wikipedia.org: Snoop Dogg</a></small></td></tr><tr><td class="num">10</td><td class="ans"><small class="clue">Abel Tesfaye</small><br>The Weeknd</td><td>Weeknd</td><td>Born Abel Makkonen Tesfaye.<br><small><a href="https://en.wikipedia.org/wiki/The_Weeknd">en.wikipedia.org: The Weeknd</a></small></td></tr>
+      </table></div>
+    </div>
+    <p><b>Rulings:</b> Give the name they perform under. Close forms count: Jay Z, Weeknd, Gaga, Snoop. A band name (Queen) doesn't count: ask for the singer, no penalty. Reading a birth name back isn't an answer.</p>
+    <p><b>Watch for:</b> Stars who aren't on the board: Katy Perry, Bono, Sting, 50 Cent, Nicki Minaj, and Lil Wayne.</p>
+    <ul class="srcs"><li><a href="https://en.wikipedia.org/wiki/Bruno_Mars">Wikipedia: Bruno Mars</a></li><li><a href="https://en.wikipedia.org/wiki/Drake_(musician)">Wikipedia: Drake (musician)</a></li><li><a href="https://en.wikipedia.org/wiki/Elton_John">Wikipedia: Elton John</a></li><li><a href="https://en.wikipedia.org/wiki/Eminem">Wikipedia: Eminem</a></li><li><a href="https://en.wikipedia.org/wiki/Freddie_Mercury">Wikipedia: Freddie Mercury</a></li><li><a href="https://en.wikipedia.org/wiki/Jay-Z">Wikipedia: Jay-Z</a></li><li><a href="https://en.wikipedia.org/wiki/Lady_Gaga">Wikipedia: Lady Gaga</a></li><li><a href="https://en.wikipedia.org/wiki/Rihanna">Wikipedia: Rihanna</a></li><li><a href="https://en.wikipedia.org/wiki/Snoop_Dogg">Wikipedia: Snoop Dogg</a></li><li><a href="https://en.wikipedia.org/wiki/The_Weeknd">Wikipedia: The Weeknd</a></li></ul>
+  </article>
+  <article class="list" id="list5">
+    <div class="lhead"><span class="eyebrow">list5.txt &middot; Captain's List &middot; Sports &middot; Exact-ten set</span>
+      <h3>The 10 Events of the Decathlon</h3></div>
+    
+    <p><b>Read aloud:</b> Name the 10 events of the decathlon, the two-day track-and-field contest.</p>
+    <p class="lead"><b>Rules:</b> From World Athletics, checked November 12, 2026. Running events need the distance. Answers can come in any order.</p>
+    <div class="split">
+      <figure class="tower blue" aria-label="Tower for The 10 Events of the Decathlon"><div class="stack"><div class="bar" style="width:19.7%"><span class="slot">1</span><span class="txt">100 Meters</span></div><div class="bar" style="width:29.5%"><span class="slot">2</span><span class="txt">Long Jump</span></div><div class="bar" style="width:39.4%"><span class="slot">3</span><span class="txt">Shot Put</span></div><div class="bar" style="width:48.7%"><span class="slot">4</span><span class="txt">High Jump</span></div><div class="bar" style="width:58.0%"><span class="slot">5</span><span class="txt">400 Meters</span></div><div class="bar" style="width:65.8%"><span class="slot">6</span><span class="txt">110 Meter Hurdles</span></div><div class="bar" style="width:73.6%"><span class="slot">7</span><span class="txt">Discus Throw</span></div><div class="bar" style="width:83.4%"><span class="slot">8</span><span class="txt">Pole Vault</span></div><div class="bar" style="width:91.2%"><span class="slot">9</span><span class="txt">Javelin Throw</span></div><div class="bar" style="width:100.0%"><span class="slot">10</span><span class="txt">1500 Meters</span></div></div><figcaption>The 10 Events of the Decathlon</figcaption></figure>
+      <div class="tbl"><table>
+        <tr><th>Slot</th><th>Answer</th><th>Also accept</th><th>Host's fact and source</th></tr><tr><td class="num">1</td><td class="ans">100 Meters</td><td>100-meter dash, 100 m</td><td>Day 1, event 1.<br><small><a href="https://worldathletics.org/disciplines/combined-events/decathlon">worldathletics.org: decathlon</a></small></td></tr><tr><td class="num">2</td><td class="ans">Long Jump</td><td>Broad jump</td><td>Day 1, event 2.<br><small><a href="https://worldathletics.org/disciplines/combined-events/decathlon">worldathletics.org: decathlon</a></small></td></tr><tr><td class="num">3</td><td class="ans">Shot Put</td><td>Shot</td><td>Day 1, event 3.<br><small><a href="https://worldathletics.org/disciplines/combined-events/decathlon">worldathletics.org: decathlon</a></small></td></tr><tr><td class="num">4</td><td class="ans">High Jump</td><td>&ndash;</td><td>Day 1, event 4.<br><small><a href="https://worldathletics.org/disciplines/combined-events/decathlon">worldathletics.org: decathlon</a></small></td></tr><tr><td class="num">5</td><td class="ans">400 Meters</td><td>400-meter dash, 400 m</td><td>Day 1, event 5. Day one ends with it.<br><small><a href="https://worldathletics.org/disciplines/combined-events/decathlon">worldathletics.org: decathlon</a></small></td></tr><tr><td class="num">6</td><td class="ans">110 Meter Hurdles</td><td>110m hurdles, 110 hurdles</td><td>Day 2, event 1. Day two opens with it.<br><small><a href="https://worldathletics.org/disciplines/combined-events/decathlon">worldathletics.org: decathlon</a></small></td></tr><tr><td class="num">7</td><td class="ans">Discus Throw</td><td>Discus</td><td>Day 2, event 2.<br><small><a href="https://worldathletics.org/disciplines/combined-events/decathlon">worldathletics.org: decathlon</a></small></td></tr><tr><td class="num">8</td><td class="ans">Pole Vault</td><td>&ndash;</td><td>Day 2, event 3.<br><small><a href="https://worldathletics.org/disciplines/combined-events/decathlon">worldathletics.org: decathlon</a></small></td></tr><tr><td class="num">9</td><td class="ans">Javelin Throw</td><td>Javelin</td><td>Day 2, event 4.<br><small><a href="https://worldathletics.org/disciplines/combined-events/decathlon">worldathletics.org: decathlon</a></small></td></tr><tr><td class="num">10</td><td class="ans">1500 Meters</td><td>1,500 meters, 1500 m, Metric mile</td><td>Day 2, event 5, the last event.<br><small><a href="https://worldathletics.org/disciplines/combined-events/decathlon">worldathletics.org: decathlon</a></small></td></tr>
+      </table></div>
+    </div>
+    <p><b>Rulings:</b> Running events need the distance. "Hurdles" or "a sprint" alone: ask for the distance, no penalty. "The mile" is wrong; the race is 1500 meters ("metric mile" counts). Broad jump, the old name for the long jump, counts. "Shot" counts for the shot put.</p>
+    <p><b>Watch for:</b> Not in the decathlon: triple jump, hammer throw, 200 meters, 800 meters, the mile, the marathon, and 100-meter hurdles.</p>
+    <ul class="srcs"><li><a href="https://worldathletics.org/disciplines/combined-events/decathlon">World Athletics: Decathlon (the 10 events and their order)</a></li></ul>
+  </article>
+  <article class="list" id="final-a">
+    <div class="lhead"><span class="eyebrow">final.txt (A) &middot; Final: Choice A &middot; Geography &middot; Exact-ten set</span>
+      <h3>The 10 Provinces of Canada</h3></div>
+    <p><b>Category on screen:</b> Canada. The team picks by category before the topic shows.</p>
+    <p><b>Read aloud:</b> Name the 10 provinces of Canada.</p>
+    <p class="lead"><b>Rules:</b> Provinces only. Canada also has three territories, and they don't count. From the Government of Canada's provinces and territories page, checked November 12, 2026. Answers can come in any order.</p>
+    <div class="split">
+      <figure class="tower gold" aria-label="Tower for The 10 Provinces of Canada"><div class="tcat">Canada</div><div class="stack"><div class="bar" style="width:19.7%"><span class="slot">1</span><span class="txt">Alberta</span></div><div class="bar" style="width:29.5%"><span class="slot">2</span><span class="txt">British Columbia</span></div><div class="bar" style="width:39.4%"><span class="slot">3</span><span class="txt">Manitoba</span></div><div class="bar" style="width:48.7%"><span class="slot">4</span><span class="txt">New Brunswick</span></div><div class="bar" style="width:58.0%"><span class="slot">5</span><span class="txt">Newfoundland and Labrador</span></div><div class="bar" style="width:65.8%"><span class="slot">6</span><span class="txt">Nova Scotia</span></div><div class="bar" style="width:73.6%"><span class="slot">7</span><span class="txt">Ontario</span></div><div class="bar" style="width:83.4%"><span class="slot">8</span><span class="txt">Prince Edward Island</span></div><div class="bar" style="width:91.2%"><span class="slot">9</span><span class="txt">Quebec</span></div><div class="bar" style="width:100.0%"><span class="slot">10</span><span class="txt">Saskatchewan</span></div></div><figcaption>The 10 Provinces of Canada</figcaption></figure>
+      <div class="tbl"><table>
+        <tr><th>Slot</th><th>Answer</th><th>Also accept</th><th>Host's fact and source</th></tr><tr><td class="num">1</td><td class="ans">Alberta</td><td>&ndash;</td><td>Capital: Edmonton.<br><small><a href="https://www.canada.ca/en/intergovernmental-affairs/services/provinces-territories.html">canada.ca</a></small></td></tr><tr><td class="num">2</td><td class="ans">British Columbia</td><td>BC</td><td>Capital: Victoria.<br><small><a href="https://www.canada.ca/en/intergovernmental-affairs/services/provinces-territories.html">canada.ca</a></small></td></tr><tr><td class="num">3</td><td class="ans">Manitoba</td><td>&ndash;</td><td>Capital: Winnipeg.<br><small><a href="https://www.canada.ca/en/intergovernmental-affairs/services/provinces-territories.html">canada.ca</a></small></td></tr><tr><td class="num">4</td><td class="ans">New Brunswick</td><td>&ndash;</td><td>Capital: Fredericton.<br><small><a href="https://www.canada.ca/en/intergovernmental-affairs/services/provinces-territories.html">canada.ca</a></small></td></tr><tr><td class="num">5</td><td class="ans">Newfoundland and Labrador</td><td>Newfoundland, Labrador</td><td>Capital: St. John's.<br><small><a href="https://www.canada.ca/en/intergovernmental-affairs/services/provinces-territories.html">canada.ca</a></small></td></tr><tr><td class="num">6</td><td class="ans">Nova Scotia</td><td>&ndash;</td><td>Capital: Halifax.<br><small><a href="https://www.canada.ca/en/intergovernmental-affairs/services/provinces-territories.html">canada.ca</a></small></td></tr><tr><td class="num">7</td><td class="ans">Ontario</td><td>&ndash;</td><td>Capital: Toronto.<br><small><a href="https://www.canada.ca/en/intergovernmental-affairs/services/provinces-territories.html">canada.ca</a></small></td></tr><tr><td class="num">8</td><td class="ans">Prince Edward Island</td><td>PEI</td><td>Capital: Charlottetown.<br><small><a href="https://www.canada.ca/en/intergovernmental-affairs/services/provinces-territories.html">canada.ca</a></small></td></tr><tr><td class="num">9</td><td class="ans">Quebec</td><td>&ndash;</td><td>Capital: Quebec City.<br><small><a href="https://www.canada.ca/en/intergovernmental-affairs/services/provinces-territories.html">canada.ca</a></small></td></tr><tr><td class="num">10</td><td class="ans">Saskatchewan</td><td>&ndash;</td><td>Capital: Regina.<br><small><a href="https://www.canada.ca/en/intergovernmental-affairs/services/provinces-territories.html">canada.ca</a></small></td></tr>
+      </table></div>
+    </div>
+    <p><b>Rulings:</b> Short forms count: BC, PEI, and Newfoundland (or Labrador) for Newfoundland and Labrador. A territory (Yukon, Northwest Territories, Nunavut) is wrong. A city is wrong.</p>
+    <p><b>Watch for:</b> The three territories: Yukon, Northwest Territories, and Nunavut.</p>
+    <ul class="srcs"><li><a href="https://www.canada.ca/en/intergovernmental-affairs/services/provinces-territories.html">Government of Canada: Provinces and territories</a></li></ul>
+  </article>
+  <article class="list" id="final-b">
+    <div class="lhead"><span class="eyebrow">final.txt (B) &middot; Final: Choice B &middot; History &middot; First 10</span>
+      <h3>The First 10 States to Ratify the U.S. Constitution</h3></div>
+    <p><b>Category on screen:</b> We the People. The team picks by category before the topic shows.</p>
+    <p><b>Read aloud:</b> Name the first 10 states to ratify the United States Constitution.</p>
+    <p class="lead"><b>Rules:</b> In order of ratification, from the U.S. Senate Manual's table of ratification dates, checked November 12, 2026. All 13 original states ratified; name the first 10. Answers can come in any order.</p>
+    <div class="split">
+      <figure class="tower gold" aria-label="Tower for The First 10 States to Ratify the U.S. Constitution"><div class="tcat">We the People</div><div class="stack"><div class="bar" style="width:19.7%"><span class="slot">1</span><span class="txt">Delaware</span></div><div class="bar" style="width:29.5%"><span class="slot">2</span><span class="txt">Pennsylvania</span></div><div class="bar" style="width:39.4%"><span class="slot">3</span><span class="txt">New Jersey</span></div><div class="bar" style="width:48.7%"><span class="slot">4</span><span class="txt">Georgia</span></div><div class="bar" style="width:58.0%"><span class="slot">5</span><span class="txt">Connecticut</span></div><div class="bar" style="width:65.8%"><span class="slot">6</span><span class="txt">Massachusetts</span></div><div class="bar" style="width:73.6%"><span class="slot">7</span><span class="txt">Maryland</span></div><div class="bar" style="width:83.4%"><span class="slot">8</span><span class="txt">South Carolina</span></div><div class="bar" style="width:91.2%"><span class="slot">9</span><span class="txt">New Hampshire</span></div><div class="bar" style="width:100.0%"><span class="slot">10</span><span class="txt">Virginia</span></div></div><figcaption>The First 10 States to Ratify the U.S. Constitution</figcaption></figure>
+      <div class="tbl"><table>
+        <tr><th>Slot</th><th>Answer</th><th>Also accept</th><th>Host's fact and source</th></tr><tr><td class="num">1</td><td class="ans">Delaware</td><td>&ndash;</td><td>Dec. 7, 1787.<br><small><a href="https://www.govinfo.gov/content/pkg/SMAN-110/html/SMAN-110-pg1301.htm">govinfo.gov</a></small></td></tr><tr><td class="num">2</td><td class="ans">Pennsylvania</td><td>&ndash;</td><td>Dec. 12, 1787.<br><small><a href="https://www.govinfo.gov/content/pkg/SMAN-110/html/SMAN-110-pg1301.htm">govinfo.gov</a></small></td></tr><tr><td class="num">3</td><td class="ans">New Jersey</td><td>&ndash;</td><td>Dec. 18, 1787.<br><small><a href="https://www.govinfo.gov/content/pkg/SMAN-110/html/SMAN-110-pg1301.htm">govinfo.gov</a></small></td></tr><tr><td class="num">4</td><td class="ans">Georgia</td><td>&ndash;</td><td>Jan. 2, 1788.<br><small><a href="https://www.govinfo.gov/content/pkg/SMAN-110/html/SMAN-110-pg1301.htm">govinfo.gov</a></small></td></tr><tr><td class="num">5</td><td class="ans">Connecticut</td><td>&ndash;</td><td>Jan. 9, 1788.<br><small><a href="https://www.govinfo.gov/content/pkg/SMAN-110/html/SMAN-110-pg1301.htm">govinfo.gov</a></small></td></tr><tr><td class="num">6</td><td class="ans">Massachusetts</td><td>&ndash;</td><td>Feb. 6, 1788.<br><small><a href="https://www.govinfo.gov/content/pkg/SMAN-110/html/SMAN-110-pg1301.htm">govinfo.gov</a></small></td></tr><tr><td class="num">7</td><td class="ans">Maryland</td><td>&ndash;</td><td>Apr. 28, 1788.<br><small><a href="https://www.govinfo.gov/content/pkg/SMAN-110/html/SMAN-110-pg1301.htm">govinfo.gov</a></small></td></tr><tr><td class="num">8</td><td class="ans">South Carolina</td><td>&ndash;</td><td>May 23, 1788.<br><small><a href="https://www.govinfo.gov/content/pkg/SMAN-110/html/SMAN-110-pg1301.htm">govinfo.gov</a></small></td></tr><tr><td class="num">9</td><td class="ans">New Hampshire</td><td>&ndash;</td><td>June 21, 1788. The ninth state, enough to put the Constitution into effect.<br><small><a href="https://www.govinfo.gov/content/pkg/SMAN-110/html/SMAN-110-pg1301.htm">govinfo.gov</a></small></td></tr><tr><td class="num">10</td><td class="ans">Virginia</td><td>&ndash;</td><td>June 25, 1788.<br><small><a href="https://www.govinfo.gov/content/pkg/SMAN-110/html/SMAN-110-pg1301.htm">govinfo.gov</a></small></td></tr>
+      </table></div>
+    </div>
+    <p><b>Rulings:</b> States only, by the date each ratified the Constitution. Any state outside the original 13 is wrong.</p>
+    <p><b>Watch for:</b> The three original states that missed the cut: New York (11th, July 26, 1788), North Carolina (12th, Nov. 21, 1789), and Rhode Island (13th, May 29, 1790). Vermont was the 14th state.</p>
+    <ul class="srcs"><li><a href="https://www.govinfo.gov/content/pkg/SMAN-110/html/SMAN-110-pg1301.htm">U.S. Senate Manual (110th Congress): Ratification of the Constitution by the Thirteen Original States</a></li></ul>
+  </article>
+</section>
+
+<section>
+  <h2>House rules and simplifications</h2>
+  <ul>
+    <li><b>The kit's rules govern play</b> (Aubrey, November 12, 2026). Where the kit differs from the show, the kit wins.</li>
+    <li><b>A repeated answer gets a free retry</b>, no penalty (Aubrey, November 12, 2026).</li>
+    <li><b>Ask once for more, no penalty,</b> when an answer is on the right track but not specific enough (a film title, a band, "hurdles"). This is Clyde's default for the host sheet; Aubrey can change it.</li>
+    <li><b>Game 0 is the model.</b> Title Case, ordered lists in order, unordered sets alphabetical (ignoring "The"), the numbers 1 to 10 as clues on plain lists, and line breaks for long text in the narrow top slots. Only Game 0 was opened.</li>
+    <li><b>Topics are Clyde's picks:</b> a general-knowledge mix for Brownsville Gamer viewers, one subject per list, with two clue lists like Game 0. Nothing repeats Game 0 or the October 31 set.</li>
+    <li><b>Some facts carry dates.</b> The Disney Princess lineup (13 members) and the Canadian provinces were checked November 12, 2026.</li>
+    <li><b>Cookie Crisp was left out</b> of the cereal list because its mascot changed from Chip the Dog to Chip the Wolf in 2005, which invites disputes.</li>
+    <li><b>Not in the kit:</b> the show's 500 default Final and its tea towel consolation prize.</li>
+    <li><b>Classroom-safe content</b> throughout.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Sources</h2>
+  <ul>
+    <li>Aubrey's kit: <code>TENABLE Rules.pdf</code>, <code>TENABLE - CPanel Operation Guide.pdf</code>, the Builder, panel, and game programs, and Game 0</li>
+    <li><a href="https://en.wikipedia.org/wiki/Tenable_(game_show)">Wikipedia: Tenable (game show)</a>, for dates, format, and hosts</li>
+    <li><a href="https://www.ukgameshows.com/ukgs/Tenable">UKGameShows: Tenable</a>, for rules, records, and the £500 Final</li>
+    <li><a href="https://www.whattowatch.com/news/tenable-itv-series-guide-622451">What to Watch: Tenable series guide</a></li>
+    <li>The rest of the show research is listed in the show bible. Sources for each answer are with the lists above.</li>
+  </ul>
+</section>
+
+</div></main>
+
+</body></html>

@@ -1,0 +1,190 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Scrabble Project Report</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;700&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: a working report. Header, status, install steps, then each board beside its words, then reference tables. */
+:root {
+  --bg: #f2f4f9; --surface: #ffffff; --ink: #1b2238; --muted: #5a6280; --line: #d7dcea; --band: #e8ecf6;
+  --accent: #27468f; --pink: #f0a3b4; --blue: #8fb2ea; --sq: #dde2ee; --star: #b9bfce; --tile: #f4e6c8; --tile-ink: #2a2110;
+  --good: #1e7a44; --warn: #a8600a;
+  --display: "Bitter", Georgia, serif;
+  --body: "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #11151f; --surface: #191f2d; --ink: #e6e9f2; --muted: #9ea7bd; --line: #2c3448; --band: #222a3b;
+  --accent: #9db8f0; --pink: #b8576f; --blue: #3f66ad; --sq: #2a3245; --star: #4b5468; --tile: #e9d9b5; --tile-ink: #2a2110;
+  --good: #6fcf97; --warn: #f0b35a; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #11151f; --surface: #191f2d; --ink: #e6e9f2; --muted: #9ea7bd; --line: #2c3448; --band: #222a3b;
+  --accent: #9db8f0; --pink: #b8576f; --blue: #3f66ad; --sq: #2a3245; --star: #4b5468; --tile: #e9d9b5; --tile-ink: #2a2110;
+  --good: #6fcf97; --warn: #f0b35a; color-scheme: dark }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.5; }
+.wrap { max-width: 1040px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+header .wrap { padding-block: 36px 16px; display: grid; gap: 10px; }
+main .wrap { padding-block: 12px 56px; display: grid; gap: 34px; }
+.eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+h1 { font-family: var(--display); font-weight: 700; font-size: clamp(32px, 5.5vw, 48px); line-height: 1.05; margin: 0; text-wrap: balance; }
+h2 { font-family: var(--display); font-weight: 700; font-size: 23px; margin: 0; text-wrap: balance; }
+h3 { font-family: var(--display); font-weight: 600; font-size: 18px; margin: 6px 0 0; }
+p { margin: 0; max-width: 72ch; }
+.lead { color: var(--muted); }
+section { display: grid; gap: 12px; min-width: 0; }
+.counts { display: flex; flex-wrap: wrap; gap: 28px; margin-top: 6px; }
+.count { display: grid; }
+.count b { font-family: var(--display); font-size: 32px; line-height: 1; font-variant-numeric: tabular-nums; }
+.count span { font-size: 13px; color: var(--muted); }
+.tbl { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--accent); border-radius: 4px; min-width: 0; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; }
+th { text-align: left; font-family: var(--mono); font-size: 11px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding: 9px 12px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+td { padding: 8px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+tr:last-child td { border-bottom: 0; }
+code { font-family: var(--mono); font-size: 13px; background: var(--band); padding: 1px 6px; border-radius: 3px; overflow-wrap: anywhere; }
+ol, ul { margin: 0; padding-left: 22px; display: grid; gap: 6px; max-width: 74ch; }
+a { color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ok { color: var(--good); font-weight: 700; white-space: nowrap; }
+.todo { color: var(--warn); font-weight: 700; white-space: nowrap; }
+.tag { font-family: var(--mono); font-size: 10.5px; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+.pair { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 20px; align-items: start; }
+@media (max-width: 760px) { .pair { grid-template-columns: minmax(0, 1fr); } }
+.board { display: grid; grid-template-columns: repeat(15, minmax(0, 1fr)); gap: 2px; width: 100%; max-width: 340px; padding: 6px; background: var(--surface); border: 1px solid var(--line); border-radius: 4px; box-sizing: border-box; }
+.sq { aspect-ratio: 1; background: var(--sq); border-radius: 2px; display: grid; place-items: center; font-family: var(--mono); font-size: clamp(9px, 2.4vw, 12px); line-height: 1; min-width: 0; }
+.sq.pink { background: var(--pink); } .sq.blue { background: var(--blue); } .sq.star { background: var(--star); }
+.sq.tile { background: var(--tile); color: var(--tile-ink); font-weight: 500; }
+.sq.tile.pink { box-shadow: inset 0 -3px 0 #d9607c; } .sq.tile.blue { box-shadow: inset 0 -3px 0 #4a7cd0; }
+.sq.tile.star { box-shadow: inset 0 -3px 0 #7c8396; }
+.dot { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 3px; font-family: var(--mono); font-size: 12px; color: var(--tile-ink); }
+.dot.pink { background: #f0a3b4; } .dot.blue { background: #8fb2ea; }
+.key { display: flex; flex-wrap: wrap; gap: 14px; font-size: 14px; color: var(--muted); align-items: center; }
+.key i { display: inline-block; width: 13px; height: 13px; border-radius: 2px; margin-right: 5px; vertical-align: -2px; }
+</style>
+
+<header><div class="wrap">
+  <div class="eyebrow">Game Show Projects &middot; Project report &middot; October 31, 2026</div>
+  <h1>Scrabble Project Report</h1>
+  <p class="lead">A new command, a programming guide, and one complete game for Aubrey's Scrabble kit, modeled on the kit's Game 0 samples and the NBC show.</p>
+  <div class="counts">
+    <div class="count"><b>16</b><span>game files</span></div>
+    <div class="count"><b>2</b><span>Crossword boards</span></div>
+    <div class="count"><b>16</b><span>words with clues</span></div>
+    <div class="count"><b>1</b><span>step left: a live test</span></div>
+  </div>
+</div></header>
+
+<main><div class="wrap">
+
+<section>
+  <h2>Summary</h2>
+  <p>Aubrey owns a working Scrabble kit. The goal was to make <code>.txt</code> game files that Aubrey can add to the kit's game folders for future games. Game 14 is the first one. The new command <code>/gameshows-scrabble</code> makes more on request, and its guide explains how to program a puzzle by hand or by script.</p>
+  <div class="tbl"><table>
+    <tr><th>Item</th><th>Where it is</th></tr>
+    <tr><td>Game 14 files (Game14A, Game14B, Sprint14)</td><td><code>Desktop\Scrabble Game Files</code></td></tr>
+    <tr><td>Host sheet with clues</td><td><code>Desktop\Scrabble-style Game 14 Host Sheet.pdf</code></td></tr>
+    <tr><td>Clue copy sheet for Google Docs</td><td><code>Desktop\Scrabble-style Game 14 Clues - Copy for Google Docs.txt</code></td></tr>
+    <tr><td>Programming guide</td><td><code>~/.claude/skills/gameshows-scrabble/references/builder-guide.md</code></td></tr>
+    <tr><td>Show research</td><td><code>~/.claude/skills/gameshows-scrabble/references/show-bible.md</code></td></tr>
+  </table></div>
+</section>
+
+<section>
+  <h2>Install Game 14</h2>
+  <ol>
+    <li>Copy the three folders from <code>Scrabble Game Files</code> into the kit's <code>SCRABBLE-FINAL\Games</code> folder.</li>
+    <li>Open Scrabble-Game and Scrabble-CPanel.</li>
+    <li>On Game Info, type <code>14</code> in the Game box and click Set Info.</li>
+    <li>Run the game with the host sheet beside you. The game files hold no clues.</li>
+  </ol>
+  <p class="lead">To use a different game number, rename the three folders. The number appears nowhere inside the files.</p>
+</section>
+
+<section>
+  <h2>Testing</h2>
+  <div class="tbl"><table>
+    <tr><th>Check</th><th>Result</th><th>Detail</th></tr>
+    <tr><td>Rebuild Game 0</td><td class="ok">Pass</td><td>The script rebuilt Game0A, Game0B, and Sprint0, and all 16 words matched field for field.</td></tr>
+    <tr><td>Reject bad boards</td><td class="ok">Pass</td><td>The checker caught all 22 planted faults for the right reason, including a Stopper in the word, a missed crossing, words touching, and a board off the 36-letter standard.</td></tr>
+    <tr><td>Game 14 rules</td><td class="ok">Pass</td><td>0 errors and 0 warnings against the kit's rules and the Game 0 standard.</td></tr>
+    <tr><td>Read back from disk</td><td class="ok">Pass</td><td>A separate check reread all 16 files and confirmed every field, crossing, and tile set.</td></tr>
+    <tr><td>Play in the live game</td><td class="todo">Not run</td><td>The kit runs on Flash and needs a second display. Nobody has loaded Game 14 in the control panel yet. Load it once before using it in front of an audience.</td></tr>
+  </table></div>
+</section>
+
+<section>
+  <h2>How the show works</h2>
+  <p>Scrabble aired on NBC from July 2, 1984 to March 23, 1990, and again from January 18 to June 11, 1993, hosted by Chuck Woolery. Despite the name, it plays more like Hangman than the board game: tile point values don't count, and the punny clue is the star.</p>
+  <div class="tbl"><table>
+    <tr><th>Round</th><th>How it plays</th><th>Stakes</th></tr>
+    <tr><td>Crossword</td><td>Two players solve a hidden word from a clue and one starter letter. They draw numbered tiles that reveal letters or one of three Stoppers. A Stopper or wrong guess passes control. First to three words wins.</td><td>$500 on blue and $1,000 on pink for solving right after a letter lands on that square</td></tr>
+    <tr><td>Speedword</td><td>On a fifth word, or after all three Stoppers show, letters appear on their own until someone buzzes in. The last letter never shows.</td><td>One word</td></tr>
+    <tr><td>Sprint</td><td>The two Crossword winners race the clock on the same four words, 6 to 9 letters, picking from two letters at a time with no Stoppers. A wrong guess costs 10 seconds.</td><td>Fastest time advances</td></tr>
+    <tr><td>Bonus Sprint</td><td>The Sprint winner solves two words in under 10 seconds.</td><td>The jackpot</td></tr>
+  </table></div>
+</section>
+
+<section>
+  <h2>Game 14</h2>
+  <div class="key"><span><i style="background:#f0a3b4"></i>Pink, $1,000</span><span><i style="background:#8fb2ea"></i>Blue, $500</span><span><i style="background:#f4e6c8"></i>Letter (a colored bar marks a bonus square under it)</span></div>
+  <h3>Match 1 Crossword: Game14A</h3>
+  <div class="pair"><div class="board" role="img" aria-label="15 by 15 board showing SATELLITE, SURGEON, MATTRESS, GUITAR, SPIDER"><span class="sq pink"></span><span class="sq "></span><span class="sq "></span><span class="sq blue"></span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="sq pink"></span><span class="sq "></span><span class="sq tile ">G</span><span class="sq "></span><span class="sq blue"></span><span class="sq "></span><span class="sq "></span><span class="sq pink"></span><span class="sq "></span><span class="sq pink"></span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="sq blue"></span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="sq tile blue">U</span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="sq pink"></span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="sq pink"></span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="sq blue"></span><span class="sq "></span><span class="sq blue"></span><span class="sq tile ">I</span><span class="sq "></span><span class="sq "></span><span class="sq pink"></span><span class="sq "></span><span class="sq "></span><span class="sq blue"></span><span class="sq "></span><span class="sq "></span><span class="sq pink"></span><span class="sq "></span><span class="sq "></span><span class="sq tile ">M</span><span class="sq tile blue">A</span><span class="sq tile ">T</span><span class="sq tile ">T</span><span class="sq tile ">R</span><span class="sq tile pink">E</span><span class="sq tile ">S</span><span class="sq tile ">S</span><span class="sq blue"></span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="sq pink"></span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="sq tile ">A</span><span class="sq pink"></span><span class="sq "></span><span class="sq tile ">U</span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="sq blue"></span><span class="sq "></span><span class="sq "></span><span class="sq tile ">S</span><span class="sq tile blue">P</span><span class="sq tile ">I</span><span class="sq tile ">D</span><span class="sq tile ">E</span><span class="sq tile blue">R</span><span class="sq "></span><span class="sq "></span><span class="sq tile ">R</span><span class="sq blue"></span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="sq blue"></span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="sq blue"></span><span class="sq "></span><span class="sq blue"></span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="sq tile blue">G</span><span class="sq "></span><span class="sq "></span><span class="sq pink"></span><span class="sq "></span><span class="sq "></span><span class="sq blue"></span><span class="sq tile ">S</span><span class="sq tile ">A</span><span class="sq tile ">T</span><span class="sq tile star">E</span><span class="sq tile ">L</span><span class="sq tile ">L</span><span class="sq tile ">I</span><span class="sq tile blue">T</span><span class="sq tile ">E</span><span class="sq "></span><span class="sq pink"></span><span class="sq "></span><span class="sq "></span><span class="sq blue"></span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="sq blue"></span><span class="sq "></span><span class="sq blue"></span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="sq tile blue">O</span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="sq blue"></span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="sq blue"></span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="sq blue"></span><span class="sq "></span><span class="sq "></span><span class="sq tile ">N</span><span class="sq blue"></span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="sq pink"></span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="sq pink"></span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="sq blue"></span><span class="sq "></span><span class="sq "></span><span class="sq pink"></span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="sq blue"></span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="sq pink"></span><span class="sq "></span><span class="sq "></span><span class="sq blue"></span><span class="sq "></span><span class="sq "></span><span class="sq pink"></span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="sq blue"></span><span class="sq "></span><span class="sq blue"></span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="sq pink"></span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="sq pink"></span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="sq blue"></span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="sq blue"></span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="sq pink"></span><span class="sq "></span><span class="sq pink"></span><span class="sq "></span><span class="sq "></span><span class="sq blue"></span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="sq pink"></span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="sq blue"></span><span class="sq "></span><span class="sq "></span><span class="sq pink"></span></div><div><div class="tbl"><table><tr><th>#</th><th>Word</th><th>Clue</th><th>Builds on</th><th>Bonus letters</th></tr><tr><td>1</td><td><b>SATELLITE</b></td><td>It goes around the world without ever needing a passport</td><td>E</td><td><span class="dot blue">T</span></td></tr><tr><td>2</td><td><b>SURGEON</b></td><td>Someone who leaves patients in stitches</td><td>E</td><td><span class="dot blue">G</span> <span class="dot blue">O</span></td></tr><tr><td>3</td><td><b>MATTRESS</b></td><td>It lies in bed all day, and nobody says a word</td><td>S</td><td><span class="dot blue">A</span> <span class="dot pink">E</span></td></tr><tr><td>4</td><td><b>GUITAR</b></td><td>It has a neck and it frets, but it never worries</td><td>T</td><td><span class="dot blue">U</span> <span class="dot blue">R</span></td></tr><tr><td>5</td><td><b>SPIDER</b> <span class="tag">Speedword</span></td><td>A creature that spends its whole life on the web</td><td>R</td><td><span class="dot blue">P</span></td></tr></table></div></div></div>
+  <h3>Match 2 Crossword: Game14B</h3>
+  <div class="pair"><div class="board" role="img" aria-label="15 by 15 board showing COMEDIAN, DRUMMER, ORCHESTRA, RIVER, VAMPIRE"><span class="sq pink"></span><span class="sq "></span><span class="sq "></span><span class="sq blue"></span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="sq pink"></span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="sq blue"></span><span class="sq "></span><span class="sq "></span><span class="sq pink"></span><span class="sq "></span><span class="sq pink"></span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="sq blue"></span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="sq blue"></span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="sq pink"></span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="sq pink"></span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="sq blue"></span><span class="sq "></span><span class="sq blue"></span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="sq pink"></span><span class="sq "></span><span class="sq "></span><span class="sq blue"></span><span class="sq "></span><span class="sq "></span><span class="sq pink"></span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="sq blue"></span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="sq pink"></span><span class="sq "></span><span class="sq "></span><span class="sq blue"></span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="sq pink"></span><span class="sq "></span><span class="sq tile ">D</span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="sq pink"></span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="sq blue"></span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="sq blue"></span><span class="sq tile ">R</span><span class="sq "></span><span class="sq "></span><span class="sq blue"></span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="sq blue"></span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="sq blue"></span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="sq tile blue">U</span><span class="sq "></span><span class="sq blue"></span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="sq blue"></span><span class="sq "></span><span class="sq "></span><span class="sq pink"></span><span class="sq "></span><span class="sq "></span><span class="sq blue"></span><span class="sq tile ">C</span><span class="sq tile ">O</span><span class="sq tile ">M</span><span class="sq tile star">E</span><span class="sq tile ">D</span><span class="sq tile ">I</span><span class="sq tile ">A</span><span class="sq tile blue">N</span><span class="sq "></span><span class="sq "></span><span class="sq pink"></span><span class="sq "></span><span class="sq "></span><span class="sq blue"></span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="sq tile blue">M</span><span class="sq "></span><span class="sq blue"></span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="sq blue"></span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="sq blue"></span><span class="sq tile ">O</span><span class="sq tile ">R</span><span class="sq tile ">C</span><span class="sq tile blue">H</span><span class="sq tile ">E</span><span class="sq tile ">S</span><span class="sq tile ">T</span><span class="sq tile blue">R</span><span class="sq tile ">A</span><span class="sq "></span><span class="sq "></span><span class="sq blue"></span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="sq pink"></span><span class="sq "></span><span class="sq tile ">R</span><span class="sq "></span><span class="sq "></span><span class="sq tile ">I</span><span class="sq pink"></span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="sq blue"></span><span class="sq "></span><span class="sq "></span><span class="sq pink"></span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="sq blue"></span><span class="sq "></span><span class="sq tile ">V</span><span class="sq "></span><span class="sq pink"></span><span class="sq "></span><span class="sq "></span><span class="sq blue"></span><span class="sq "></span><span class="sq "></span><span class="sq pink"></span><span class="sq tile ">V</span><span class="sq tile ">A</span><span class="sq tile ">M</span><span class="sq tile blue">P</span><span class="sq tile ">I</span><span class="sq tile blue">R</span><span class="sq tile ">E</span><span class="sq "></span><span class="sq "></span><span class="sq pink"></span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="sq pink"></span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="sq blue"></span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="sq tile blue">R</span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="sq pink"></span><span class="sq "></span><span class="sq pink"></span><span class="sq "></span><span class="sq "></span><span class="sq blue"></span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="sq pink"></span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="sq blue"></span><span class="sq "></span><span class="sq "></span><span class="sq pink"></span></div><div><div class="tbl"><table><tr><th>#</th><th>Word</th><th>Clue</th><th>Builds on</th><th>Bonus letters</th></tr><tr><td>1</td><td><b>COMEDIAN</b></td><td>Someone who dies on stage, then does it again the next night</td><td>E</td><td><span class="dot blue">N</span></td></tr><tr><td>2</td><td><b>DRUMMER</b></td><td>This band member beats everyone</td><td>M</td><td><span class="dot blue">U</span> <span class="dot blue">M</span></td></tr><tr><td>3</td><td><b>ORCHESTRA</b></td><td>Its leader always has their back to the audience</td><td>E</td><td><span class="dot blue">H</span> <span class="dot blue">R</span></td></tr><tr><td>4</td><td><b>RIVER</b></td><td>It has a mouth and never says a word</td><td>R</td><td><span class="dot blue">R</span></td></tr><tr><td>5</td><td><b>VAMPIRE</b> <span class="tag">Speedword</span></td><td>A night owl who&#x27;s a real pain in the neck</td><td>E</td><td><span class="dot blue">P</span> <span class="dot blue">R</span></td></tr></table></div></div></div>
+  <h3>Sprint: Sprint14</h3>
+  <div class="tbl"><table><tr><th>File</th><th>Word</th><th>Letters</th><th>Clue</th></tr><tr><td>word1.txt</td><td><b>WINDOW</b></td><td>6</td><td>A pane in the wall</td></tr><tr><td>word2.txt</td><td><b>PYRAMID</b></td><td>7</td><td>A tomb with a point</td></tr><tr><td>word3.txt</td><td><b>CALENDAR</b></td><td>8</td><td>Its days are numbered</td></tr><tr><td>word4.txt</td><td><b>SCARECROW</b></td><td>9</td><td>Out standing in its field</td></tr></table></div>
+  <h3>Bonus Sprint: Sprint14</h3>
+  <div class="tbl"><table><tr><th>File</th><th>Word</th><th>Letters</th><th>Clue</th></tr><tr><td>word6.txt</td><td><b>TENNIS</b></td><td>6</td><td>A sport where love means nothing</td></tr><tr><td>word7.txt</td><td><b>KETCHUP</b></td><td>7</td><td>What the slowest tomato in the race has to do</td></tr></table></div>
+</section>
+
+<section>
+  <h2>Builder entries</h2>
+  <p>These are the values for entering Game 14 in Scrabble-Builder by hand. The tile sets include the three Stoppers as their last three letters.</p>
+  <h3>Game14A</h3>
+  <div class="tbl"><table><tr><th>File</th><th>Direction</th><th>First square</th><th>Star</th><th>Building On</th><th>Full Answer</th><th>Tile Set</th></tr><tr><td>word1.txt</td><td>Horizontal</td><td>H5</td><td>E</td><td>8</td><td>SATELLITE</td><td>SATLLITEORN</td></tr><tr><td>word2.txt</td><td>Vertical</td><td>D13</td><td></td><td>8</td><td>SURGEON</td><td>SURGONALT</td></tr><tr><td>word3.txt</td><td>Horizontal</td><td>D7</td><td></td><td>13</td><td>MATTRESS</td><td>MATTRESINC</td></tr><tr><td>word4.txt</td><td>Vertical</td><td>A10</td><td></td><td>4</td><td>GUITAR</td><td>GUIAREND</td></tr><tr><td>word5.txt</td><td>Horizontal</td><td>F5</td><td></td><td>10</td><td>SPIDER</td><td>(none)</td></tr></table></div>
+  <h3>Game14B</h3>
+  <div class="tbl"><table><tr><th>File</th><th>Direction</th><th>First square</th><th>Star</th><th>Building On</th><th>Full Answer</th><th>Tile Set</th></tr><tr><td>word1.txt</td><td>Horizontal</td><td>H5</td><td>E</td><td>8</td><td>COMEDIAN</td><td>COMDIANRUT</td></tr><tr><td>word2.txt</td><td>Vertical</td><td>E7</td><td></td><td>8</td><td>DRUMMER</td><td>DRUMERANT</td></tr><tr><td>word3.txt</td><td>Horizontal</td><td>J3</td><td></td><td>7</td><td>ORCHESTRA</td><td>ORCHSTRADIN</td></tr><tr><td>word4.txt</td><td>Vertical</td><td>J10</td><td></td><td>10</td><td>RIVER</td><td>IVERSOL</td></tr><tr><td>word5.txt</td><td>Horizontal</td><td>M4</td><td></td><td>10</td><td>VAMPIRE</td><td>(none)</td></tr></table></div>
+</section>
+
+<section>
+  <h2>The Game 0 standard</h2>
+  <p>Aubrey named Game 0 as the model because its samples are perfect for game play. These rules were measured from Game0A and Game0B, and the checker enforces them.</p>
+  <div class="tbl"><table>
+    <tr><th>Rule</th><th>Game0A</th><th>Game0B</th><th>Game14A</th><th>Game14B</th></tr>
+    <tr><td>Word lengths</td><td>8, 7, 9, 5, 7</td><td>9, 7, 8, 6, 6</td><td>9, 7, 8, 6, 6</td><td>8, 7, 9, 5, 7</td></tr>
+    <tr><td>Total letters</td><td>36</td><td>36</td><td>36</td><td>36</td></tr>
+    <tr><td>Squares used</td><td>32</td><td>32</td><td>32</td><td>32</td></tr>
+    <tr><td>Words with a hidden bonus letter</td><td>5 of 5</td><td>5 of 5</td><td>5 of 5</td><td>5 of 5</td></tr>
+    <tr><td>Building letters on a bonus square</td><td>2</td><td>2</td><td>1</td><td>1</td></tr>
+  </table></div>
+</section>
+
+<section>
+  <h2>House rules and simplifications</h2>
+  <ul>
+    <li><b>NBC only.</b> Nothing from the CW edition was used. Its format was glanced at during early research, before Aubrey ruled it out, and none of it is in any file.</li>
+    <li><b>Game 0 only.</b> Other packs were left out as models. Game 1, Game 13, Sprint 13, and one Game 6 file were opened before that rule arrived. Their words and boards were not reused, and Game 14 repeats none of their words.</li>
+    <li><b>The kit's rules govern play.</b> Where the kit differs from the TV show, as with no make-up words in the Sprint, the kit wins.</li>
+    <li><b>The Builder program itself was not run.</b> Its code was read, and the script writes the same text that its Compile Code button produces.</li>
+    <li><b>Stoppers were chosen by hand</b> to follow the Game 0 pattern: three different letters with at most one vowel.</li>
+    <li><b>No theme.</b> Game 14 is a mixed bag like Game 0, for a general audience.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Sources</h2>
+  <p>Merriam-Webster blocked automated reading of its pages, so most word checks used Wiktionary. The idiom check for CALENDAR comes from a Merriam-Webster search result. The COMEDIAN slang sense comes from a teacher's stand-up comedy lesson, because no standard dictionary page could be read for it.</p>
+  <div class="tbl"><table><tr><th>Word</th><th>Checked</th><th>Source</th></tr><tr><td><b>SATELLITE</b></td><td>An object placed in orbit around a body such as Earth.</td><td><a href="https://en.wiktionary.org/wiki/satellite">en.wiktionary.org</a></td></tr><tr><td><b>SURGEON</b></td><td>A doctor who operates. &quot;In stitches&quot; means laughing hard.</td><td><a href="https://en.wiktionary.org/wiki/in_stitches">en.wiktionary.org</a></td></tr><tr><td><b>MATTRESS</b></td><td>A pad a person can recline and sleep on.</td><td><a href="https://en.wiktionary.org/wiki/mattress">en.wiktionary.org</a></td></tr><tr><td><b>GUITAR</b></td><td>The neck holds the nut, fretboard, and frets.</td><td><a href="https://www.fishman.com/?p=32367">www.fishman.com</a></td></tr><tr><td><b>SPIDER</b></td><td>Eight-legged arthropods, most of which spin webs.</td><td><a href="https://en.wiktionary.org/wiki/spider">en.wiktionary.org</a></td></tr><tr><td><b>COMEDIAN</b></td><td>&quot;He died on stage&quot; means a comedian bombed.</td><td><a href="https://teacherluke.co.uk/2012/03/06/a-stand-up-comedy-gig/">teacherluke.co.uk</a></td></tr><tr><td><b>DRUMMER</b></td><td>One who plays the drums.</td><td><a href="https://en.wiktionary.org/wiki/drummer">en.wiktionary.org</a></td></tr><tr><td><b>ORCHESTRA</b></td><td>The conductor stands facing the musicians with their back to the audience.</td><td><a href="https://en.wikipedia.org/wiki/Orchestra_pit">en.wikipedia.org</a></td></tr><tr><td><b>RIVER</b></td><td>A river&#x27;s mouth is the end that flows into a larger body of water.</td><td><a href="https://en.wiktionary.org/wiki/mouth">en.wiktionary.org</a></td></tr><tr><td><b>VAMPIRE</b></td><td>A creature of legend that rises at night to drink human blood.</td><td><a href="https://britannica.com/summary/vampire">britannica.com</a></td></tr><tr><td><b>WINDOW</b></td><td>A pane is a single sheet of glass in a window.</td><td><a href="https://en.wiktionary.org/wiki/pane">en.wiktionary.org</a></td></tr><tr><td><b>PYRAMID</b></td><td>Ancient structures such as those built as tombs in Egypt, with sides meeting in an apex.</td><td><a href="https://en.wiktionary.org/wiki/pyramid">en.wiktionary.org</a></td></tr><tr><td><b>CALENDAR</b></td><td>&quot;Days are numbered&quot; is an idiom meaning something is expected to end soon.</td><td><a href="https://merriam-webster.com/dictionary/days%20are%20numbered">merriam-webster.com</a></td></tr><tr><td><b>SCARECROW</b></td><td>An effigy fixed to a pole in a field to deter birds.</td><td><a href="https://en.wiktionary.org/wiki/scarecrow">en.wiktionary.org</a></td></tr><tr><td><b>TENNIS</b></td><td>In tennis scoring, love means zero.</td><td><a href="https://tenniscompanion.org/love-in-tennis/">tenniscompanion.org</a></td></tr><tr><td><b>KETCHUP</b></td><td>A tomato-based sauce. The clue is a pun on &quot;catch up.&quot;</td><td><a href="https://en.wiktionary.org/wiki/ketchup">en.wiktionary.org</a></td></tr></table></div>
+  <h3>Show research</h3>
+  <ul>
+    <li><a href="https://en.wikipedia.org/wiki/Scrabble_(game_show)">Wikipedia: Scrabble (game show)</a>, the main source for the rules</li>
+    <li><a href="https://www.museumofplay.org/blog/scrabble-a-television-hit/">Adam Nedeff, Scrabble: A Television Hit?</a>, The Strong National Museum of Play</li>
+    <li><a href="https://www.scrabblepages.com/scrabble/game-show/">ScrabblePages: Scrabble Game Show</a></li>
+    <li>Aubrey's kit: <code>SCRABBLE Rules.pdf</code>, <code>SCRABBLE - CPanel Operation Guide.pdf</code>, Scrabble-Builder, and the Game 0 samples</li>
+  </ul>
+</section>
+
+</div></main>
+
+</body></html>

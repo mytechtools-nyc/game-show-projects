@@ -1,0 +1,261 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Name That Tune Project Report</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Source+Sans+3:wght@400;600;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: a working report from the orchestra pit. Header with counts, the files and next steps, the show research, kit-code findings, then Game 5 with the five-stripe Tune Topics board beside each round's tune table, tests, and sources. */
+:root {
+  --bg: #f4f2f7; --surface: #ffffff; --ink: #17151f; --muted: #5d596b; --line: #dedae6; --band: #ebe7f1;
+  --accent: #6b2e9e; --gold: #a87a10; --stage: #15131f; --stage-ink: #f6e7b8;
+  --s1: #1f6b33; --s2: #8e1c1c; --s3: #7a7300; --s4: #163c93; --s5: #b0570c; --stripe-ink: #ffffff;
+  --good: #1a7a43; --warn: #a8600a;
+  --display: "Bebas Neue", "Arial Narrow", Impact, sans-serif;
+  --body: "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #100e17; --surface: #19162a; --ink: #e9e5f2; --muted: #a39db6; --line: #2e2943; --band: #221e35;
+  --accent: #c39af0; --gold: #e3b54a; --stage: #08070d; --stage-ink: #f6e7b8;
+  --s1: #23803c; --s2: #a82626; --s3: #8f8700; --s4: #1d4cb3; --s5: #c4661a; --stripe-ink: #ffffff;
+  --good: #6fcf97; --warn: #f0b35a; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #100e17; --surface: #19162a; --ink: #e9e5f2; --muted: #a39db6; --line: #2e2943; --band: #221e35;
+  --accent: #c39af0; --gold: #e3b54a; --stage: #08070d; --stage-ink: #f6e7b8;
+  --s1: #23803c; --s2: #a82626; --s3: #8f8700; --s4: #1d4cb3; --s5: #c4661a; --stripe-ink: #ffffff;
+  --good: #6fcf97; --warn: #f0b35a; color-scheme: dark }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.5; }
+.wrap { max-width: 1100px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+header { border-bottom: 1px solid var(--line); background: var(--surface); }
+header .wrap { padding-block: 36px 24px; display: grid; gap: 10px; }
+main .wrap { padding-block: 28px 56px; display: grid; gap: 40px; }
+.eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+h1 { font-family: var(--display); font-weight: 400; font-size: clamp(42px, 7vw, 68px); line-height: .95; margin: 0; color: var(--accent); letter-spacing: .02em; text-wrap: balance; }
+h2 { font-family: var(--display); font-weight: 400; font-size: 34px; line-height: 1; margin: 0; color: var(--accent); letter-spacing: .02em; text-wrap: balance; }
+h3 { font-size: 19px; font-weight: 700; margin: 6px 0 0; }
+p { margin: 0; max-width: 72ch; }
+.lead { color: var(--muted); }
+section { display: grid; gap: 12px; min-width: 0; }
+.counts { display: flex; flex-wrap: wrap; gap: 28px; margin-top: 8px; }
+.count { display: grid; }
+.count b { font-family: var(--display); font-weight: 400; font-size: 44px; line-height: 1; color: var(--accent); font-variant-numeric: tabular-nums; }
+.count span { font-size: 13px; color: var(--muted); }
+.tbl { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 4px; min-width: 0; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; }
+th { text-align: left; font-family: var(--mono); font-size: 11px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding: 9px 12px; border-bottom: 1px solid var(--line); white-space: nowrap; background: var(--band); }
+td { padding: 8px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+tr:last-child td { border-bottom: 0; }
+td.num { font-variant-numeric: tabular-nums; color: var(--muted); white-space: nowrap; }
+td.ans { font-weight: 700; }
+small { font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
+code { font-family: var(--mono); font-size: 13px; background: var(--band); padding: 1px 6px; border-radius: 3px; overflow-wrap: anywhere; }
+ol, ul { margin: 0; padding-left: 22px; display: grid; gap: 6px; max-width: 76ch; }
+a { color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ok { color: var(--good); font-weight: 700; white-space: nowrap; }
+.todo { color: var(--warn); font-weight: 700; white-space: nowrap; }
+.game { display: grid; gap: 14px; min-width: 0; padding-top: 8px; border-top: 3px double var(--line); }
+.ghead { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.tag { font-family: var(--mono); font-size: 11px; letter-spacing: .05em; text-transform: uppercase; color: var(--gold); border: 1px solid var(--gold); border-radius: 999px; padding: 2px 10px; }
+.split { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 16px; align-items: start; }
+@media (max-width: 820px) { .split { grid-template-columns: minmax(0, 1fr); } }
+.board { display: grid; justify-items: center; gap: 5px; padding: 22px 14px; border-radius: 50% / 22%; background: radial-gradient(circle at 50% 40%, #3a3550 0%, var(--stage) 72%); border: 3px dotted var(--gold); min-width: 0; }
+.stripe { display: grid; place-items: center; min-height: 48px; padding: 4px 8px; color: var(--stripe-ink); text-align: center; border-radius: 3px; }
+.stripe .sn { font-family: var(--mono); font-size: 9.5px; letter-spacing: .06em; opacity: .85; }
+.stripe .st { font-family: var(--display); font-size: 21px; line-height: 1; letter-spacing: .04em; overflow-wrap: anywhere; }
+.stripe.live { outline: 3px solid var(--gold); outline-offset: 2px; }
+.w1 { width: 66%; background: var(--s1); } .w2 { width: 86%; background: var(--s2); } .w3 { width: 94%; background: var(--s3); }
+.w4 { width: 86%; background: var(--s4); } .w5 { width: 66%; background: var(--s5); }
+.boardcap { font-size: 13px; color: var(--muted); text-align: center; }
+.rounds { display: grid; gap: 18px; min-width: 0; }
+.rhead { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.rhead span { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+blockquote { margin: 0; padding: 8px 14px; border-left: 3px solid var(--gold); background: var(--surface); max-width: 72ch; font-style: italic; }
+</style>
+
+<header><div class="wrap">
+  <div class="eyebrow">Game Show Projects &middot; Project report &middot; November 27, 2026</div>
+  <h1>Name That Tune Project Report</h1>
+  <p class="lead">A new command, a programming guide and pack tool for Aubrey's TUNE-2025 kit, and Game 5, a Game 0-style mix of 27 hits from 1957 to 2014, modeled on the 1984-85 <i>$100,000 Name That Tune</i>.</p>
+  <div class="counts">
+    <div class="count"><b>1</b><span>game pack (Game 5)</span></div>
+    <div class="count"><b>27</b><span>songs, fact-checked</span></div>
+    <div class="count"><b>5</b><span>Bid-A-Second clues</span></div>
+    <div class="count"><b>5</b><span>Tune Topics</span></div>
+    <div class="count"><b>0</b><span>check errors</span></div>
+    <div class="count"><b>27</b><span>clips for Aubrey to cut</span></div>
+  </div>
+</div></header>
+
+<main><div class="wrap">
+
+<section>
+  <h2>Summary</h2>
+  <p>Aubrey picked Name That Tune as a new show. The TUNE-2025 kit was already in the Game Shows 2024 Edition folder, so the job became learning how the kit reads a game pack and making one for it. Aubrey chose a kit game pack, the Game 0 mix of well-known hits, and Clyde-written topics. The kit's <code>Games</code> folder holds packs 0 to 4, so this is Game 5. A pack is one text file of topics plus 27 MP3 clips; Clyde picked the songs and wrote where to clip each one, and Aubrey cuts the audio. The new command <code>/gameshows-name-that-tune</code> makes more packs and checks the clips.</p>
+  <div class="tbl"><table>
+    <tr><th>Item</th><th>Where it is</th></tr>
+    <tr><td>Game 5 pack: <code>tune_topics.txt</code> and empty <code>Roulette</code>, <code>Topics</code>, <code>Bid</code>, <code>Medley</code> folders</td><td><code>Desktop\Name That Tune Game Files\Game5</code></td></tr>
+    <tr><td>Clips to add: every slot's song and where to clip it</td><td><code>Desktop\Name That Tune Game Files\Game5 - clips to add.txt</code></td></tr>
+    <tr><td>Host sheet (8 pages: topic board, kit steps, rules, judging, every tune, sources)</td><td><code>Desktop\Name That Tune-style Game 5 Host Sheet.pdf</code></td></tr>
+    <tr><td>Copy sheet for Google Docs</td><td><code>Desktop\Name That Tune-style Game 5 Tunes - Copy for Google Docs.txt</code></td></tr>
+    <tr><td>The command, show bible, builder guide, and pack tool</td><td><code>~/.claude/skills/gameshows-name-that-tune/</code></td></tr>
+    <tr><td>Full research report (about 10,000 words, sourced)</td><td><code>reports\Name That Tune game show format.md</code></td></tr>
+  </table></div>
+</section>
+
+<section>
+  <h2>Next steps for Game 5</h2>
+  <ol>
+    <li>Open <code>Game5 - clips to add.txt</code>. For each slot, cut the named part of the song in Audacity: project rate 44100 Hz, export MP3 at constant 128 kbps, clear the metadata fields, and save as <code>tune1.mp3</code>, <code>tune2.mp3</code>, and so on in that round's folder.</li>
+    <li>Bid-A-Second clips 1 to 5 start on the song's very first note and run at least 7 seconds. All other clips run about 12 to 20 seconds and start right on the music.</li>
+    <li>Ask Clyde to check the Game 5 clips. <code>ntt_pack.py audio</code> checks names, counts, format, length, silence at the start, and leftover song tags; <code>strip</code> removes tags.</li>
+    <li>Copy the whole <code>Game5</code> folder into <code>TUNE-2025\Games</code>, type 5 in the panel's Game Pack box, and play. In Tune Topics, click the button beside stripe 3, UNDER THE WEATHER.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>How the show works</h2>
+  <p>The kit's four rounds add up to a regular episode of the 1984-85 daily <i>$100,000 Name That Tune</i> with Jim Lange. Two players from a "pretested" studio audience played Melody Roulette for 10 points, Tune Topics for 10, and Bid-a-Note for 20; the leader played the Golden Medley. The 1974-81 Tom Kennedy show used the same 10-10-20 scoring but never had Tune Topics.</p>
+  <blockquote>"We're gonna play Melody Roulette for 10 points, Tune Topics for 10 points, then Bid-A-Note for 20. Whoever's ahead at the end goes on to the Golden Medley." (Jim Lange, 1984-85)</blockquote>
+  <div class="tbl"><table>
+    <tr><th>Round</th><th>On the show (1984-85)</th><th>In the TUNE-2025 kit</th></tr>
+    <tr><td><b>Melody Roulette</b></td><td>A two-level wheel (eight values, one DOUBLE) sets the cash; buzz in to name the tune. First to 3 of 5 (4 of 7 in some stretches). Only the round winner kept the money. 10 points.</td><td>Spin before every tune; first to 4 of 7; wrong answer gives the other player a free guess without the rest of the tune. Tune 8 breaks a tie. 10 points.</td></tr>
+    <tr><td><b>Tune Topics</b></td><td>Five punny topics on a board; a computer shuffle with a chime draws one. Up to five tunes, first to 3. 10 points and a prize.</td><td>The same five-stripe board. Only one topic has tunes, so the host clicks that stripe. Tune 6 breaks a tie. 10 points.</td></tr>
+    <tr><td><b>Bid-a-Note</b></td><td>A clue (year, Billboard peak, or a pun), then bids down from 7 notes: "I can name that tune in X notes" until "Name that tune!" or 1 note. Miss gives the tune away. First to 3. 20 points.</td><td><b>Bid-A-Second</b>: the same auction in seconds of recording, from 7 down to 1, with 3 seconds to answer. First to 3. 20 points. A 20-20 game goes to one buzzer tune.</td></tr>
+    <tr><td><b>Golden Medley</b></td><td>Seven tunes in 30 seconds. A buzz stops the clock and band; "pass" and come back; one wrong title ends it. $250 in prizes a tune; all seven won a trip and a seat in the monthly $100,000 Tournament of Champions.</td><td>Seven clips, a 30-second clock, pass and replay after tune 7, a wrong answer or zero ends it.</td></tr>
+  </table></div>
+  <ul>
+    <li><b>Only one tie is possible.</b> Bid-a-Note can't end level, so a 40-point game ties only at 20-20, when one player swept both 10-point rounds. The Bid-a-Note winner nearly always plays the medley.</li>
+    <li><b>Real 1984 Tune Topics boards</b> were puns, often song titles themselves: TUTTI-FRUTTI, SOME LIKE IT HOT, I'VE GOT YOUR NUMBER, PUCKER UP, FOREIGN AFFAIRS, KITTY LITTER, DYNAMIC DUOS, BODY PARTS.</li>
+    <li><b>Judging:</b> the answer is the title. On the show, judges ruled "Play Your Own Kind of Music" wrong for "Make Your Own Kind of Music," then reversed it after the credits. The kit's rules settle the rest: the full title per the original artist, lyrics that include the title count, a parenthetical part counts, and a film or TV theme may be named as such.</li>
+    <li><b>Other eras.</b> The 1952-59 original had players run to ring a ship's bell and invented the Golden Medley, but had no bidding. The 1976-78 Kennedy show offered a $100,000 Mystery Tune: 20 seconds of solo piano and one exact guess, paid at $10,000 a year for ten years. Fox's revival (2021 to now, Jane Krakowski) pays cash per tune, bids up to ten notes, and puts $100,000 inside the medley.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>What the kit's programs do</h2>
+  <p>The three programs are Flash projectors. Clyde read their code with the tools built for the Split Second kit, without running anything.</p>
+  <div class="tbl"><table>
+    <tr><th>Finding</th><th>Why it matters</th></tr>
+    <tr><td>The panel loads <code>Games/Game&lt;N&gt;/Roulette/tune1-8.mp3</code>, <code>Topics/tune1-6</code>, <code>Bid/tune1-6</code>, and <code>Medley/tune1-7</code>, and plays each from its very first frame.</td><td>Clip names must be exact, and every clip has to start right on the music.</td></tr>
+    <tr><td>In Bid-A-Second, the tune button starts the clip and the bid clock together; the music stops when the clock hits zero.</td><td>Bid clips 1-5 must run 7 seconds or more and start on the first note, or a 1-second bid hears silence.</td></tr>
+    <tr><td>The game reads <code>tune_topics.txt</code> as <code>&amp;tunetopic1=...&amp;</code> lines with Flash <code>loadVariables</code>; the Builder escapes <code>% &amp; + =</code>.</td><td>The pack tool writes the same escapes, and rebuilds Game 0's file byte for byte.</td></tr>
+    <tr><td>The Tune Topics stripes hold 13.07 / 16.65 / 17.52 / 16.65 / 13.07 em of the board font, narrow at the top and bottom.</td><td>Long topics go in stripes 2 to 4. Game 0's FAMOUS GARFUNKELS fills stripe 5 to 12.76 em.</td></tr>
+    <tr><td>Game 0's clips are MP3s at 44100 Hz, stereo, 128 kbps constant, with no song tags. Bid clips 1-5 run 7.0-7.2 s; the others 12-21 s; the Bid tie-breaker 23 s.</td><td>That's the standard <code>ntt_pack.py audio</code> checks against.</td></tr>
+    <tr><td>Panel buttons add +10 or +20 game points; Melody Roulette's Tune 8 and Tune Topics' Tune 6 are tie-breakers; Bid's Tune 6 is the 20-20 buzzer tune.</td><td>Every pack needs 27 songs, with four tie-breakers among them.</td></tr>
+  </table></div>
+</section>
+
+<section class="game">
+  <div class="ghead"><h2>Game 5</h2><span class="tag">Game 0 mix &middot; 1957-2014</span></div>
+  <div class="split">
+    <div style="display:grid; gap:8px; min-width:0">
+      <div class="board" role="img" aria-label="Tune Topics board for Game 5, five stripes; stripe 3, Under the Weather, is live">
+        <div class="stripe w1"><span class="sn">STRIPE 1</span><span class="st">ROAD TRIP</span></div>
+        <div class="stripe w2"><span class="sn">STRIPE 2</span><span class="st">NAME DROPPERS</span></div>
+        <div class="stripe w3 live"><span class="sn">STRIPE 3 &middot; LIVE</span><span class="st">UNDER THE WEATHER</span></div>
+        <div class="stripe w4"><span class="sn">STRIPE 4</span><span class="st">FOOD FIGHT</span></div>
+        <div class="stripe w5"><span class="sn">STRIPE 5</span><span class="st">SEEING RED</span></div>
+      </div>
+      <p class="boardcap">The host clicks stripe 3. Widths: 7.03, 10.27, 13.25, 7.66, 7.08 em, all inside their stripes.</p>
+    </div>
+    <div class="rounds">
+      <div>
+        <div class="rhead"><h3>Melody Roulette</h3><span>10 pts &middot; first to 4 of 7</span></div>
+        <div class="tbl"><table>
+          <tr><th>Tune</th><th>Title</th><th>Artist</th><th>Year</th></tr>
+          <tr><td class="num">1</td><td class="ans">Respect</td><td>Aretha Franklin <small>(written and first recorded by Otis Redding, 1965)</small></td><td class="num">1967</td></tr>
+          <tr><td class="num">2</td><td class="ans">Sweet Child o' Mine</td><td>Guns N' Roses <small>(album 1987, single 1988)</small></td><td class="num">1988</td></tr>
+          <tr><td class="num">3</td><td class="ans">Billie Jean</td><td>Michael Jackson</td><td class="num">1983</td></tr>
+          <tr><td class="num">4</td><td class="ans">Superstition</td><td>Stevie Wonder</td><td class="num">1972</td></tr>
+          <tr><td class="num">5</td><td class="ans">Uptown Funk</td><td>Mark Ronson featuring Bruno Mars</td><td class="num">2014</td></tr>
+          <tr><td class="num">6</td><td class="ans">Smells Like Teen Spirit</td><td>Nirvana</td><td class="num">1991</td></tr>
+          <tr><td class="num">7</td><td class="ans">Dancing Queen</td><td>ABBA</td><td class="num">1976</td></tr>
+          <tr><td class="num">8 TB</td><td class="ans">Happy</td><td>Pharrell Williams</td><td class="num">2013</td></tr>
+        </table></div>
+      </div>
+      <div>
+        <div class="rhead"><h3>Tune Topics: UNDER THE WEATHER</h3><span>10 pts &middot; first to 3 of 5</span></div>
+        <div class="tbl"><table>
+          <tr><th>Tune</th><th>Title</th><th>Artist</th><th>Year</th></tr>
+          <tr><td class="num">1</td><td class="ans">Have You Ever Seen the Rain</td><td>Creedence Clearwater Revival</td><td class="num">1971</td></tr>
+          <tr><td class="num">2</td><td class="ans">Purple Rain</td><td>Prince and the Revolution</td><td class="num">1984</td></tr>
+          <tr><td class="num">3</td><td class="ans">Umbrella</td><td>Rihanna featuring Jay-Z</td><td class="num">2007</td></tr>
+          <tr><td class="num">4</td><td class="ans">Thunderstruck</td><td>AC/DC</td><td class="num">1990</td></tr>
+          <tr><td class="num">5</td><td class="ans">Set Fire to the Rain</td><td>Adele</td><td class="num">2011</td></tr>
+          <tr><td class="num">6 TB</td><td class="ans">Walking on Sunshine</td><td>Katrina and the Waves</td><td class="num">1985</td></tr>
+        </table></div>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <div class="rhead"><h3>Bid-A-Second</h3><span>20 pts &middot; first to 3 &middot; bids from 7 seconds</span></div>
+    <div class="tbl"><table>
+      <tr><th>Tune</th><th>Clue the host reads</th><th>Answer</th><th>Also accept</th></tr>
+      <tr><td class="num">1</td><td>This 1965 single gave the Rolling Stones their first No. 1 hit in the United States.</td><td class="ans">(I Can't Get No) Satisfaction</td><td><small>Satisfaction; I Can't Get No Satisfaction</small></td></tr>
+      <tr><td class="num">2</td><td>Sports crowds around the world chant the riff of this 2003 White Stripes song, singing "oh" for every note.</td><td class="ans">Seven Nation Army</td><td></td></tr>
+      <tr><td class="num">3</td><td>Neil Diamond took this to No. 4 in 1969. It has played in the middle of the eighth inning at every Red Sox home game at Fenway Park since 2002.</td><td class="ans">Sweet Caroline</td><td></td></tr>
+      <tr><td class="num">4</td><td>Written by bassist John Deacon, this 1980 song is credited as Queen's best-selling single.</td><td class="ans">Another One Bites the Dust</td><td></td></tr>
+      <tr><td class="num">5</td><td>At about 103 beats per minute, this 1977 Bee Gees hit is used to teach the pace of CPR chest compressions.</td><td class="ans">Stayin' Alive</td><td><small>Staying Alive</small></td></tr>
+      <tr><td class="num">6 TB</td><td><small>No clue: played on the buzzer only if the game ends 20-20.</small></td><td class="ans">Don't Stop Believin' <small>(Journey, 1981)</small></td><td><small>Don't Stop Believing</small></td></tr>
+    </table></div>
+  </div>
+
+  <div>
+    <div class="rhead"><h3>Golden Medley</h3><span>7 tunes in 30 seconds</span></div>
+    <div class="tbl"><table>
+      <tr><th>Tune</th><th>Title</th><th>Artist</th><th>Year</th><th>Also accept</th></tr>
+      <tr><td class="num">1</td><td class="ans">Let It Be</td><td>The Beatles</td><td class="num">1970</td><td></td></tr>
+      <tr><td class="num">2</td><td class="ans">Livin' on a Prayer</td><td>Bon Jovi</td><td class="num">1986</td><td><small>Living on a Prayer</small></td></tr>
+      <tr><td class="num">3</td><td class="ans">Jailhouse Rock</td><td>Elvis Presley</td><td class="num">1957</td><td></td></tr>
+      <tr><td class="num">4</td><td class="ans">Girls Just Want to Have Fun</td><td>Cyndi Lauper</td><td class="num">1983</td><td></td></tr>
+      <tr><td class="num">5</td><td class="ans">I Will Survive</td><td>Gloria Gaynor</td><td class="num">1978</td><td></td></tr>
+      <tr><td class="num">6</td><td class="ans">Shake It Off</td><td>Taylor Swift</td><td class="num">2014</td><td></td></tr>
+      <tr><td class="num">7</td><td class="ans">Mr. Brightside</td><td>The Killers</td><td class="num">2003</td><td><small>Mister Brightside</small></td></tr>
+    </table></div>
+  </div>
+  <p><small>Where to clip each song is in <code>Game5 - clips to add.txt</code>: mostly the opening riff or intro, stopping before the title is sung. The Bid-A-Second clips start on the first note.</small></p>
+</section>
+
+<section>
+  <h2>Tests</h2>
+  <div class="tbl"><table>
+    <tr><th>Test</th><th>Result</th></tr>
+    <tr><td><code>test-game0</code>: rebuild Game 0's <code>tune_topics.txt</code> byte for byte and audio-check its 27 clips</td><td class="ok">PASS</td></tr>
+    <tr><td>Audio check on a broken copy of Game 0: a 5-second Bid clip, 0.6 s of silence, a song-name tag, a 48 kHz file, a missing clip, a misnamed file</td><td class="ok">All 6 caught</td></tr>
+    <tr><td><code>strip</code> removed the planted tag and the clip passed again</td><td class="ok">PASS</td></tr>
+    <tr><td>Pack check on a broken tune list: a topic too wide, a bad live topic, a clue that gives away the title, a missing medley tune, a repeated song</td><td class="ok">All 5 caught</td></tr>
+    <tr><td>Game 5 <code>check</code>: 27 songs, five topics in their stripes, clues, sources, no repeats</td><td class="ok">PASS, 0 warnings</td></tr>
+    <tr><td>Every title, artist, and year checked on the song's Wikipedia page; every Bid clue fact checked in the article text</td><td class="ok">27 of 27</td></tr>
+    <tr><td>Host sheet: copied text reads in order (one column, footer drawn last)</td><td class="ok">PASS</td></tr>
+    <tr><td>Game 5's clips, and the pack running in the live game</td><td class="todo">Not yet: Aubrey cuts the clips</td></tr>
+  </table></div>
+  <p>Not proven: nothing built here has run in the live game. The stripe widths come from the panel's copy of the board, and the 48 kHz rule is a precaution from how Flash handles MP3s, not tested on this kit.</p>
+</section>
+
+<section>
+  <h2>House rules and simplifications</h2>
+  <ul>
+    <li>The kit's rules govern play. Aubrey hasn't set any Name That Tune house rules yet, and the channel has no Name That Tune episodes.</li>
+    <li>Bid-A-Second: the kit picks the first tune's opening bidder at random and doesn't say who opens after that. The host sheet suggests alternating; Aubrey can change it.</li>
+    <li>The wheel's dollar values are for show. The kit scores one tune per right answer, so no money is tracked.</li>
+    <li>The show used a live orchestra; the kit plays recorded clips, so the clips are cut from the original recordings and stop before the title is sung.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Sources</h2>
+  <div class="tbl"><table>
+    <tr><th>Used for</th><th>Source</th></tr>
+    <tr><td>Kit rules and game pack layout</td><td><code>NAME THAT TUNE Rules.pdf</code>, <code>NAME THAT TUNE - CPanel Operation Guide.pdf</code>, the kit's three programs, and Game 0</td></tr>
+    <tr><td>Show format, all eras</td><td><a href="https://en.wikipedia.org/wiki/Name_That_Tune">Wikipedia: Name That Tune</a>; <a href="https://gameshows.fandom.com/wiki/Name_That_Tune">Game Shows Wiki</a> and its <a href="https://gameshows.fandom.com/wiki/Name_That_Tune/Catchphrases">quotes page</a>; <a href="https://name-that-tune.fandom.com/wiki/Name_That_Tune_%281984-1985%29">Name That Tune Wiki, 1984-85 episode guide</a>; <a href="https://AllTheTropes.org/wiki/Name_That_Tune">All The Tropes</a>; <a href="http://web.archive.org/web/20190802112439/http://www.angelfire.com/wa/gsjackpot/tune84.html">Game Show Jackpot (archived)</a>; <a href="https://www.loogslair.com/gameshow/rules/nametune.html">Loog's Lair</a>; <a href="https://www.billcullen.net/name-that-tune">billcullen.net</a>; <a href="https://tvline.com/2021/01/06/name-that-tune-recap-fox-revival-jane-krakowski-randy-jackson">TVLine</a></td></tr>
+    <tr><td>Game 5 songs and clues</td><td>Each song's English Wikipedia article, checked November 27, 2026: <a href="https://en.wikipedia.org/wiki/Respect_(song)">Respect</a>, <a href="https://en.wikipedia.org/wiki/Sweet_Child_o%27_Mine">Sweet Child o' Mine</a>, <a href="https://en.wikipedia.org/wiki/Billie_Jean">Billie Jean</a>, <a href="https://en.wikipedia.org/wiki/Superstition_(song)">Superstition</a>, <a href="https://en.wikipedia.org/wiki/Uptown_Funk">Uptown Funk</a>, <a href="https://en.wikipedia.org/wiki/Smells_Like_Teen_Spirit">Smells Like Teen Spirit</a>, <a href="https://en.wikipedia.org/wiki/Dancing_Queen">Dancing Queen</a>, <a href="https://en.wikipedia.org/wiki/Happy_(Pharrell_Williams_song)">Happy</a>, <a href="https://en.wikipedia.org/wiki/Have_You_Ever_Seen_the_Rain">Have You Ever Seen the Rain</a>, <a href="https://en.wikipedia.org/wiki/Purple_Rain_(song)">Purple Rain</a>, <a href="https://en.wikipedia.org/wiki/Umbrella_(song)">Umbrella</a>, <a href="https://en.wikipedia.org/wiki/Thunderstruck">Thunderstruck</a>, <a href="https://en.wikipedia.org/wiki/Set_Fire_to_the_Rain">Set Fire to the Rain</a>, <a href="https://en.wikipedia.org/wiki/Walking_on_Sunshine_(Katrina_and_the_Waves_song)">Walking on Sunshine</a>, <a href="https://en.wikipedia.org/wiki/(I_Can%27t_Get_No)_Satisfaction">(I Can't Get No) Satisfaction</a>, <a href="https://en.wikipedia.org/wiki/Seven_Nation_Army">Seven Nation Army</a>, <a href="https://en.wikipedia.org/wiki/Sweet_Caroline">Sweet Caroline</a>, <a href="https://en.wikipedia.org/wiki/Another_One_Bites_the_Dust">Another One Bites the Dust</a>, <a href="https://en.wikipedia.org/wiki/Stayin%27_Alive">Stayin' Alive</a>, <a href="https://en.wikipedia.org/wiki/Don%27t_Stop_Believin%27">Don't Stop Believin'</a>, <a href="https://en.wikipedia.org/wiki/Let_It_Be_(song)">Let It Be</a>, <a href="https://en.wikipedia.org/wiki/Livin%27_on_a_Prayer">Livin' on a Prayer</a>, <a href="https://en.wikipedia.org/wiki/Jailhouse_Rock_(song)">Jailhouse Rock</a>, <a href="https://en.wikipedia.org/wiki/Girls_Just_Want_to_Have_Fun">Girls Just Want to Have Fun</a>, <a href="https://en.wikipedia.org/wiki/I_Will_Survive">I Will Survive</a>, <a href="https://en.wikipedia.org/wiki/Shake_It_Off">Shake It Off</a>, <a href="https://en.wikipedia.org/wiki/Mr._Brightside">Mr. Brightside</a></td></tr>
+  </table></div>
+  <p><small>Fan-made recreation of the Name That Tune format for private use. Not affiliated with the show or its owners.</small></p>
+</section>
+
+</div></main>
+
+</body></html>

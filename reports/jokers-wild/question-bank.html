@@ -1,0 +1,625 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Joker's Wild-style Question Bank</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Shrikhand&display=swap">
+<style>
+/* Layout: one host-card column. Five category "slides" up top (like the reel slides) jump to five sections of numbered question cards. */
+:root {
+  --bg: #F6F3F8;
+  --surface: #FFFFFF;
+  --ink: #24152F;
+  --muted: #66566F;
+  --line: #E2D9E8;
+  --slide: #2B1838;
+  --slide-ink: #FFE29A;
+  --gold: #C98A00;
+  --gold-ink: #7E5300;
+  --gold-wash: #FFF3D6;
+  --red: #B42A3B;
+  --used: #EDE7F1;
+  --font-display: "Shrikhand", "Cooper Black", Georgia, serif;
+  --font-body: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #140C1A; --surface: #1F1428; --ink: #F3ECF7; --muted: #B3A3BE; --line: #3A2B47;
+    --slide: #0C0711; --slide-ink: #FFD772; --gold: #F2B531; --gold-ink: #F6C65A; --gold-wash: #33270C;
+    --red: #F27D8A; --used: #2A1E34; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #140C1A; --surface: #1F1428; --ink: #F3ECF7; --muted: #B3A3BE; --line: #3A2B47;
+  --slide: #0C0711; --slide-ink: #FFD772; --gold: #F2B531; --gold-ink: #F6C65A; --gold-wash: #33270C;
+  --red: #F27D8A; --used: #2A1E34; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); font-size: 1rem; line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 860px; margin: 0 auto; padding-block: 2rem 3rem; display: grid; gap: 1.75rem; }
+header { display: grid; gap: 0.6rem; }
+.eyebrow { font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+h1 { font-family: var(--font-display); font-weight: 400; font-size: clamp(2.2rem, 6vw, 3.4rem); line-height: 1.05; margin: 0; text-wrap: balance; }
+h1 .accent { color: var(--red); }
+.lede { margin: 0; color: var(--muted); max-width: 62ch; }
+
+.reels { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.slide {
+  flex: 1 1 140px; min-width: 0;
+  display: grid; gap: 0.2rem; align-content: center; justify-items: center; text-align: center;
+  background: var(--slide); color: var(--slide-ink);
+  border: 3px solid var(--gold); border-radius: 10px;
+  padding: 0.85rem 0.6rem; text-decoration: none;
+  box-shadow: inset 0 0 0 2px rgba(0,0,0,0.35);
+}
+.slide:hover, .slide:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+.slide .nm { font-family: var(--font-display); font-size: 1.05rem; line-height: 1.15; }
+.slide .ct { font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.85; font-variant-numeric: tabular-nums; }
+
+.values { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
+.values li { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 0.45rem 0.7rem; font-size: 0.9rem; }
+.values b { color: var(--gold-ink); font-variant-numeric: tabular-nums; }
+
+.toolbar { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+button { font: inherit; cursor: pointer; }
+.btn {
+  border: 2px solid var(--ink); background: var(--surface); color: var(--ink);
+  border-radius: 999px; padding: 0.4rem 1rem; font-weight: 700; font-size: 0.92rem;
+}
+.btn[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.btn.warn { border-color: var(--red); color: var(--red); }
+.btn:focus-visible, .reveal:focus-visible, input:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.toolbar .note { color: var(--muted); font-size: 0.85rem; }
+
+section.cat { display: grid; gap: 0.75rem; scroll-margin-top: 1rem; }
+.cat-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem; border-bottom: 3px solid var(--gold); padding-bottom: 0.35rem; }
+h2 { font-family: var(--font-display); font-weight: 400; font-size: 1.75rem; margin: 0; line-height: 1.1; }
+.cat-head .ct { color: var(--muted); font-size: 0.85rem; font-variant-numeric: tabular-nums; }
+ol.qs { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
+.q {
+  display: grid; grid-template-columns: 2.4rem minmax(0, 1fr) auto; gap: 0.25rem 0.8rem; align-items: start;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 0.85rem 0.9rem;
+}
+.q .num { font-family: var(--font-display); font-size: 1.35rem; color: var(--red); line-height: 1.2; text-align: center; font-variant-numeric: tabular-nums; }
+.q .body { min-width: 0; display: grid; gap: 0.45rem; }
+.q .text { margin: 0; font-size: 1.14rem; line-height: 1.45; }
+.ans { display: grid; gap: 0.15rem; background: var(--gold-wash); border-radius: 8px; padding: 0.5rem 0.7rem; }
+.ans .lbl { font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold-ink); font-weight: 700; }
+.ans .a { font-weight: 700; font-size: 1.08rem; }
+.ans .acc { font-size: 0.88rem; color: var(--muted); }
+.src { font-size: 0.8rem; color: var(--muted); }
+.src a { color: inherit; }
+.reveal { justify-self: start; border: 2px dashed var(--gold); background: transparent; color: var(--gold-ink); border-radius: 8px; padding: 0.35rem 0.8rem; font-weight: 700; font-size: 0.9rem; }
+.used { display: flex; align-items: center; gap: 0.35rem; font-size: 0.82rem; color: var(--muted); white-space: nowrap; padding-top: 0.2rem; }
+.used input { width: 1.1rem; height: 1.1rem; accent-color: var(--red); }
+.q.is-used { background: var(--used); }
+.q.is-used .text, .q.is-used .ans { opacity: 0.55; }
+.q.is-used .num { text-decoration: line-through; }
+footer { color: var(--muted); font-size: 0.82rem; border-top: 1px solid var(--line); padding-top: 1rem; display: grid; gap: 0.3rem; }
+@media (max-width: 480px) {
+  .q { grid-template-columns: 2rem minmax(0, 1fr); }
+  .q .used { grid-column: 2; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .q { transition: background-color 0.15s ease; }
+}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Fan-made &middot; Classic rules, 1977&ndash;86 &middot; Brownsville Gamer stream</div>
+    <h1>Joker's Wild-style <span class="accent">Question Bank</span></h1>
+    <p class="lede">Five categories, eight questions each. Spin, take the category the reels show, and read the next unused question in it. The spin sets the dollar value, so questions within a category are the same difficulty.</p>
+  </header>
+
+  <nav class="reels" id="reels" aria-label="Categories"></nav>
+
+  <ul class="values" aria-label="Question values">
+    <li>Single <b>$50</b></li>
+    <li>Pair <b>$100</b></li>
+    <li>Natural triple <b>$200</b> + bonus prize</li>
+    <li>Off the board with 1 joker <b>$50</b>, with 2 jokers <b>$50 or $100</b></li>
+    <li>Three jokers: any category, right answer <b>wins</b></li>
+    <li>Miss: opponent may <b>steal</b></li>
+    <li>First to <b>$500</b> wins (equal turns)</li>
+  </ul>
+
+  <div class="toolbar">
+    <button class="btn" id="hideBtn" type="button" aria-pressed="false">Hide answers</button>
+    <button class="btn warn" id="resetBtn" type="button">Reset used</button>
+    <span class="note" id="note">Check &ldquo;Used&rdquo; after each question. It's saved in this browser.</span>
+  </div>
+
+  <main id="bank"></main>
+
+  <footer>
+    <div>Fan-made recreation of The Joker's Wild format for Brownsville Gamer. Not affiliated with the show or its owners.</div>
+    <div>Every answer was checked against the linked source on October 28, 2026.</div>
+  </footer>
+</div>
+
+<script>
+const BANK = {
+ "categories": [
+  {
+   "name": "Business World",
+   "questions": [
+    {
+     "q": "In 1994, Jeff Bezos founded what company as an online bookstore?",
+     "a": "Amazon",
+     "accept": "Amazon.com; Cadabra (its original name)",
+     "src": {
+      "label": "Amazon (company)",
+      "url": "https://en.wikipedia.org/wiki/Amazon_(company)"
+     }
+    },
+    {
+     "q": "When a private company sells shares to the public for the first time, it's called what three-letter abbreviation?",
+     "a": "IPO (initial public offering)",
+     "accept": "Initial public offering",
+     "src": {
+      "label": "Initial public offering",
+      "url": "https://en.wikipedia.org/wiki/Initial_public_offering"
+     }
+    },
+    {
+     "q": "What sportswear company's logo is called the Swoosh?",
+     "a": "Nike",
+     "accept": "",
+     "src": {
+      "label": "Nike, Inc.",
+      "url": "https://en.wikipedia.org/wiki/Nike,_Inc."
+     }
+    },
+    {
+     "q": "Warren Buffett built what Omaha, Nebraska, holding company into one of the world's biggest conglomerates?",
+     "a": "Berkshire Hathaway",
+     "accept": "",
+     "src": {
+      "label": "Berkshire Hathaway",
+      "url": "https://en.wikipedia.org/wiki/Berkshire_Hathaway"
+     }
+    },
+    {
+     "q": "In startup slang, a private company valued at over $1 billion is named after what mythical animal?",
+     "a": "A unicorn",
+     "accept": "",
+     "src": {
+      "label": "Unicorn (finance)",
+      "url": "https://en.wikipedia.org/wiki/Unicorn_(finance)"
+     }
+    },
+    {
+     "q": "What coffee company, founded in Seattle in 1971, is named after the chief mate in *Moby-Dick*?",
+     "a": "Starbucks",
+     "accept": "",
+     "src": {
+      "label": "Starbucks",
+      "url": "https://en.wikipedia.org/wiki/Starbucks"
+     }
+    },
+    {
+     "q": "The Big Four accounting firms are Deloitte, EY, KPMG, and what fourth firm?",
+     "a": "PwC",
+     "accept": "PricewaterhouseCoopers",
+     "src": {
+      "label": "Big Four accounting firms",
+      "url": "https://en.wikipedia.org/wiki/Big_Four_accounting_firms"
+     }
+    },
+    {
+     "q": "What toy company takes its name from the Danish phrase “leg godt,” meaning “play well”?",
+     "a": "Lego",
+     "accept": "The Lego Group",
+     "src": {
+      "label": "Lego",
+      "url": "https://en.wikipedia.org/wiki/Lego"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Literature",
+   "questions": [
+    {
+     "q": "In Harper Lee's *To Kill a Mockingbird*, what lawyer is the narrator's father?",
+     "a": "Atticus Finch",
+     "accept": "Atticus",
+     "src": {
+      "label": "To Kill a Mockingbird",
+      "url": "https://en.wikipedia.org/wiki/To_Kill_a_Mockingbird"
+     }
+    },
+    {
+     "q": "“It was the best of times, it was the worst of times” opens what Charles Dickens novel?",
+     "a": "*A Tale of Two Cities*",
+     "accept": "",
+     "src": {
+      "label": "A Tale of Two Cities",
+      "url": "https://en.wikipedia.org/wiki/A_Tale_of_Two_Cities"
+     }
+    },
+    {
+     "q": "In George Orwell's *Nineteen Eighty-Four*, what name is given to the Party's all-seeing leader?",
+     "a": "Big Brother",
+     "accept": "",
+     "src": {
+      "label": "Nineteen Eighty-Four",
+      "url": "https://en.wikipedia.org/wiki/Nineteen_Eighty-Four"
+     }
+    },
+    {
+     "q": "What poet wrote “The Raven,” the 1845 poem in which a bird keeps saying “Nevermore”?",
+     "a": "Edgar Allan Poe",
+     "accept": "Poe",
+     "src": {
+      "label": "The Raven",
+      "url": "https://en.wikipedia.org/wiki/The_Raven"
+     }
+    },
+    {
+     "q": "Toni Morrison won the Pulitzer Prize for Fiction for what 1987 novel?",
+     "a": "*Beloved*",
+     "accept": "",
+     "src": {
+      "label": "Beloved (novel)",
+      "url": "https://en.wikipedia.org/wiki/Beloved_(novel)"
+     }
+    },
+    {
+     "q": "Which Harlem Renaissance poet asked, “What happens to a dream deferred?”",
+     "a": "Langston Hughes",
+     "accept": "Hughes",
+     "src": {
+      "label": "Harlem (poem)",
+      "url": "https://en.wikipedia.org/wiki/Harlem_(poem)"
+     }
+    },
+    {
+     "q": "In *The Great Gatsby*, Jay Gatsby stares across the bay at a light of what color?",
+     "a": "Green",
+     "accept": "",
+     "src": {
+      "label": "The Great Gatsby",
+      "url": "https://en.wikipedia.org/wiki/The_Great_Gatsby"
+     }
+    },
+    {
+     "q": "What Mary Shelley novel has the subtitle *The Modern Prometheus*?",
+     "a": "*Frankenstein*",
+     "accept": "",
+     "src": {
+      "label": "Frankenstein",
+      "url": "https://en.wikipedia.org/wiki/Frankenstein"
+     }
+    }
+   ]
+  },
+  {
+   "name": "One-Hit Wonders",
+   "questions": [
+    {
+     "q": "What band took “Come On Eileen” to No. 1 in the US in 1983?",
+     "a": "Dexys Midnight Runners",
+     "accept": "Dexys",
+     "src": {
+      "label": "Come On Eileen",
+      "url": "https://en.wikipedia.org/wiki/Come_On_Eileen"
+     }
+    },
+    {
+     "q": "What British band had a 1997 hit with “Tubthumping”?",
+     "a": "Chumbawamba",
+     "accept": "",
+     "src": {
+      "label": "Tubthumping",
+      "url": "https://en.wikipedia.org/wiki/Tubthumping"
+     }
+    },
+    {
+     "q": "“A little bit of Monica in my life” is a line from what 1999 Lou Bega hit?",
+     "a": "“Mambo No. 5”",
+     "accept": "“Mambo No. 5 (A Little Bit Of...)”",
+     "src": {
+      "label": "Mambo No. 5",
+      "url": "https://en.wikipedia.org/wiki/Mambo_No._5"
+     }
+    },
+    {
+     "q": "What Spanish duo was behind the 1996 dance craze “Macarena”?",
+     "a": "Los del Río",
+     "accept": "",
+     "src": {
+      "label": "Macarena (song)",
+      "url": "https://en.wikipedia.org/wiki/Macarena_(song)"
+     }
+    },
+    {
+     "q": "What Belgian-born Australian singer hit No. 1 in 2012 with “Somebody That I Used to Know”?",
+     "a": "Gotye",
+     "accept": "",
+     "src": {
+      "label": "Somebody That I Used to Know",
+      "url": "https://en.wikipedia.org/wiki/Somebody_That_I_Used_to_Know"
+     }
+    },
+    {
+     "q": "What British synth-pop duo reached the US Top 10 in 1982 with “Tainted Love”?",
+     "a": "Soft Cell",
+     "accept": "",
+     "src": {
+      "label": "Tainted Love",
+      "url": "https://en.wikipedia.org/wiki/Tainted_Love"
+     }
+    },
+    {
+     "q": "CeeLo Green and Danger Mouse are the duo behind the 2006 hit “Crazy.” What is the duo called?",
+     "a": "Gnarls Barkley",
+     "accept": "",
+     "src": {
+      "label": "Crazy (Gnarls Barkley song)",
+      "url": "https://en.wikipedia.org/wiki/Crazy_(Gnarls_Barkley_song)"
+     }
+    },
+    {
+     "q": "What Buggles song was the first music video ever shown on MTV, in 1981?",
+     "a": "“Video Killed the Radio Star”",
+     "accept": "",
+     "src": {
+      "label": "Video Killed the Radio Star",
+      "url": "https://en.wikipedia.org/wiki/Video_Killed_the_Radio_Star"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Inventions",
+   "questions": [
+    {
+     "q": "Who received the first US patent for the telephone, on March 7, 1876?",
+     "a": "Alexander Graham Bell",
+     "accept": "Bell",
+     "src": {
+      "label": "Alexander Graham Bell",
+      "url": "https://en.wikipedia.org/wiki/Alexander_Graham_Bell"
+     }
+    },
+    {
+     "q": "Around 1440, Johannes Gutenberg invented what machine that used movable type?",
+     "a": "The printing press",
+     "accept": "",
+     "src": {
+      "label": "Printing press",
+      "url": "https://en.wikipedia.org/wiki/Printing_press"
+     }
+    },
+    {
+     "q": "In 1903, the Wright brothers made the first powered airplane flight near what North Carolina town?",
+     "a": "Kitty Hawk",
+     "accept": "Kill Devil Hills",
+     "src": {
+      "label": "Wright brothers",
+      "url": "https://en.wikipedia.org/wiki/Wright_brothers"
+     }
+    },
+    {
+     "q": "After seeing a crash at an intersection, inventor Garrett Morgan designed what safety device in 1923?",
+     "a": "A traffic signal",
+     "accept": "Traffic light; stoplight",
+     "src": {
+      "label": "Garrett Morgan",
+      "url": "https://en.wikipedia.org/wiki/Garrett_Morgan"
+     }
+    },
+    {
+     "q": "3M scientist Spencer Silver made a weak, reusable glue, and Art Fry turned it into what office product?",
+     "a": "The Post-it Note",
+     "accept": "Sticky notes",
+     "src": {
+      "label": "Post-it Note",
+      "url": "https://en.wikipedia.org/wiki/Post-it_Note"
+     }
+    },
+    {
+     "q": "Engineer Percy Spencer invented what kitchen appliance after radar waves melted a candy bar in his pocket?",
+     "a": "The microwave oven",
+     "accept": "Microwave",
+     "src": {
+      "label": "Microwave oven",
+      "url": "https://en.wikipedia.org/wiki/Microwave_oven"
+     }
+    },
+    {
+     "q": "What inventor was nicknamed “The Wizard of Menlo Park”?",
+     "a": "Thomas Edison",
+     "accept": "Edison",
+     "src": {
+      "label": "Thomas Edison",
+      "url": "https://en.wikipedia.org/wiki/Thomas_Edison"
+     }
+    },
+    {
+     "q": "In 1989, at CERN, Tim Berners-Lee invented what?",
+     "a": "The World Wide Web",
+     "accept": "The Web; WWW",
+     "src": {
+      "label": "World Wide Web",
+      "url": "https://en.wikipedia.org/wiki/World_Wide_Web"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Music",
+   "questions": [
+    {
+     "q": "What Brooklyn-born rapper released his debut album, *Reasonable Doubt*, in 1996?",
+     "a": "Jay-Z",
+     "accept": "Shawn Carter",
+     "src": {
+      "label": "Reasonable Doubt (album)",
+      "url": "https://en.wikipedia.org/wiki/Reasonable_Doubt_(album)"
+     }
+    },
+    {
+     "q": "How many keys does a standard modern piano have?",
+     "a": "88",
+     "accept": "",
+     "src": {
+      "label": "Piano",
+      "url": "https://en.wikipedia.org/wiki/Piano"
+     }
+    },
+    {
+     "q": "What composer was almost completely deaf when he wrote his Ninth Symphony?",
+     "a": "Ludwig van Beethoven",
+     "accept": "Beethoven",
+     "src": {
+      "label": "Symphony No. 9 (Beethoven)",
+      "url": "https://en.wikipedia.org/wiki/Symphony_No._9_(Beethoven)"
+     }
+    },
+    {
+     "q": "What 1982 Michael Jackson album became the best-selling album of all time?",
+     "a": "*Thriller*",
+     "accept": "",
+     "src": {
+      "label": "Thriller (album)",
+      "url": "https://en.wikipedia.org/wiki/Thriller_(album)"
+     }
+    },
+    {
+     "q": "Hip-hop was born in the early 1970s in what New York City borough?",
+     "a": "The Bronx",
+     "accept": "",
+     "src": {
+      "label": "Hip-hop",
+      "url": "https://en.wikipedia.org/wiki/Hip-hop"
+     }
+    },
+    {
+     "q": "The cover of what 1969 Beatles album shows the band walking across a zebra crossing?",
+     "a": "*Abbey Road*",
+     "accept": "",
+     "src": {
+      "label": "Abbey Road",
+      "url": "https://en.wikipedia.org/wiki/Abbey_Road"
+     }
+    },
+    {
+     "q": "What singer is known as the Queen of Soul?",
+     "a": "Aretha Franklin",
+     "accept": "",
+     "src": {
+      "label": "Aretha Franklin",
+      "url": "https://en.wikipedia.org/wiki/Aretha_Franklin"
+     }
+    },
+    {
+     "q": "In sheet music, what Italian word, marked with an f, tells musicians to play loudly?",
+     "a": "Forte",
+     "accept": "",
+     "src": {
+      "label": "Dynamics (music)",
+      "url": "https://en.wikipedia.org/wiki/Dynamics_(music)"
+     }
+    }
+   ]
+  }
+ ]
+};
+
+const KEY = "jw-bank-stream-v1";
+const state = { used: {}, hide: false };
+try { Object.assign(state, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) {}
+function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+
+function esc(s) { return s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+function fmt(s) { return esc(s).replace(/\*([^*]+)\*/g, "<i>$1</i>"); }
+function slug(s) { return s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, ""); }
+
+const bank = document.getElementById("bank");
+const reels = document.getElementById("reels");
+
+function leftIn(ci) {
+  return BANK.categories[ci].questions.filter((_, qi) => !state.used[ci + "-" + qi]).length;
+}
+
+function render() {
+  reels.innerHTML = BANK.categories.map((c, ci) =>
+    `<a class="slide" href="#${slug(c.name)}"><span class="nm">${esc(c.name)}</span><span class="ct" id="slide-ct-${ci}">${leftIn(ci)} left</span></a>`
+  ).join("");
+  bank.innerHTML = BANK.categories.map((c, ci) => `
+    <section class="cat" id="${slug(c.name)}" aria-labelledby="h-${ci}">
+      <div class="cat-head"><h2 id="h-${ci}">${esc(c.name)}</h2><span class="ct" id="cat-ct-${ci}">${leftIn(ci)} of ${c.questions.length} left</span></div>
+      <ol class="qs">${c.questions.map((q, qi) => {
+        const id = ci + "-" + qi, used = !!state.used[id];
+        return `<li class="q${used ? " is-used" : ""}" id="q-${id}">
+          <div class="num">${qi + 1}</div>
+          <div class="body">
+            <p class="text">${fmt(q.q)}</p>
+            <div class="ans" id="ans-${id}"${state.hide ? " hidden" : ""}>
+              <span class="lbl">Answer</span>
+              <span class="a">${fmt(q.a)}</span>
+              ${q.accept ? `<span class="acc">Also accept: ${fmt(q.accept)}</span>` : ""}
+            </div>
+            <button class="reveal" type="button" id="rev-${id}" data-id="${id}"${state.hide ? "" : " hidden"}>Show answer</button>
+            <div class="src">Source: <a href="${esc(q.src.url)}" target="_blank" rel="noopener">${esc(q.src.label)}</a></div>
+          </div>
+          <label class="used" for="used-${id}"><input type="checkbox" id="used-${id}" data-id="${id}"${used ? " checked" : ""}> Used</label>
+        </li>`;
+      }).join("")}</ol>
+    </section>`).join("");
+  document.getElementById("hideBtn").setAttribute("aria-pressed", String(state.hide));
+}
+
+function updateCounts() {
+  BANK.categories.forEach((c, ci) => {
+    const n = leftIn(ci);
+    document.getElementById("slide-ct-" + ci).textContent = n + " left";
+    document.getElementById("cat-ct-" + ci).textContent = n + " of " + c.questions.length + " left";
+  });
+}
+
+bank.addEventListener("change", e => {
+  const id = e.target.dataset && e.target.dataset.id;
+  if (!id || e.target.type !== "checkbox") return;
+  if (e.target.checked) state.used[id] = true; else delete state.used[id];
+  document.getElementById("q-" + id).classList.toggle("is-used", e.target.checked);
+  save(); updateCounts();
+});
+
+bank.addEventListener("click", e => {
+  const btn = e.target.closest(".reveal");
+  if (!btn) return;
+  document.getElementById("ans-" + btn.dataset.id).hidden = false;
+  btn.hidden = true;
+});
+
+document.getElementById("hideBtn").addEventListener("click", () => {
+  state.hide = !state.hide; save(); render();
+});
+
+let resetArmed = null;
+const resetBtn = document.getElementById("resetBtn");
+resetBtn.addEventListener("click", () => {
+  if (!resetArmed) {
+    resetBtn.textContent = "Click again to reset";
+    resetArmed = setTimeout(() => { resetBtn.textContent = "Reset used"; resetArmed = null; }, 3000);
+    return;
+  }
+  clearTimeout(resetArmed); resetArmed = null;
+  state.used = {}; save(); render();
+  resetBtn.textContent = "Reset used";
+  document.getElementById("note").textContent = "All questions are back in play.";
+});
+
+render();
+</script>
+
+</body></html>

@@ -1,0 +1,134 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Wheel Game 18 Report</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: one reading column (max 1040px); puzzle cards in a two-column grid that stacks on phones. Board tiles echo the kit's 12/14/14/12 board. */
+:root {
+  --bg: #F5F6FA; --panel: #FFFFFF; --ink: #141B2E; --muted: #586178; --line: #DCE1EA; --navy: #14235A;
+  --gold: #E3A92B; --green: #1F8A5B; --tile: #FFFFFF; --tile-ink: #141B2E; --head: #EEF1F7; --pass: #15804C;
+  --display: "Archivo Black", "Arial Black", Arial, sans-serif; --body: Inter, "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0D1224; --panel: #141B33; --ink: #E7EBF6; --muted: #9DA7C0; --line: #27304D; --head: #1A2342;
+  --green: #23935F; --pass: #4CC98A; color-scheme: dark } }
+:root[data-theme="dark"] { --bg: #0D1224; --panel: #141B33; --ink: #E7EBF6; --muted: #9DA7C0; --line: #27304D;
+  --head: #1A2342; --green: #23935F; --pass: #4CC98A; color-scheme: dark }
+body { background: var(--bg); color: var(--ink); font: 15px/1.55 var(--body); }
+.wrap { max-width: 1040px; margin: 0 auto; padding-block: 0 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+header.top { background: var(--navy); color: #FFFFFF; border-bottom: 4px solid var(--gold);
+  margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: env(safe-area-inset-top, 0px); }
+header.top .wrap { padding-block: 32px 26px; }
+.eyebrow { font: 600 12px/1 var(--body); letter-spacing: .12em; text-transform: uppercase; color: #F6D98E; }
+h1 { font: 400 clamp(32px, 6vw, 50px)/1.05 var(--display); margin: 10px 0 8px; text-wrap: balance; }
+header.top p { margin: 0; color: #DCE3FA; max-width: 68ch; }
+h2 { font: 400 26px/1.15 var(--display); margin: 40px 0 10px; color: var(--ink); text-wrap: balance; }
+h3 { font: 400 20px/1.15 var(--display); margin: 2px 0 0; }
+p, li { max-width: 75ch; }
+.cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.card { min-width: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; }
+.card header { margin-bottom: 10px; }
+.file { font: 600 11.5px/1 var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.board { display: grid; gap: 3px; width: max-content; max-width: 100%; background: var(--navy); padding: 6px; border-radius: 6px; }
+.brow { display: grid; grid-template-columns: repeat(14, 1.45rem); gap: 3px; }
+.brow span { height: 1.75rem; display: grid; place-items: center; font: 700 14px/1 var(--body); border-radius: 2px; }
+.brow .g { background: var(--green); } .brow .t { background: var(--tile); color: var(--tile-ink); } .brow .off { background: transparent; }
+.sol { font-weight: 700; font-size: 16px; margin: 10px 0 2px; }
+.note { color: var(--muted); font-size: 13.5px; margin: 0; }
+.lbl { font-weight: 600; font-size: 13px; margin: 12px 0 6px; }
+ul.src { margin: 8px 0 0; padding-left: 18px; font-size: 12.5px; }
+a { color: #2F5FD0; text-underline-offset: 2px; word-break: break-word; }
+.scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+th { background: var(--head); font-weight: 600; font-size: 12.5px; color: var(--muted); }
+tr:last-child td { border-bottom: 0; }
+.ok { color: var(--pass); font-weight: 700; }
+code { font: 13px/1.4 Consolas, "Cascadia Mono", monospace; background: var(--head); padding: 1px 4px; border-radius: 3px; word-break: break-all; }
+footer { margin-top: 40px; color: var(--muted); font-size: 13px; }
+@media (max-width: 760px) { .cards { grid-template-columns: minmax(0, 1fr); } .brow { grid-template-columns: repeat(14, 1.15rem); } .brow span { height: 1.45rem; font-size: 12px; } }
+</style>
+
+<header class="top"><div class="wrap">
+  <div class="eyebrow">Game show project · Wheel of Fortune · pack 18</div>
+  <h1>Wheel Game 18 Report</h1>
+  <p>A ready-to-install game for Aubrey's homebrew Wheel of Fortune kit: five puzzles and a bonus puzzle in a
+  classic category mix, laid out on the 12/14/14/12 board, with a host sheet. Checked November 21, 2026.</p>
+</div></header>
+
+<main class="wrap">
+<h2>Summary</h2>
+<p>Aubrey asked for Wheel of Fortune. Clyde researched the modern show, built <code>/gameshows-wheel-of-fortune</code>
+for the homebrew kit (never BigJon's PC version, per Aubrey), and made pack 18. Intake choices: kit game files,
+a classic category mix, five puzzles plus the bonus.</p>
+<ul>
+  <li><strong>Game folder:</strong> <code>Desktop\Wheel of Fortune Game Files\Game18\</code> (<code>puzzle1.txt</code>
+  to <code>puzzle5.txt</code>, <code>puzzleBonus.txt</code>). Copy it into the kit's <code>WHEEL-FINAL\Games</code> folder.</li>
+  <li><strong>Host sheet:</strong> <code>Wheel of Fortune-style Game 18 Host Sheet.pdf</code> (6 pages) and the Google Docs
+  copy sheet, on the Desktop.</li>
+  <li><strong>To play:</strong> type 18 in the panel's Game Pack box; + loads each puzzle in order.</li>
+</ul>
+
+<h2>The puzzles</h2>
+<div class="cards"><article class="card"><header><span class="file">puzzle1.txt · Round 1 · Red starts</span><h3>PHRASE</h3></header>
+<div class="board" role="img" aria-label="A PENNY FOR YOUR THOUGHTS"><div class="brow"><span class="off"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="off"></span></div><div class="brow"><span class="t">A</span><span class="g"></span><span class="t">P</span><span class="t">E</span><span class="t">N</span><span class="t">N</span><span class="t">Y</span><span class="g"></span><span class="t">F</span><span class="t">O</span><span class="t">R</span><span class="g"></span><span class="g"></span><span class="g"></span></div><div class="brow"><span class="t">Y</span><span class="t">O</span><span class="t">U</span><span class="t">R</span><span class="g"></span><span class="t">T</span><span class="t">H</span><span class="t">O</span><span class="t">U</span><span class="t">G</span><span class="t">H</span><span class="t">T</span><span class="t">S</span><span class="g"></span></div><div class="brow"><span class="off"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="off"></span></div></div><p class="sol">A PENNY FOR YOUR THOUGHTS</p><p class="note">A friendly opener: a common idiom with plenty of consonants.</p></article><article class="card"><header><span class="file">puzzle2.txt · Round 2 · Yellow starts</span><h3>BEFORE &amp; AFTER</h3></header>
+<div class="board" role="img" aria-label="CAPTAIN AMERICA THE BEAUTIFUL"><div class="brow"><span class="off"></span><span class="t">C</span><span class="t">A</span><span class="t">P</span><span class="t">T</span><span class="t">A</span><span class="t">I</span><span class="t">N</span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="off"></span></div><div class="brow"><span class="g"></span><span class="t">A</span><span class="t">M</span><span class="t">E</span><span class="t">R</span><span class="t">I</span><span class="t">C</span><span class="t">A</span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span></div><div class="brow"><span class="g"></span><span class="t">T</span><span class="t">H</span><span class="t">E</span><span class="g"></span><span class="t">B</span><span class="t">E</span><span class="t">A</span><span class="t">U</span><span class="t">T</span><span class="t">I</span><span class="t">F</span><span class="t">U</span><span class="t">L</span></div><div class="brow"><span class="off"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="off"></span></div></div><p class="sol">CAPTAIN AMERICA THE BEAUTIFUL</p><p class="note">CAPTAIN AMERICA + AMERICA THE BEAUTIFUL; the shared word gets its own row, the way the show lays out Before &amp; After. Good Mystery Round puzzle.</p><ul class='src'><li><a href="https://en.wikipedia.org/wiki/Captain_America">Captain America</a></li><li><a href="https://en.wikipedia.org/wiki/America_the_Beautiful">America the Beautiful</a></li></ul></article><article class="card"><header><span class="file">puzzle3.txt · Round 3 · Blue starts</span><h3>WHAT ARE YOU DOING?</h3></header>
+<div class="board" role="img" aria-label="TAKING THE SCENIC ROUTE"><div class="brow"><span class="off"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="off"></span></div><div class="brow"><span class="g"></span><span class="t">T</span><span class="t">A</span><span class="t">K</span><span class="t">I</span><span class="t">N</span><span class="t">G</span><span class="g"></span><span class="t">T</span><span class="t">H</span><span class="t">E</span><span class="g"></span><span class="g"></span><span class="g"></span></div><div class="brow"><span class="g"></span><span class="t">S</span><span class="t">C</span><span class="t">E</span><span class="t">N</span><span class="t">I</span><span class="t">C</span><span class="g"></span><span class="t">R</span><span class="t">O</span><span class="t">U</span><span class="t">T</span><span class="t">E</span><span class="g"></span></div><div class="brow"><span class="off"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="off"></span></div></div><p class="sol">TAKING THE SCENIC ROUTE</p><p class="note">Leads with the -ING word, as the show's puzzles almost always do.</p></article><article class="card"><header><span class="file">puzzle4.txt · Round 4 · Red starts</span><h3>LANDMARK</h3></header>
+<div class="board" role="img" aria-label="THE BROOKLYN BRIDGE"><div class="brow"><span class="off"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="off"></span></div><div class="brow"><span class="g"></span><span class="t">T</span><span class="t">H</span><span class="t">E</span><span class="g"></span><span class="t">B</span><span class="t">R</span><span class="t">O</span><span class="t">O</span><span class="t">K</span><span class="t">L</span><span class="t">Y</span><span class="t">N</span><span class="g"></span></div><div class="brow"><span class="g"></span><span class="t">B</span><span class="t">R</span><span class="t">I</span><span class="t">D</span><span class="t">G</span><span class="t">E</span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span></div><div class="brow"><span class="off"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="off"></span></div></div><p class="sol">THE BROOKLYN BRIDGE</p><p class="note">Opened in 1883, linking Manhattan and Brooklyn across the East River.</p><ul class='src'><li><a href="https://en.wikipedia.org/wiki/Brooklyn_Bridge">Brooklyn Bridge</a></li></ul></article><article class="card"><header><span class="file">puzzle5.txt · Final Spin · Red starts</span><h3>RHYME TIME</h3></header>
+<div class="board" role="img" aria-label="FUN IN THE SUN"><div class="brow"><span class="off"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="off"></span></div><div class="brow"><span class="t">F</span><span class="t">U</span><span class="t">N</span><span class="g"></span><span class="t">I</span><span class="t">N</span><span class="g"></span><span class="t">T</span><span class="t">H</span><span class="t">E</span><span class="g"></span><span class="t">S</span><span class="t">U</span><span class="t">N</span></div><div class="brow"><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span></div><div class="brow"><span class="off"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="off"></span></div></div><p class="sol">FUN IN THE SUN</p><p class="note">Short on purpose: the Final Spin puzzle should fall with a few letters.</p></article><article class="card"><header><span class="file">puzzleBonus.txt · Bonus Round</span><h3>EVENT</h3></header>
+<div class="board" role="img" aria-label="THANKSGIVING FEAST"><div class="brow"><span class="off"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="off"></span></div><div class="brow"><span class="g"></span><span class="t">T</span><span class="t">H</span><span class="t">A</span><span class="t">N</span><span class="t">K</span><span class="t">S</span><span class="t">G</span><span class="t">I</span><span class="t">V</span><span class="t">I</span><span class="t">N</span><span class="t">G</span><span class="g"></span></div><div class="brow"><span class="g"></span><span class="t">F</span><span class="t">E</span><span class="t">A</span><span class="t">S</span><span class="t">T</span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span></div><div class="brow"><span class="off"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="off"></span></div></div><p class="sol">THANKSGIVING FEAST</p><p class="note">RSTLNE shows 7 of 17 letters.</p><p class="lbl">After R S T L N E (shows E N S T)</p><div class="board" role="img" aria-label="THANKSGIVING FEAST"><div class="brow"><span class="off"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="off"></span></div><div class="brow"><span class="g"></span><span class="t">T</span><span class="t"></span><span class="t"></span><span class="t">N</span><span class="t"></span><span class="t">S</span><span class="t"></span><span class="t"></span><span class="t"></span><span class="t"></span><span class="t">N</span><span class="t"></span><span class="g"></span></div><div class="brow"><span class="g"></span><span class="t"></span><span class="t">E</span><span class="t"></span><span class="t">S</span><span class="t">T</span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span></div><div class="brow"><span class="off"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="off"></span></div></div></article></div>
+
+<h2>How the show works</h2>
+<p>Three players spin a 24-wedge wheel and call consonants (the spin value for each time the letter appears), buy
+vowels for $250, or solve. Bankrupt wipes the round; only the solver banks. Season 44 (2026-27, Ryan Seacrest and Vanna
+White) opens with Fortune Frenzy, then Round 1, the Mystery Round, Express and the Prize Puzzle, a Triple Toss-Up, Round
+4, and the Final Spin, where consonants are worth the spin plus $1,000. The top total plays the Bonus Round: R S T L N E,
+three consonants and a vowel, ten seconds, for $40,000 to $100,000, a car, or $1,000,000 with the wedge.</p>
+<p>The kit's rules govern play. They skip the toss-ups (Red, Yellow, and Blue start Rounds 1 to 3), keep Free Play on
+the wheel, have the host take the Final Spin, and show only <code>&amp; - ' . ?</code> on the board.</p>
+
+<h2>How the puzzles were written</h2>
+<ul>
+  <li>The show's curve: a friendly idiom first, wordplay in the Mystery Round (Before &amp; After), an -ING puzzle in
+  Round 3, a well-known landmark in Round 4, and a short Rhyme Time for the Final Spin.</li>
+  <li>The show's board habits: Before &amp; After gives the shared word its own row; two-line puzzles sit in the middle
+  rows; no commas; dictionary spelling.</li>
+  <li>The bonus puzzle is two common words; R S T L N E shows 7 of its 17 letters, under half.</li>
+</ul>
+
+<h2>Testing</h2>
+<ul>
+  <li><span class="ok">PASS</span> <code>test-game0</code>: the pack tool rebuilds Game 0's Builder-layout puzzle byte for
+  byte, the five older one-line files read the same, and its layout engine places 5 of 6 Game 0 boards exactly.</li>
+  <li><span class="ok">PASS</span> <code>check</code>: 0 errors, 0 warnings (board fit, allowed marks, category rules,
+  RSTLNE share, no repeats of Game 0).</li>
+  <li><span class="ok">PASS</span> Read-back: the Desktop files match the plan byte for byte and load as the planned
+  puzzles. This page re-checked them before it was written. The Before &amp; After category is escaped as
+  <code>%26</code>, as Game 0 does.</li>
+  <li><strong>Not tested:</strong> the pack hasn't run in the live game or been typed into the Builder.</li>
+</ul>
+
+<h2>The new command</h2>
+<p><code>/gameshows-wheel-of-fortune</code> lives in <code>~/.claude/skills/gameshows-wheel-of-fortune/</code>: the show
+bible (modern rules, kit differences, house rules), the builder guide (file format, tile codes, board layout), the pack
+tool <code>wof_pack.py</code>, and the full research report. It's listed in <code>/aubrey-skills</code>. Next free pack
+number: 19.</p>
+
+<h2>Sources</h2>
+<ul>
+  <li><a href="https://en.wikipedia.org/wiki/Wheel_of_Fortune_%28American_game_show%29">Wikipedia: Wheel of Fortune (American game show)</a></li>
+  <li><a href="https://wheeloffortunehistory.fandom.com/wiki/List_of_categories">Wheel of Fortune History Wiki: categories</a>,
+  <a href="https://wheeloffortunehistory.fandom.com/wiki/FAQ">FAQ</a>,
+  <a href="https://wheeloffortunehistory.fandom.com/wiki/Bonus_Round">Bonus Round</a></li>
+  <li><a href="https://www.buzzerblog.com/2026/08/28/big-toss-up-changes-reportedly-coming-to-wheel-of-fortune/">BuzzerBlog: Fortune Frenzy</a></li>
+  <li><a href="https://andynwof.wordpress.com/2026/05/29/penultimate-s43-stats/">Andy Nguyen: Season 43 stats</a> and fall 2026 recaps</li>
+  <li>The kit: <code>WHEEL OF FORTUNE Rules.pdf</code>, the CPanel Operation Guide, and Game 0</li>
+</ul>
+
+<footer>Fan-made recreation of the Wheel of Fortune format for private use. Not affiliated with the show or its owners.
+Report made by Clyde for Coach Semple, November 21, 2026.</footer>
+</main>
+
+</body></html>

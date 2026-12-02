@@ -1,0 +1,161 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Joker's Wild Project Report</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Shrikhand&display=swap">
+<style>
+/* Layout: a plain report column with numbered sections (the order is the report's structure) and full-width tables. */
+:root {
+  --bg: #F6F3F8; --surface: #FFFFFF; --ink: #24152F; --muted: #66566F; --line: #E2D9E8;
+  --head: #F0EAF4; --accent: #B42A3B; --gold: #C98A00;
+  --font-display: "Shrikhand", "Cooper Black", Georgia, serif;
+  --font-body: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #140C1A; --surface: #1F1428; --ink: #F3ECF7; --muted: #B3A3BE; --line: #3A2B47;
+    --head: #2A1E34; --accent: #F27D8A; --gold: #F2B531; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #140C1A; --surface: #1F1428; --ink: #F3ECF7; --muted: #B3A3BE; --line: #3A2B47;
+  --head: #2A1E34; --accent: #F27D8A; --gold: #F2B531; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 1rem; line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 920px; margin: 0 auto; padding-block: 2rem 3rem; display: grid; gap: 2rem; }
+header { display: grid; gap: 0.5rem; border-bottom: 3px solid var(--gold); padding-bottom: 1rem; }
+.eyebrow { font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+h1 { font-family: var(--font-display); font-weight: 400; font-size: clamp(2rem, 5vw, 2.8rem); line-height: 1.1; margin: 0; text-wrap: balance; }
+header p { margin: 0; color: var(--muted); max-width: 66ch; }
+section { display: grid; gap: 0.75rem; min-width: 0; }
+h2 { font-size: 1.35rem; margin: 0; text-wrap: balance; }
+h2 .sn { color: var(--accent); font-variant-numeric: tabular-nums; margin-right: 0.4rem; }
+h3 { font-size: 1.08rem; margin: 0.75rem 0 0; display: flex; gap: 0.6rem; align-items: baseline; flex-wrap: wrap; }
+h3 .count { font-size: 0.82rem; color: var(--muted); font-weight: 400; }
+p, ul, ol { margin: 0; max-width: 72ch; }
+ul, ol { padding-left: 1.25rem; display: grid; gap: 0.3rem; }
+a { color: var(--accent); }
+a:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.tbl { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
+th, td { text-align: left; vertical-align: top; padding: 0.55rem 0.7rem; border-bottom: 1px solid var(--line); }
+thead th { background: var(--head); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+tbody tr:last-child td { border-bottom: 0; }
+td.n, th.n { width: 2.2rem; text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); }
+table.kv th { width: 34%; background: var(--head); font-weight: 700; }
+td .acc { color: var(--muted); font-size: 0.85rem; }
+td.v { font-variant-numeric: tabular-nums; white-space: nowrap; font-weight: 700; }
+footer { color: var(--muted); font-size: 0.82rem; border-top: 1px solid var(--line); padding-top: 1rem; }
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Game Show Projects &middot; October 28, 2026</div>
+    <h1>Joker's Wild Project Report</h1>
+    <p>A Joker's Wild-style question bank for a Brownsville Gamer stream, built on the show's classic 1977&ndash;86 rules.</p>
+  </header>
+
+  <section>
+    <h2><span class="sn">1</span>Summary</h2>
+    <div class="tbl"><table class="kv"><tbody>
+      <tr><th>What was built</th><td>A question bank: 40 questions in 5 categories, 8 per category</td></tr>
+      <tr><th>For</th><td>Brownsville Gamer stream</td></tr>
+      <tr><th>Rules</th><td>Classic The Joker's Wild, 1977&ndash;86 syndicated era, 2 players</td></tr>
+      <tr><th>Categories (chosen by Aubrey)</th><td>Business World, Literature, One-Hit Wonders, Inventions, Music</td></tr>
+      <tr><th>Question bank</th><td><a href="https://claude.ai/artifact/MkdpzYqifJy5GX6gLcgae6" target="_blank" rel="noopener">Joker's Wild-style Question Bank</a></td></tr>
+      <tr><th>Host PDF</th><td>Desktop: <code>Jokers Wild Question Bank - Stream.pdf</code> (9 pages: cover and value table, one page per category with check boxes, sources). One column, so copied text stays in order.</td></tr>
+      <tr><th>Copy sheet for Google Docs</th><td>Desktop: <code>Jokers Wild Questions - Copy for Google Docs.txt</code>. Open it, press Ctrl+A and Ctrl+C, and paste into Google Docs.</td></tr>
+      <tr><th>Page features</th><td>Hide or show answers for screen sharing, a Used checkbox on each question, a count of questions left per category</td></tr>
+      <tr><th>New command</th><td><code>/gameshows-jokers-wild</code>, created from the show research below</td></tr>
+    </tbody></table></div>
+  </section>
+
+  <section>
+    <h2><span class="sn">2</span>How the show works</h2>
+    <p>Two contestants answer trivia questions whose category and dollar value come from a three-window slot machine. Each reel holds the game's five categories plus jokers. The contestant pulls the lever, picks a category that is showing, and answers one question. A miss lets the opponent steal. The first to $500 wins, with equal turns.</p>
+    <div class="tbl"><table>
+      <thead><tr><th>Spin result</th><th>Question value</th></tr></thead>
+      <tbody>
+        <tr><td>Single (category in 1 window)</td><td class="v">$50</td></tr>
+        <tr><td>Pair (2 windows, or 1 window + 1 joker)</td><td class="v">$100</td></tr>
+        <tr><td>Triple (3 windows, or made with jokers)</td><td class="v">$200</td></tr>
+        <tr><td>Natural triple (no jokers)</td><td class="v">$200 + bonus prize kept either way</td></tr>
+        <tr><td>Joker used off the board</td><td class="v">$50 (1 joker), $50 or $100 (2 jokers)</td></tr>
+        <tr><td>Three jokers</td><td class="v">Any category; a correct answer wins the game</td></tr>
+      </tbody>
+    </table></div>
+    <ul>
+      <li><b>Turns:</b> challenger spins first each round. If the challenger reaches $500 on the round's first turn, the champion gets one last spin that must be three jokers or a combination that can tie or beat the score.</li>
+      <li><b>Steals:</b> on a miss, the opponent may answer for the same money. No steal on a three-joker question. A steal that reaches $500 wins.</li>
+      <li><b>Ties:</b> if the scores are tied at $500 or more after a full round, play continues until the tie is broken.</li>
+      <li><b>Bonus round, Face the Devil:</b> the winner spins money cards ($25, $50, $75, $100, $150, $200) to reach $1,000 before the single devil card appears. They may stop after any safe spin. The devil ends the round and the bonus money is lost. A natural triple of money cards is an automatic win.</li>
+      <li><b>The feel:</b> the spin sets the value, not the question. Billed as &ldquo;the game where knowledge is king and lady luck is queen.&rdquo;</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="sn">3</span>What's in this game</h2>
+    <p>All 40 questions, answers, and the source used to check each one.</p>
+    
+    <h3>Business World <span class="count">8 questions</span></h3>
+    <div class="tbl"><table>
+      <thead><tr><th class="n">#</th><th>Question</th><th>Answer</th><th>Source</th></tr></thead>
+      <tbody><tr><td class="n">1</td><td>In 1994, Jeff Bezos founded what company as an online bookstore?</td><td>Amazon<div class="acc">Also accept: Amazon.com; Cadabra (its original name)</div></td><td><a href="https://en.wikipedia.org/wiki/Amazon_(company)" target="_blank" rel="noopener">Amazon (company)</a></td></tr><tr><td class="n">2</td><td>When a private company sells shares to the public for the first time, it's called what three-letter abbreviation?</td><td>IPO (initial public offering)<div class="acc">Also accept: Initial public offering</div></td><td><a href="https://en.wikipedia.org/wiki/Initial_public_offering" target="_blank" rel="noopener">Initial public offering</a></td></tr><tr><td class="n">3</td><td>What sportswear company's logo is called the Swoosh?</td><td>Nike</td><td><a href="https://en.wikipedia.org/wiki/Nike,_Inc." target="_blank" rel="noopener">Nike, Inc.</a></td></tr><tr><td class="n">4</td><td>Warren Buffett built what Omaha, Nebraska, holding company into one of the world's biggest conglomerates?</td><td>Berkshire Hathaway</td><td><a href="https://en.wikipedia.org/wiki/Berkshire_Hathaway" target="_blank" rel="noopener">Berkshire Hathaway</a></td></tr><tr><td class="n">5</td><td>In startup slang, a private company valued at over $1 billion is named after what mythical animal?</td><td>A unicorn</td><td><a href="https://en.wikipedia.org/wiki/Unicorn_(finance)" target="_blank" rel="noopener">Unicorn (finance)</a></td></tr><tr><td class="n">6</td><td>What coffee company, founded in Seattle in 1971, is named after the chief mate in <i>Moby-Dick</i>?</td><td>Starbucks</td><td><a href="https://en.wikipedia.org/wiki/Starbucks" target="_blank" rel="noopener">Starbucks</a></td></tr><tr><td class="n">7</td><td>The Big Four accounting firms are Deloitte, EY, KPMG, and what fourth firm?</td><td>PwC<div class="acc">Also accept: PricewaterhouseCoopers</div></td><td><a href="https://en.wikipedia.org/wiki/Big_Four_accounting_firms" target="_blank" rel="noopener">Big Four accounting firms</a></td></tr><tr><td class="n">8</td><td>What toy company takes its name from the Danish phrase “leg godt,” meaning “play well”?</td><td>Lego<div class="acc">Also accept: The Lego Group</div></td><td><a href="https://en.wikipedia.org/wiki/Lego" target="_blank" rel="noopener">Lego</a></td></tr></tbody>
+    </table></div>
+    <h3>Literature <span class="count">8 questions</span></h3>
+    <div class="tbl"><table>
+      <thead><tr><th class="n">#</th><th>Question</th><th>Answer</th><th>Source</th></tr></thead>
+      <tbody><tr><td class="n">1</td><td>In Harper Lee's <i>To Kill a Mockingbird</i>, what lawyer is the narrator's father?</td><td>Atticus Finch<div class="acc">Also accept: Atticus</div></td><td><a href="https://en.wikipedia.org/wiki/To_Kill_a_Mockingbird" target="_blank" rel="noopener">To Kill a Mockingbird</a></td></tr><tr><td class="n">2</td><td>“It was the best of times, it was the worst of times” opens what Charles Dickens novel?</td><td><i>A Tale of Two Cities</i></td><td><a href="https://en.wikipedia.org/wiki/A_Tale_of_Two_Cities" target="_blank" rel="noopener">A Tale of Two Cities</a></td></tr><tr><td class="n">3</td><td>In George Orwell's <i>Nineteen Eighty-Four</i>, what name is given to the Party's all-seeing leader?</td><td>Big Brother</td><td><a href="https://en.wikipedia.org/wiki/Nineteen_Eighty-Four" target="_blank" rel="noopener">Nineteen Eighty-Four</a></td></tr><tr><td class="n">4</td><td>What poet wrote “The Raven,” the 1845 poem in which a bird keeps saying “Nevermore”?</td><td>Edgar Allan Poe<div class="acc">Also accept: Poe</div></td><td><a href="https://en.wikipedia.org/wiki/The_Raven" target="_blank" rel="noopener">The Raven</a></td></tr><tr><td class="n">5</td><td>Toni Morrison won the Pulitzer Prize for Fiction for what 1987 novel?</td><td><i>Beloved</i></td><td><a href="https://en.wikipedia.org/wiki/Beloved_(novel)" target="_blank" rel="noopener">Beloved (novel)</a></td></tr><tr><td class="n">6</td><td>Which Harlem Renaissance poet asked, “What happens to a dream deferred?”</td><td>Langston Hughes<div class="acc">Also accept: Hughes</div></td><td><a href="https://en.wikipedia.org/wiki/Harlem_(poem)" target="_blank" rel="noopener">Harlem (poem)</a></td></tr><tr><td class="n">7</td><td>In <i>The Great Gatsby</i>, Jay Gatsby stares across the bay at a light of what color?</td><td>Green</td><td><a href="https://en.wikipedia.org/wiki/The_Great_Gatsby" target="_blank" rel="noopener">The Great Gatsby</a></td></tr><tr><td class="n">8</td><td>What Mary Shelley novel has the subtitle <i>The Modern Prometheus</i>?</td><td><i>Frankenstein</i></td><td><a href="https://en.wikipedia.org/wiki/Frankenstein" target="_blank" rel="noopener">Frankenstein</a></td></tr></tbody>
+    </table></div>
+    <h3>One-Hit Wonders <span class="count">8 questions</span></h3>
+    <div class="tbl"><table>
+      <thead><tr><th class="n">#</th><th>Question</th><th>Answer</th><th>Source</th></tr></thead>
+      <tbody><tr><td class="n">1</td><td>What band took “Come On Eileen” to No. 1 in the US in 1983?</td><td>Dexys Midnight Runners<div class="acc">Also accept: Dexys</div></td><td><a href="https://en.wikipedia.org/wiki/Come_On_Eileen" target="_blank" rel="noopener">Come On Eileen</a></td></tr><tr><td class="n">2</td><td>What British band had a 1997 hit with “Tubthumping”?</td><td>Chumbawamba</td><td><a href="https://en.wikipedia.org/wiki/Tubthumping" target="_blank" rel="noopener">Tubthumping</a></td></tr><tr><td class="n">3</td><td>“A little bit of Monica in my life” is a line from what 1999 Lou Bega hit?</td><td>“Mambo No. 5”<div class="acc">Also accept: “Mambo No. 5 (A Little Bit Of...)”</div></td><td><a href="https://en.wikipedia.org/wiki/Mambo_No._5" target="_blank" rel="noopener">Mambo No. 5</a></td></tr><tr><td class="n">4</td><td>What Spanish duo was behind the 1996 dance craze “Macarena”?</td><td>Los del Río</td><td><a href="https://en.wikipedia.org/wiki/Macarena_(song)" target="_blank" rel="noopener">Macarena (song)</a></td></tr><tr><td class="n">5</td><td>What Belgian-born Australian singer hit No. 1 in 2012 with “Somebody That I Used to Know”?</td><td>Gotye</td><td><a href="https://en.wikipedia.org/wiki/Somebody_That_I_Used_to_Know" target="_blank" rel="noopener">Somebody That I Used to Know</a></td></tr><tr><td class="n">6</td><td>What British synth-pop duo reached the US Top 10 in 1982 with “Tainted Love”?</td><td>Soft Cell</td><td><a href="https://en.wikipedia.org/wiki/Tainted_Love" target="_blank" rel="noopener">Tainted Love</a></td></tr><tr><td class="n">7</td><td>CeeLo Green and Danger Mouse are the duo behind the 2006 hit “Crazy.” What is the duo called?</td><td>Gnarls Barkley</td><td><a href="https://en.wikipedia.org/wiki/Crazy_(Gnarls_Barkley_song)" target="_blank" rel="noopener">Crazy (Gnarls Barkley song)</a></td></tr><tr><td class="n">8</td><td>What Buggles song was the first music video ever shown on MTV, in 1981?</td><td>“Video Killed the Radio Star”</td><td><a href="https://en.wikipedia.org/wiki/Video_Killed_the_Radio_Star" target="_blank" rel="noopener">Video Killed the Radio Star</a></td></tr></tbody>
+    </table></div>
+    <h3>Inventions <span class="count">8 questions</span></h3>
+    <div class="tbl"><table>
+      <thead><tr><th class="n">#</th><th>Question</th><th>Answer</th><th>Source</th></tr></thead>
+      <tbody><tr><td class="n">1</td><td>Who received the first US patent for the telephone, on March 7, 1876?</td><td>Alexander Graham Bell<div class="acc">Also accept: Bell</div></td><td><a href="https://en.wikipedia.org/wiki/Alexander_Graham_Bell" target="_blank" rel="noopener">Alexander Graham Bell</a></td></tr><tr><td class="n">2</td><td>Around 1440, Johannes Gutenberg invented what machine that used movable type?</td><td>The printing press</td><td><a href="https://en.wikipedia.org/wiki/Printing_press" target="_blank" rel="noopener">Printing press</a></td></tr><tr><td class="n">3</td><td>In 1903, the Wright brothers made the first powered airplane flight near what North Carolina town?</td><td>Kitty Hawk<div class="acc">Also accept: Kill Devil Hills</div></td><td><a href="https://en.wikipedia.org/wiki/Wright_brothers" target="_blank" rel="noopener">Wright brothers</a></td></tr><tr><td class="n">4</td><td>After seeing a crash at an intersection, inventor Garrett Morgan designed what safety device in 1923?</td><td>A traffic signal<div class="acc">Also accept: Traffic light; stoplight</div></td><td><a href="https://en.wikipedia.org/wiki/Garrett_Morgan" target="_blank" rel="noopener">Garrett Morgan</a></td></tr><tr><td class="n">5</td><td>3M scientist Spencer Silver made a weak, reusable glue, and Art Fry turned it into what office product?</td><td>The Post-it Note<div class="acc">Also accept: Sticky notes</div></td><td><a href="https://en.wikipedia.org/wiki/Post-it_Note" target="_blank" rel="noopener">Post-it Note</a></td></tr><tr><td class="n">6</td><td>Engineer Percy Spencer invented what kitchen appliance after radar waves melted a candy bar in his pocket?</td><td>The microwave oven<div class="acc">Also accept: Microwave</div></td><td><a href="https://en.wikipedia.org/wiki/Microwave_oven" target="_blank" rel="noopener">Microwave oven</a></td></tr><tr><td class="n">7</td><td>What inventor was nicknamed “The Wizard of Menlo Park”?</td><td>Thomas Edison<div class="acc">Also accept: Edison</div></td><td><a href="https://en.wikipedia.org/wiki/Thomas_Edison" target="_blank" rel="noopener">Thomas Edison</a></td></tr><tr><td class="n">8</td><td>In 1989, at CERN, Tim Berners-Lee invented what?</td><td>The World Wide Web<div class="acc">Also accept: The Web; WWW</div></td><td><a href="https://en.wikipedia.org/wiki/World_Wide_Web" target="_blank" rel="noopener">World Wide Web</a></td></tr></tbody>
+    </table></div>
+    <h3>Music <span class="count">8 questions</span></h3>
+    <div class="tbl"><table>
+      <thead><tr><th class="n">#</th><th>Question</th><th>Answer</th><th>Source</th></tr></thead>
+      <tbody><tr><td class="n">1</td><td>What Brooklyn-born rapper released his debut album, <i>Reasonable Doubt</i>, in 1996?</td><td>Jay-Z<div class="acc">Also accept: Shawn Carter</div></td><td><a href="https://en.wikipedia.org/wiki/Reasonable_Doubt_(album)" target="_blank" rel="noopener">Reasonable Doubt (album)</a></td></tr><tr><td class="n">2</td><td>How many keys does a standard modern piano have?</td><td>88</td><td><a href="https://en.wikipedia.org/wiki/Piano" target="_blank" rel="noopener">Piano</a></td></tr><tr><td class="n">3</td><td>What composer was almost completely deaf when he wrote his Ninth Symphony?</td><td>Ludwig van Beethoven<div class="acc">Also accept: Beethoven</div></td><td><a href="https://en.wikipedia.org/wiki/Symphony_No._9_(Beethoven)" target="_blank" rel="noopener">Symphony No. 9 (Beethoven)</a></td></tr><tr><td class="n">4</td><td>What 1982 Michael Jackson album became the best-selling album of all time?</td><td><i>Thriller</i></td><td><a href="https://en.wikipedia.org/wiki/Thriller_(album)" target="_blank" rel="noopener">Thriller (album)</a></td></tr><tr><td class="n">5</td><td>Hip-hop was born in the early 1970s in what New York City borough?</td><td>The Bronx</td><td><a href="https://en.wikipedia.org/wiki/Hip-hop" target="_blank" rel="noopener">Hip-hop</a></td></tr><tr><td class="n">6</td><td>The cover of what 1969 Beatles album shows the band walking across a zebra crossing?</td><td><i>Abbey Road</i></td><td><a href="https://en.wikipedia.org/wiki/Abbey_Road" target="_blank" rel="noopener">Abbey Road</a></td></tr><tr><td class="n">7</td><td>What singer is known as the Queen of Soul?</td><td>Aretha Franklin</td><td><a href="https://en.wikipedia.org/wiki/Aretha_Franklin" target="_blank" rel="noopener">Aretha Franklin</a></td></tr><tr><td class="n">8</td><td>In sheet music, what Italian word, marked with an f, tells musicians to play loudly?</td><td>Forte</td><td><a href="https://en.wikipedia.org/wiki/Dynamics_(music)" target="_blank" rel="noopener">Dynamics (music)</a></td></tr></tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <h2><span class="sn">4</span>House rules and simplifications</h2>
+    <ul>
+      <li><b>Aubrey picks the categories.</b> Saved as a standing house rule in the show bible.</li>
+      <li><b>No special categories</b> (Mystery, Fast Forward, Bid, and others) this time. All five are standard categories.</li>
+      <li><b>Even difficulty within each category,</b> because the spin sets the value. Questions aren't graded $50/$100/$200.</li>
+      <li><b>Eight questions per category</b> covers one game to $500 with steals. A long game may need more.</li>
+      <li><b>One-Hit Wonders uses the US definition.</b> Every artist appears on Wikipedia's list of US one-hit wonders. Some had more hits elsewhere (Soft Cell had several UK top-10 hits).</li>
+      <li><b>Music and One-Hit Wonders don't overlap.</b> No one-hit wonder artist appears in Music.</li>
+      <li><b>Built: question bank only.</b> No slot machine, scoreboard, or Face the Devil page this time. <code>/gameshows-jokers-wild</code> can build those.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="sn">5</span>How the questions were checked</h2>
+    <p>Each question and answer was checked against the text of its linked Wikipedia article on October 28, 2026. Chart claims (No. 1 hits, Top 10 peaks) were checked against the Billboard Hot 100 positions cited in those articles. For One-Hit Wonders, each artist was also checked against Wikipedia's list of US one-hit wonders, and a draft question about an artist not on that list was swapped out.</p>
+  </section>
+
+  <section>
+    <h2><span class="sn">6</span>Sources</h2>
+    <h3>Show research</h3>
+    <ul><li><a href="https://en.wikipedia.org/wiki/The_Joker%27s_Wild" target="_blank" rel="noopener">Wikipedia, “The Joker's Wild”</a></li><li><a href="https://www.loogslair.com/gameshow/rules/joker.html" target="_blank" rel="noopener">Loog's Lair, The Joker's Wild rules</a></li><li><a href="https://www.billcullen.net/joker-s-wild" target="_blank" rel="noopener">billcullen.net, “Joker's Wild”</a></li><li><a href="https://www.youtube.com/playlist?list=PLxlxDUgQh4aAINQiBYIHfjjpRVzmhGDXY" target="_blank" rel="noopener">Brownsville Gamer, Game Show Marathon playlist</a></li></ul>
+    <h3>Question sources</h3>
+    <ul><li>Wikipedia, <a href="https://en.wikipedia.org/wiki/Amazon_(company)" target="_blank" rel="noopener">Amazon (company)</a></li><li>Wikipedia, <a href="https://en.wikipedia.org/wiki/Initial_public_offering" target="_blank" rel="noopener">Initial public offering</a></li><li>Wikipedia, <a href="https://en.wikipedia.org/wiki/Nike,_Inc." target="_blank" rel="noopener">Nike, Inc.</a></li><li>Wikipedia, <a href="https://en.wikipedia.org/wiki/Berkshire_Hathaway" target="_blank" rel="noopener">Berkshire Hathaway</a></li><li>Wikipedia, <a href="https://en.wikipedia.org/wiki/Unicorn_(finance)" target="_blank" rel="noopener">Unicorn (finance)</a></li><li>Wikipedia, <a href="https://en.wikipedia.org/wiki/Starbucks" target="_blank" rel="noopener">Starbucks</a></li><li>Wikipedia, <a href="https://en.wikipedia.org/wiki/Big_Four_accounting_firms" target="_blank" rel="noopener">Big Four accounting firms</a></li><li>Wikipedia, <a href="https://en.wikipedia.org/wiki/Lego" target="_blank" rel="noopener">Lego</a></li><li>Wikipedia, <a href="https://en.wikipedia.org/wiki/To_Kill_a_Mockingbird" target="_blank" rel="noopener">To Kill a Mockingbird</a></li><li>Wikipedia, <a href="https://en.wikipedia.org/wiki/A_Tale_of_Two_Cities" target="_blank" rel="noopener">A Tale of Two Cities</a></li><li>Wikipedia, <a href="https://en.wikipedia.org/wiki/Nineteen_Eighty-Four" target="_blank" rel="noopener">Nineteen Eighty-Four</a></li><li>Wikipedia, <a href="https://en.wikipedia.org/wiki/The_Raven" target="_blank" rel="noopener">The Raven</a></li><li>Wikipedia, <a href="https://en.wikipedia.org/wiki/Beloved_(novel)" target="_blank" rel="noopener">Beloved (novel)</a></li><li>Wikipedia, <a href="https://en.wikipedia.org/wiki/Harlem_(poem)" target="_blank" rel="noopener">Harlem (poem)</a></li><li>Wikipedia, <a href="https://en.wikipedia.org/wiki/The_Great_Gatsby" target="_blank" rel="noopener">The Great Gatsby</a></li><li>Wikipedia, <a href="https://en.wikipedia.org/wiki/Frankenstein" target="_blank" rel="noopener">Frankenstein</a></li><li>Wikipedia, <a href="https://en.wikipedia.org/wiki/Come_On_Eileen" target="_blank" rel="noopener">Come On Eileen</a></li><li>Wikipedia, <a href="https://en.wikipedia.org/wiki/Tubthumping" target="_blank" rel="noopener">Tubthumping</a></li><li>Wikipedia, <a href="https://en.wikipedia.org/wiki/Mambo_No._5" target="_blank" rel="noopener">Mambo No. 5</a></li><li>Wikipedia, <a href="https://en.wikipedia.org/wiki/Macarena_(song)" target="_blank" rel="noopener">Macarena (song)</a></li><li>Wikipedia, <a href="https://en.wikipedia.org/wiki/Somebody_That_I_Used_to_Know" target="_blank" rel="noopener">Somebody That I Used to Know</a></li><li>Wikipedia, <a href="https://en.wikipedia.org/wiki/Tainted_Love" target="_blank" rel="noopener">Tainted Love</a></li><li>Wikipedia, <a href="https://en.wikipedia.org/wiki/Crazy_(Gnarls_Barkley_song)" target="_blank" rel="noopener">Crazy (Gnarls Barkley song)</a></li><li>Wikipedia, <a href="https://en.wikipedia.org/wiki/Video_Killed_the_Radio_Star" target="_blank" rel="noopener">Video Killed the Radio Star</a></li><li>Wikipedia, <a href="https://en.wikipedia.org/wiki/Alexander_Graham_Bell" target="_blank" rel="noopener">Alexander Graham Bell</a></li><li>Wikipedia, <a href="https://en.wikipedia.org/wiki/Printing_press" target="_blank" rel="noopener">Printing press</a></li><li>Wikipedia, <a href="https://en.wikipedia.org/wiki/Wright_brothers" target="_blank" rel="noopener">Wright brothers</a></li><li>Wikipedia, <a href="https://en.wikipedia.org/wiki/Garrett_Morgan" target="_blank" rel="noopener">Garrett Morgan</a></li><li>Wikipedia, <a href="https://en.wikipedia.org/wiki/Post-it_Note" target="_blank" rel="noopener">Post-it Note</a></li><li>Wikipedia, <a href="https://en.wikipedia.org/wiki/Microwave_oven" target="_blank" rel="noopener">Microwave oven</a></li><li>Wikipedia, <a href="https://en.wikipedia.org/wiki/Thomas_Edison" target="_blank" rel="noopener">Thomas Edison</a></li><li>Wikipedia, <a href="https://en.wikipedia.org/wiki/World_Wide_Web" target="_blank" rel="noopener">World Wide Web</a></li><li>Wikipedia, <a href="https://en.wikipedia.org/wiki/Reasonable_Doubt_(album)" target="_blank" rel="noopener">Reasonable Doubt (album)</a></li><li>Wikipedia, <a href="https://en.wikipedia.org/wiki/Piano" target="_blank" rel="noopener">Piano</a></li><li>Wikipedia, <a href="https://en.wikipedia.org/wiki/Symphony_No._9_(Beethoven)" target="_blank" rel="noopener">Symphony No. 9 (Beethoven)</a></li><li>Wikipedia, <a href="https://en.wikipedia.org/wiki/Thriller_(album)" target="_blank" rel="noopener">Thriller (album)</a></li><li>Wikipedia, <a href="https://en.wikipedia.org/wiki/Hip-hop" target="_blank" rel="noopener">Hip-hop</a></li><li>Wikipedia, <a href="https://en.wikipedia.org/wiki/Abbey_Road" target="_blank" rel="noopener">Abbey Road</a></li><li>Wikipedia, <a href="https://en.wikipedia.org/wiki/Aretha_Franklin" target="_blank" rel="noopener">Aretha Franklin</a></li><li>Wikipedia, <a href="https://en.wikipedia.org/wiki/Dynamics_(music)" target="_blank" rel="noopener">Dynamics (music)</a></li><li>Wikipedia, <a href="https://en.wikipedia.org/wiki/List_of_one-hit_wonders_in_the_United_States" target="_blank" rel="noopener">List of one-hit wonders in the United States (all eight One-Hit Wonders artists are listed)</a></li><li>Wikipedia, <a href="https://en.wikipedia.org/wiki/Langston_Hughes" target="_blank" rel="noopener">Langston Hughes (Harlem Renaissance)</a></li><li>Wikipedia, <a href="https://en.wikipedia.org/wiki/Jay-Z" target="_blank" rel="noopener">Jay-Z (born in Brooklyn)</a></li><li>Wikipedia, <a href="https://en.wikipedia.org/wiki/Los_del_R%C3%ADo" target="_blank" rel="noopener">Los del Río (Spanish duo)</a></li><li>Wikipedia, <a href="https://en.wikipedia.org/wiki/Gotye" target="_blank" rel="noopener">Gotye (Belgian-born Australian)</a></li><li>Wikipedia, <a href="https://en.wikipedia.org/wiki/Soft_Cell" target="_blank" rel="noopener">Soft Cell (English synth-pop duo)</a></li><li>Wikipedia, <a href="https://en.wikipedia.org/wiki/Gnarls_Barkley" target="_blank" rel="noopener">Gnarls Barkley (CeeLo Green and Danger Mouse)</a></li></ul>
+  </section>
+
+  <footer>Fan-made recreation of The Joker's Wild format for Brownsville Gamer. Not affiliated with the show or its owners.</footer>
+</div>
+
+</body></html>

@@ -1,0 +1,235 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>$100,000 Pyramid Project Report</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Source+Sans+3:wght@400;600;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: a working report under studio lights. Header with counts, files, install, testing, kit-code findings, the show, then each game with its 3-2-1 trilon board and its Winner's Circle pyramid beside the answer tables. */
+:root {
+  --bg: #eef2f8; --surface: #ffffff; --ink: #141c2b; --muted: #536079; --line: #d2dbea; --band: #e3eaf5;
+  --accent: #1d4e89; --gold: #b8860b; --trilon: #1d4e89; --trilon-ink: #f7f3e3; --stage: #0f2340;
+  --good: #1a7a43; --warn: #a8600a;
+  --display: "Bebas Neue", "Arial Narrow", Impact, sans-serif;
+  --body: "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0d1320; --surface: #151d2d; --ink: #e4e9f3; --muted: #9aa7c0; --line: #27324a; --band: #1c2539;
+  --accent: #8db8ef; --gold: #e3b54a; --trilon: #22579a; --trilon-ink: #fbf6e4; --stage: #070d18;
+  --good: #6fcf97; --warn: #f0b35a; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0d1320; --surface: #151d2d; --ink: #e4e9f3; --muted: #9aa7c0; --line: #27324a; --band: #1c2539;
+  --accent: #8db8ef; --gold: #e3b54a; --trilon: #22579a; --trilon-ink: #fbf6e4; --stage: #070d18;
+  --good: #6fcf97; --warn: #f0b35a; color-scheme: dark }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.5; }
+.wrap { max-width: 1100px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+header { border-bottom: 1px solid var(--line); background: var(--surface); }
+header .wrap { padding-block: 36px 24px; display: grid; gap: 10px; }
+main .wrap { padding-block: 28px 56px; display: grid; gap: 40px; }
+.eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+h1 { font-family: var(--display); font-weight: 400; font-size: clamp(42px, 7vw, 68px); line-height: .95; margin: 0; color: var(--accent); letter-spacing: .02em; text-wrap: balance; }
+h2 { font-family: var(--display); font-weight: 400; font-size: 34px; line-height: 1; margin: 0; color: var(--accent); letter-spacing: .02em; text-wrap: balance; }
+h3 { font-size: 19px; font-weight: 700; margin: 6px 0 0; }
+p { margin: 0; max-width: 72ch; }
+.lead { color: var(--muted); }
+section { display: grid; gap: 12px; min-width: 0; }
+.counts { display: flex; flex-wrap: wrap; gap: 28px; margin-top: 8px; }
+.count { display: grid; }
+.count b { font-family: var(--display); font-weight: 400; font-size: 44px; line-height: 1; color: var(--accent); font-variant-numeric: tabular-nums; }
+.count span { font-size: 13px; color: var(--muted); }
+.tbl { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 4px; min-width: 0; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; }
+th { text-align: left; font-family: var(--mono); font-size: 11px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding: 9px 12px; border-bottom: 1px solid var(--line); white-space: nowrap; background: var(--band); }
+td { padding: 8px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+tr:last-child td { border-bottom: 0; }
+td.num { font-variant-numeric: tabular-nums; color: var(--muted); white-space: nowrap; }
+td.ans { font-weight: 700; white-space: nowrap; }
+small { font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
+small.samples { color: var(--ink); opacity: .8; }
+sup { color: var(--gold); font-weight: 700; }
+code { font-family: var(--mono); font-size: 13px; background: var(--band); padding: 1px 6px; border-radius: 3px; overflow-wrap: anywhere; }
+ol, ul { margin: 0; padding-left: 22px; display: grid; gap: 6px; max-width: 76ch; }
+a { color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ok { color: var(--good); font-weight: 700; white-space: nowrap; }
+.todo { color: var(--warn); font-weight: 700; white-space: nowrap; }
+.game { display: grid; gap: 14px; min-width: 0; padding-top: 8px; border-top: 3px double var(--line); }
+.ghead { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.tag { font-family: var(--mono); font-size: 11px; letter-spacing: .05em; text-transform: uppercase; color: var(--gold); border: 1px solid var(--gold); border-radius: 999px; padding: 2px 10px; }
+.split { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 16px; align-items: start; }
+@media (max-width: 820px) { .split { grid-template-columns: minmax(0, 1fr); } }
+.board { display: grid; gap: 6px; padding: 14px; border-radius: 6px; background: radial-gradient(circle at 50% 0%, #2b4f86 0%, var(--stage) 70%); min-width: 0; }
+.brow { display: flex; justify-content: center; gap: 6px; }
+.trilon, .wc { position: relative; display: grid; place-items: center; width: 31%; min-height: 64px; padding: 14px 4px 6px; background: var(--trilon); color: var(--trilon-ink); border: 2px solid var(--gold); text-align: center; clip-path: polygon(6% 0, 94% 0, 100% 100%, 0 100%); }
+.trilon span:last-child, .wc span:last-child { font-family: var(--display); font-size: 16px; line-height: 1.02; letter-spacing: .03em; overflow-wrap: anywhere; }
+.tn { position: absolute; top: 2px; left: 0; right: 0; font-family: var(--mono); font-size: 9.5px; color: var(--gold); }
+.wc .val { position: absolute; top: 2px; left: 0; right: 0; font-family: var(--mono); font-size: 10px; color: var(--gold); }
+.circle .top { justify-self: center; font-family: var(--display); font-size: 26px; letter-spacing: .04em; color: var(--gold); }
+</style>
+
+<header><div class="wrap">
+  <div class="eyebrow">Game Show Projects &middot; Project report &middot; November 22, 2026</div>
+  <h1>$100,000 Pyramid Project Report</h1>
+  <p class="lead">A new command, a programming guide and pack tool for Aubrey's PYRAMID-2025 kit, and two $100,000 playoff games (packs 18 and 19), built on the Dick Clark-era Pyramid and the Game 0 standard.</p>
+  <div class="counts">
+    <div class="count"><b>2</b><span>playoff games</span></div>
+    <div class="count"><b>12</b><span>front-game subjects</span></div>
+    <div class="count"><b>84</b><span>front-game words</span></div>
+    <div class="count"><b>28</b><span>tie-breaker words</span></div>
+    <div class="count"><b>12</b><span>Winner's Circle subjects</span></div>
+    <div class="count"><b>0</b><span>check errors</span></div>
+  </div>
+</div></header>
+
+<main><div class="wrap">
+
+<section>
+  <h2>Summary</h2>
+  <p>Aubrey picked the $100,000 Pyramid as a new show. The PYRAMID-2025 kit was already in the Game Shows 2024 Edition folder, so the job became learning its file format and making files for it. Aubrey asked for kit game files in a general mix, two games, for the <b>$100,000 playoffs</b>: "no mystery 7's or 7-11's and make the end game harder than the regular end games." The kit's Games folder already holds packs up to 17, so these are packs 18 and 19. The new command <code>/gameshows-100000-pyramid</code> makes more on request.</p>
+  <div class="tbl"><table>
+    <tr><th>Item</th><th>Where it is</th></tr>
+    <tr><td>Game files (4)</td><td><code>Desktop\Pyramid Game Files\game18.txt</code>, <code>wc18.txt</code>, <code>game19.txt</code>, <code>wc19.txt</code></td></tr>
+    <tr><td>Host sheet (both games, 14 pages)</td><td><code>Desktop\Pyramid-style Playoffs Games 18-19 Host Sheet.pdf</code></td></tr>
+    <tr><td>Copy sheet for Google Docs</td><td><code>Desktop\Pyramid-style Playoffs Games 18-19 - Copy for Google Docs.txt</code></td></tr>
+    <tr><td>New command</td><td><code>~/.claude/skills/gameshows-100000-pyramid/SKILL.md</code></td></tr>
+    <tr><td>Programming guide</td><td><code>~/.claude/skills/gameshows-100000-pyramid/references/builder-guide.md</code></td></tr>
+    <tr><td>Show research</td><td><code>~/.claude/skills/gameshows-100000-pyramid/references/show-bible.md</code>, with the full research report in <code>research/reports/</code></td></tr>
+    <tr><td>Pack tool</td><td><code>~/.claude/skills/gameshows-100000-pyramid/scripts/pyr_pack.py</code></td></tr>
+  </table></div>
+</section>
+
+<section>
+  <h2>Install</h2>
+  <ol>
+    <li>Copy <code>game18.txt</code>, <code>wc18.txt</code>, <code>game19.txt</code>, and <code>wc19.txt</code> from <code>Desktop\Pyramid Game Files</code> into the kit's <code>PYRAMID-2025\Games</code> folder.</li>
+    <li>Open Pyramid-Game-1920-Corona and Pyramid-CPanel-Corona. Move the game screen to the second display and press Ctrl-F.</li>
+    <li>Type the team names (two lines, with <code>&amp;</code> between names), type <code>100,000</code> in the blue Corona oval, and <code>18</code> or <code>19</code> in Game Pack. Click Set Info.</li>
+    <li>Before going live, click Front Game and Load Pyramid, then Winner's Circle and Load, once for each pack to see the boards on the game screen.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>Testing</h2>
+  <div class="tbl"><table>
+    <tr><th>Check</th><th>Result</th><th>Detail</th></tr>
+    <tr><td>Rebuild Game 0</td><td class="ok">Pass</td><td>The pack tool rebuilt <code>game0.txt</code> and <code>wc0.txt</code> byte for byte: the Builder's order, CRLF line breaks, and no break after the last <code>&amp;</code>.</td></tr>
+    <tr><td>Panel read</td><td class="ok">Pass</td><td>A copy of the panel's loader, written from its code, read all four files and returned every subject, word, letter, and bonus field unchanged. This is a simulation, not the panel itself.</td></tr>
+    <tr><td>Games against the standard</td><td class="ok">Pass</td><td>0 errors and 0 warnings for each game: 6 subjects of 7 words, subjects within 2 lines of 12 characters, words within 13 characters, Winner's Circle subjects within 3 lines of 13, no repeated words in a game, no word that shares a word with its title, tie-breaker words that start with their letter, and 8 legal sample clues per Winner's Circle subject.</td></tr>
+    <tr><td>Playoff rules</td><td class="ok">Pass</td><td><code>seven_eleven=0</code> and <code>mystery_seven=0</code> in both game files, so no subject turns to a bonus face.</td></tr>
+    <tr><td>Repeat check</td><td class="ok">Pass</td><td>No subject repeats Game 0, its Winner's Circle, or the other new game. Pack numbers 18 and 19 aren't used in <code>Games</code>, <code>Archive</code>, or <code>Used</code>.</td></tr>
+    <tr><td>Read back from disk</td><td class="ok">Pass</td><td>All four delivered files were read back and matched the plan byte for byte.</td></tr>
+    <tr><td>Rules check of sample clues</td><td class="ok">Pass</td><td>Two draft samples broke the kit's no-prepositional-phrase rule ("a cast on a broken arm," "a roll of the dice") and were replaced before writing.</td></tr>
+    <tr><td>Aubrey's packs 4-17</td><td class="todo">Not checked</td><td>They stayed closed (Game 0 rule), so a subject here could repeat one of Aubrey's own.</td></tr>
+    <tr><td>The real Builder</td><td class="todo">Not run</td><td>The games weren't typed into Pyramid-Builder.exe. The format comes from the Builder's code, which writes the same layout as Game 0.</td></tr>
+    <tr><td>Live game</td><td class="todo">Not run</td><td>No pack has been loaded in the panel or shown on the game screen yet, so text fit and the blank Mystery 7 prize are unproven.</td></tr>
+  </table></div>
+</section>
+
+<section>
+  <h2>What the kit's code showed</h2>
+  <p>The Builder, panel, and game screen are Flash programs. Reading their code settled the file format; the PDFs don't describe it.</p>
+  <ul>
+    <li><b>Two files per game.</b> The panel loads <code>Games/game&lt;N&gt;.txt</code> for the front game and <code>Games/wc&lt;N&gt;.txt</code> for the Winner's Circle.</li>
+    <li><b>The game file holds more than the board.</b> Six subjects, 42 words (<code>cloo11</code> to <code>cloo67</code>), the bonus fields, two tie-breaker letters with seven words each (<code>tb_cloo</code>), and the Mystery 7 prize (<code>m7prize</code>), in that order.</li>
+    <li><b>Bonus fields hold a subject number.</b> When a subject is picked, the game screen compares <code>seven_eleven</code> and <code>mystery_seven</code> with its number and turns the trilon to the 7-11 or Mystery 7 face. <code>0</code> means none.</li>
+    <li><b><code>~</code> breaks a line in subjects only.</b> Words are one line each.</li>
+    <li><b>The Builder escapes for you.</b> It writes <code>&amp;</code>, <code>%</code>, <code>+</code>, and <code>=</code> as <code>%26</code>, <code>%25</code>, <code>%2B</code>, and <code>%3D</code>.</li>
+    <li><b>The Corona is typed in the panel.</b> It defaults to $25,000, and the logo always says $25,000; the Winner's Circle top prize follows the Corona value.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>How the show works</h2>
+  <p>Pyramid is a word-association game: one partner gives clues, the other guesses. The Dick Clark era ran as The $25,000 Pyramid on CBS (1982-88) and The $100,000 Pyramid in syndication (1985-88), the CBS show taped at Television City in Hollywood.</p>
+  <div class="tbl"><table>
+    <tr><th>Stage</th><th>How it plays (1982-88)</th></tr>
+    <tr><td>Front game</td><td>Two teams, each a celebrity and a contestant. Six subjects on a triangle board, seven words each, 30 seconds per subject, a point per word, so 21 is a perfect score. The board shows a punny title ("Loosen Up"), and the host then reads the plain subject ("Things That Are Stiff"). Givers switch between rounds; an illegal clue (any part of the answer) draws the cuckoo and throws out that word.</td></tr>
+    <tr><td>Bonus cards</td><td>One hidden subject per game: the <b>7-11</b> paid $1,100 for all seven words (from 1983); the <b>Mystery 7</b> hid the subject until after the round and paid a prize, often a car or trip.</td></tr>
+    <tr><td>Tie-breaker</td><td>Two subjects of seven words that all start with one letter. Most words wins, or the faster seven. A 21-21 game paid the winner a car, then $5,000 from October 1984.</td></tr>
+    <tr><td>Winner's Circle</td><td>Six subjects in a pyramid, 60 seconds. The giver lists items that fit ("Things That Clean") with hands held still; the receiver must say the key word. Values $50, $100, $150, $200, $250, $300 bottom to top. Clearing all six paid $10,000 on the first trip; a second-trip win made the day's total $25,000.</td></tr>
+    <tr><td>$100,000 tournament</td><td>On the syndicated show, the three fastest $10,000 Winner's Circle winners from several weeks came back. Every Winner's Circle played for $100,000, the first clear won it, and the 7-11 and Mystery 7 were off, though the $5,000 21-21 bonus stayed. In the 1985 recap, Richard Mahaffey (36-second qualifier) won the $100,000.</td></tr>
+  </table></div>
+  <h3>The one detail that makes it feel like Pyramid</h3>
+  <p>The clock and the cuckoo. Thirty seconds, seven words, and a giver who can't say any part of the answer; then the Winner's Circle, where the giver can only list things and the receiver has to land the exact key word before the buzzer.</p>
+  <h3>Later versions</h3>
+  <div class="tbl"><table>
+    <tr><th>Version</th><th>What changed</th></tr>
+    <tr><td>1991, John Davidson</td><td>Same front game; the 7-11 gave way to "Gamble for a Grand," and "Double Trouble" was added. Winner's Circle $10,000 / $25,000. Round-robin $100,000 tournaments.</td></tr>
+    <tr><td>2002-04, Donny Osmond</td><td>Six words in 20 seconds; the only bonus was the "Super Six." Winner's Circle subjects $200 / $300 / $500.</td></tr>
+    <tr><td>2016-, Michael Strahan (ABC)</td><td>Two new contestants per half hour with celebrity partners; the Mystery 7 is the only bonus. Winner's Circle pays $50,000, then $100,000 on a second trip.</td></tr>
+  </table></div>
+  <p class="lead">Aubrey's kit follows the 1982-88 rules, with a Corona value Aubrey sets. A search found no Pyramid episodes on the Brownsville Gamer channel; the closest is Super Password (December 2021).</p>
+</section>
+
+<section>
+  <h2>The games</h2>
+  <p>Each board shows the six subjects on a 3-2-1 pyramid like the show's, with the subject number in gold (the kit's own placement may differ). The Winner's Circle pyramid is played bottom row first, $50 up to $300. Words marked <sup>*</sup> carry a fact on the host sheet.</p>
+  <article class="game" id="game-18">
+    <div class="ghead"><h2>Game 18</h2><code>game18.txt</code><code>wc18.txt</code><span class="tag">$100,000 Playoffs: no 7-11, no Mystery 7</span></div>
+    <div class="split">
+      <div class="board" aria-label="Front-game board"><div class="brow"><div class="trilon"><span class="tn">1</span><span>HIGH FIVE</span></div></div><div class="brow"><div class="trilon"><span class="tn">2</span><span>SPILL<br>THE TEA</span></div><div class="trilon"><span class="tn">3</span><span>TICKET<br>TO RIDE</span></div></div><div class="brow"><div class="trilon"><span class="tn">4</span><span>BREAK A LEG</span></div><div class="trilon"><span class="tn">5</span><span>ROCK<br>THE BOAT</span></div><div class="trilon"><span class="tn">6</span><span>THE BIG<br>APPLE</span></div></div></div>
+      <div class="tbl"><table>
+        <tr><th>#</th><th>Board title</th><th>Host reads</th><th>Seven words and source</th></tr><tr><td class="num">1</td><td class="ans">HIGH FIVE</td><td>Things that have five of something</td><td>A STARFISH<sup title="Most sea stars have five arms (NOAA).">*</sup>, A PENTAGON<sup title="Five sides.">*</sup>, A NICKEL<sup title="Worth five cents.">*</sup>, A FOOT<sup title="Five toes.">*</sup>, GREAT LAKES<sup title="There are five.">*</sup>, OLYMPIC RINGS<sup title="Five interlocking rings.">*</sup>, A QUINTET<sup title="A group of five performers.">*</sup><br><small>A STARFISH: Most sea stars have five arms (NOAA). A PENTAGON: Five sides. A NICKEL: Worth five cents. A FOOT: Five toes. GREAT LAKES: There are five. OLYMPIC RINGS: Five interlocking rings. A QUINTET: A group of five performers.</small><br><small><a href="https://oceanservice.noaa.gov/facts/starfish.html">oceanservice.noaa.gov</a>, <a href="https://www.merriam-webster.com/dictionary/pentagon">pentagon</a>, <a href="https://en.wikipedia.org/wiki/Nickel_(United_States_coin)">Nickel (United States coin)</a>, <a href="https://www.epa.gov/greatlakes">greatlakes</a>, <a href="https://en.wikipedia.org/wiki/Olympic_symbols">Olympic symbols</a>, <a href="https://www.merriam-webster.com/dictionary/quintet">quintet</a></small></td></tr><tr><td class="num">2</td><td class="ans">SPILL<br>THE TEA</td><td>Things you spill</td><td>MILK, COFFEE, A SECRET, PAINT, JUICE, THE BEANS, GRAVY<br><small><a href="https://www.merriam-webster.com/dictionary/spill">spill</a>, <a href="https://www.merriam-webster.com/dictionary/spill%20the%20beans">spill the beans</a></small></td></tr><tr><td class="num">3</td><td class="ans">TICKET<br>TO RIDE</td><td>Things you need a ticket for</td><td>A CONCERT, A MOVIE, A TRAIN, A PLANE, A RAFFLE, A MUSEUM, A BALLGAME<br><small><a href="https://www.merriam-webster.com/dictionary/ticket">ticket</a></small></td></tr><tr><td class="num">4</td><td class="ans">BREAK A LEG</td><td>Things in a theater</td><td>A STAGE, A CURTAIN, AN USHER, A PLAYBILL, AN ENCORE, A SPOTLIGHT, AN AUDITION<br><small><a href="https://www.merriam-webster.com/dictionary/break%20a%20leg">break a leg</a></small></td></tr><tr><td class="num">5</td><td class="ans">ROCK<br>THE BOAT</td><td>Kinds of boats</td><td>A CANOE, A KAYAK, A YACHT, A FERRY, A RAFT, A GONDOLA, A SUBMARINE<br><small><a href="https://www.merriam-webster.com/dictionary/boat">boat</a></small></td></tr><tr><td class="num">6</td><td class="ans">THE BIG<br>APPLE</td><td>New York City sights</td><td>TIMES SQUARE, CENTRAL PARK, BROADWAY, BROOKLYN, WALL STREET, A YELLOW CAB, THE SUBWAY<br><small><a href="https://en.wikipedia.org/wiki/Big_Apple">Big Apple</a>, <a href="https://en.wikipedia.org/wiki/Times_Square">Times Square</a>, <a href="https://en.wikipedia.org/wiki/Central_Park">Central Park</a>, <a href="https://en.wikipedia.org/wiki/Wall_Street">Wall Street</a>, <a href="https://en.wikipedia.org/wiki/Taxicabs_of_New_York_City">Taxicabs of New York City</a></small></td></tr>
+      </table></div>
+    </div>
+    <h3>Tie-breakers</h3>
+    <div class="tbl"><table><tr><th>Letter</th><th>Seven words</th></tr><tr><td class="ans">B</td><td>BANANA, BASKET, BUBBLE, BICYCLE, BLANKET, BUTTER, BUTTON</td></tr><tr><td class="ans">P</td><td>PILLOW, PIRATE, POPCORN, PUMPKIN, PENGUIN, PARADE, PUZZLE</td></tr></table></div>
+    <h3>Winner's Circle ($100,000)</h3>
+    <div class="split">
+      <div class="board circle" aria-label="Winner's Circle"><div class="top">$100,000</div><div class="brow"><div class="wc"><span class="val">$300</span><span>THINGS THAT<br>ARE<br>INEVITABLE</span></div></div><div class="brow"><div class="wc"><span class="val">$200</span><span>WHY YOU<br>APOLOGIZE</span></div><div class="wc"><span class="val">$250</span><span>THINGS THAT<br>ARE TEMPORARY</span></div></div><div class="brow"><div class="wc"><span class="val">$50</span><span>THINGS THAT<br>ARE FLEXIBLE</span></div><div class="wc"><span class="val">$100</span><span>WHAT A<br>REFEREE<br>MIGHT SAY</span></div><div class="wc"><span class="val">$150</span><span>THINGS THAT<br>ARE DELICATE</span></div></div></div>
+      <div class="tbl"><table>
+        <tr><th>#</th><th>Subject</th><th>Value</th><th>Ruling and sample clues</th></tr><tr><td class="num">1</td><td class="ans">THINGS THAT<br>ARE FLEXIBLE</td><td class="num">$50</td><td>Any person or thing known for bending, stretching, or adjusting. 'Stretchy' or 'bendy' as a clue describes the key word, so it's illegal; 'a bendy straw' is the item's name and is fine.<br><small class="samples">Sample clues: A GYMNAST, A RUBBER BAND, CLAY, A GARDEN HOSE, A BENDY STRAW, A CONTORTIONIST, A YOGA INSTRUCTOR, A WORK SCHEDULE</small></td></tr><tr><td class="num">2</td><td class="ans">WHAT A<br>REFEREE<br>MIGHT SAY</td><td class="num">$100</td><td>A 'What a ___ might say' subject: any line the referee would say is legal, even one that breaks the usual rules, except pantomime, singing, or a front-game violation.<br><small class="samples">Sample clues: FOUL!, PLAY ON!, TIME OUT!, OFFSIDES!, TRAVELING!, THAT'S A PENALTY, SHAKE HANDS, TWO MINUTES IN THE BOX</small></td></tr><tr><td class="num">3</td><td class="ans">THINGS THAT<br>ARE DELICATE</td><td class="num">$150</td><td>Things that break, tear, or bruise easily. 'Fragile' or 'breakable' as a clue is a synonym of the key word and is illegal.<br><small class="samples">Sample clues: AN EGGSHELL, A SNOWFLAKE, LACE, A BUTTERFLY WING, FINE CHINA, A SOAP BUBBLE, A CRYSTAL GLASS, SOMEONE'S FEELINGS</small></td></tr><tr><td class="num">4</td><td class="ans">WHY YOU<br>APOLOGIZE</td><td class="num">$200</td><td>A 'Why you ___' subject: any reason for the action is legal, as long as it isn't pantomime, singing, or a front-game violation. 'Sorry' or 'I apologize' gives away the key word.<br><small class="samples">Sample clues: YOU'RE LATE, YOU BUMPED SOMEONE, YOU FORGOT A BIRTHDAY, YOU INTERRUPTED, YOU SPILLED A DRINK, YOU BROKE A VASE, YOU STEPPED ON A TOE, YOU HURT SOMEONE'S FEELINGS</small></td></tr><tr><td class="num">5</td><td class="ans">THINGS THAT<br>ARE TEMPORARY</td><td class="num">$250</td><td>Things that don't last. 'Short-lived' or 'for now' as a clue describes the key word and is illegal. A 'temporary tattoo' uses the key word, so it's illegal.<br><small class="samples">Sample clues: A SUBSTITUTE TEACHER, A RENTAL CAR, A HOTEL STAY, A SUNBURN, A STORM, A FAD, A SNOWMAN, A BANDAGE</small></td></tr><tr><td class="num">6</td><td class="ans">THINGS THAT<br>ARE<br>INEVITABLE</td><td class="num">$300</td><td>Things that are bound to happen. 'Unavoidable' or 'certain' as a clue is a synonym of the key word and is illegal. The receiver must say 'inevitable' (or a form of it).<br><small class="samples">Sample clues: TAXES, BIRTHDAYS, GROWING OLDER, MONDAYS, THE SUNRISE, THE TIDE, WRINKLES, GRAY HAIR</small></td></tr>
+      </table></div>
+    </div>
+  </article>
+  <article class="game" id="game-19">
+    <div class="ghead"><h2>Game 19</h2><code>game19.txt</code><code>wc19.txt</code><span class="tag">$100,000 Playoffs: no 7-11, no Mystery 7</span></div>
+    <div class="split">
+      <div class="board" aria-label="Front-game board"><div class="brow"><div class="trilon"><span class="tn">1</span><span>PAWS FOR<br>THE CAUSE</span></div></div><div class="brow"><div class="trilon"><span class="tn">2</span><span>SWEET TOOTH</span></div><div class="trilon"><span class="tn">3</span><span>HOME RUN</span></div></div><div class="brow"><div class="trilon"><span class="tn">4</span><span>WHAT'S<br>COOKING?</span></div><div class="trilon"><span class="tn">5</span><span>SPACE CADET</span></div><div class="trilon"><span class="tn">6</span><span>GREEN THUMB</span></div></div></div>
+      <div class="tbl"><table>
+        <tr><th>#</th><th>Board title</th><th>Host reads</th><th>Seven words and source</th></tr><tr><td class="num">1</td><td class="ans">PAWS FOR<br>THE CAUSE</td><td>Things for a pet</td><td>A LEASH, A COLLAR, A KITTEN, A PUPPY, KIBBLE, A FLEA, A CHEW TOY<br><small><a href="https://www.aspca.org/pet-care">pet-care</a>, <a href="https://www.merriam-webster.com/dictionary/kibble">kibble</a></small></td></tr><tr><td class="num">2</td><td class="ans">SWEET TOOTH</td><td>Kinds of candy</td><td>LICORICE, A LOLLIPOP, FUDGE, TAFFY, A GUMDROP, CANDY CORN, TOFFEE<br><small><a href="https://www.merriam-webster.com/dictionary/candy">candy</a></small></td></tr><tr><td class="num">3</td><td class="ans">HOME RUN</td><td>Things you run</td><td>A MARATHON, A BUSINESS, AN ERRAND, A FAUCET, A RED LIGHT, A FEVER, A BATH<br><small><a href="https://www.merriam-webster.com/dictionary/run">run</a></small></td></tr><tr><td class="num">4</td><td class="ans">WHAT'S<br>COOKING?</td><td>Ways to cook food</td><td>BAKE, BOIL, FRY, GRILL, ROAST, STEAM, SAUTE<br><small><a href="https://www.merriam-webster.com/dictionary/cook">cook</a></small></td></tr><tr><td class="num">5</td><td class="ans">SPACE CADET</td><td>Things in outer space</td><td>A ROCKET, AN ASTRONAUT, A COMET, A GALAXY, SATURN, THE MOON, A TELESCOPE<br><small><a href="https://science.nasa.gov/solar-system/">solar-system</a></small></td></tr><tr><td class="num">6</td><td class="ans">GREEN THUMB</td><td>Gardening things</td><td>A SHOVEL, A RAKE, SEEDS, A HOSE, A WHEELBARROW, MULCH, A TROWEL<br><small><a href="https://www.merriam-webster.com/dictionary/green%20thumb">green thumb</a></small></td></tr>
+      </table></div>
+    </div>
+    <h3>Tie-breakers</h3>
+    <div class="tbl"><table><tr><th>Letter</th><th>Seven words</th></tr><tr><td class="ans">M</td><td>MAGNET, MITTEN, MUFFIN, MIRROR, MONKEY, MUSTARD, MARBLE</td></tr><tr><td class="ans">T</td><td>TURTLE, TOASTER, TRUMPET, TOOTHBRUSH, TORNADO, TEAPOT, TULIP</td></tr></table></div>
+    <h3>Winner's Circle ($100,000)</h3>
+    <div class="split">
+      <div class="board circle" aria-label="Winner's Circle"><div class="top">$100,000</div><div class="brow"><div class="wc"><span class="val">$300</span><span>THINGS THAT<br>ARE SYMBOLIC</span></div></div><div class="brow"><div class="wc"><span class="val">$200</span><span>WHY YOU<br>WHISPER</span></div><div class="wc"><span class="val">$250</span><span>THINGS THAT<br>ARE<br>UNPREDICTABLE</span></div></div><div class="brow"><div class="wc"><span class="val">$50</span><span>THINGS THAT<br>ARE STICKY</span></div><div class="wc"><span class="val">$100</span><span>WHAT A<br>LIBRARIAN<br>MIGHT SAY</span></div><div class="wc"><span class="val">$150</span><span>THINGS THAT<br>ARE SHARED</span></div></div></div>
+      <div class="tbl"><table>
+        <tr><th>#</th><th>Subject</th><th>Value</th><th>Ruling and sample clues</th></tr><tr><td class="num">1</td><td class="ans">THINGS THAT<br>ARE STICKY</td><td class="num">$50</td><td>Things that cling or stick to you. A 'sticky note' uses the key word, so it's illegal. 'Gooey' as a clue describes the key word and is illegal.<br><small class="samples">Sample clues: HONEY, GLUE, TAPE, MAPLE SYRUP, CHEWING GUM, COTTON CANDY, A SPIDER WEB, MOLASSES</small></td></tr><tr><td class="num">2</td><td class="ans">WHAT A<br>LIBRARIAN<br>MIGHT SAY</td><td class="num">$100</td><td>A 'What a ___ might say' subject: any line the librarian would say is legal, except pantomime, singing, or a front-game violation.<br><small class="samples">Sample clues: SHHH!, YOUR BOOK IS OVERDUE, DO YOU HAVE A CARD?, IT'S DUE IN TWO WEEKS, TRY THE NONFICTION SECTION, WE CLOSE AT SIX, PLEASE KEEP IT DOWN, STORY TIME STARTS AT TEN</small></td></tr><tr><td class="num">3</td><td class="ans">THINGS THAT<br>ARE SHARED</td><td class="num">$150</td><td>Things people divide up or use together. 'Split' or 'divided' as a clue describes the key word and is illegal.<br><small class="samples">Sample clues: A SECRET, A PIZZA, A RIDE, A BEDROOM, A JOKE, AN UMBRELLA, A BIRTHDAY CAKE, A LOCKER</small></td></tr><tr><td class="num">4</td><td class="ans">WHY YOU<br>WHISPER</td><td class="num">$200</td><td>A 'Why you ___' subject: any reason is legal (a prepositional phrase like 'in a library' is fine here because it gives the reason), except pantomime, singing, or a front-game violation. 'Talk quietly' describes the key word and is illegal.<br><small class="samples">Sample clues: A BABY IS SLEEPING, YOU'RE TELLING A SECRET, YOU LOST YOUR VOICE, THE MOVIE STARTED, YOU'RE IN A LIBRARY, IT'S A SURPRISE PARTY, YOU'RE PASSING NOTES, YOU'RE HIDING</small></td></tr><tr><td class="num">5</td><td class="ans">THINGS THAT<br>ARE<br>UNPREDICTABLE</td><td class="num">$250</td><td>Things you can't call ahead of time. 'Random' or 'surprising' as a clue describes the key word and is illegal. The receiver must say 'unpredictable' (or a form of it).<br><small class="samples">Sample clues: THE WEATHER, A COIN TOSS, THE STOCK MARKET, A TODDLER, DICE, A CAT, THE LOTTERY, MARCH MADNESS</small></td></tr><tr><td class="num">6</td><td class="ans">THINGS THAT<br>ARE SYMBOLIC</td><td class="num">$300</td><td>Things that stand for an idea (a dove for peace, a ring for marriage). 'Stands for' or 'represents' as a clue describes the key word and is illegal.<br><small class="samples">Sample clues: A WEDDING RING, A FLAG, A DOVE, A RED ROSE, A HANDSHAKE, THE STATUE OF LIBERTY, A GRADUATION CAP, AN OLIVE BRANCH</small></td></tr>
+      </table></div>
+    </div>
+  </article>
+</section>
+
+<section>
+  <h2>House rules and simplifications</h2>
+  <ul>
+    <li><b>The kit's rules govern play.</b> Where the kit differs from the show, the kit wins.</li>
+    <li><b>$100,000 playoffs.</b> No 7-11 or Mystery 7 (both fields 0), and the $5,000 21-21 bonus stays, as in the 1985-88 tournaments. Set the Corona to 100,000.</li>
+    <li><b>A tougher Winner's Circle.</b> Regular games use everyday lists like Game 0's "Things You Whip." These use abstract $100,000-level subjects ("Things That Are Inevitable," "Things That Are Symbolic"), like the 1985 tournament's "Things That Are Vivid" and "Things That Are Sacrificed."</li>
+    <li><b>Front-game difficulty stays at Game 0's level.</b> Aubrey asked for a harder end game, not a harder front game.</li>
+    <li><b>Game 0 only.</b> Only <code>game0.txt</code> and <code>Archive\wc0.txt</code> were opened. Aubrey's packs 4 to 17, <code>Archive</code>, <code>Used</code>, and the TCONA spreadsheet stayed closed.</li>
+    <li><b>Classroom-safe content</b> throughout.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Sources</h2>
+  <ul>
+    <li><a href="https://en.wikipedia.org/wiki/Pyramid_(game_show)">Wikipedia: Pyramid (game show)</a>, for formats, dates, and versions</li>
+    <li><a href="https://www.museumofplay.org/blog/the-25000-pyramid-game-show-bible/">The Strong National Museum of Play: The $25,000 Pyramid game show bible</a>, for the 1982-88 production rules</li>
+    <li><a href="https://www.loogslair.com/gameshow/rules/pyramid.html">Loogslair: Pyramid rules</a>, for Winner's Circle values, champions, and the tournament</li>
+    <li><a href="https://gsparadise.proboards.com/thread/799/classic-pyramid-discussion?page=42">Game Show Paradise forum: classic Pyramid discussion</a>, for the 1985 tournament recap</li>
+    <li><a href="https://billcullen.net/the-usd25-000-pyramid">Bill Cullen archive: The $25,000 Pyramid</a>, for 1970s background</li>
+    <li><a href="https://allthetropes.org/wiki/Pyramid">All The Tropes: Pyramid</a> and archived Game Shows Wiki and Bob Stewart Wiki pages, for later versions and catchphrases</li>
+    <li>Aubrey's kit: <code>PYRAMID Rules.pdf</code>, <code>PYRAMID - Custom Corona - CPanel Operation Guide.pdf</code>, the Builder, panel, and game programs, and Game 0</li>
+    <li>Sources for each subject are listed with the games above</li>
+  </ul>
+  <p class="lead">The live fan wikis (Fandom), TV Tropes, and the Game Show Forum blocked automated reading; archived copies and search excerpts were used where noted in the research report. Still unconfirmed for 1982-88: most of the sound package (only the front-game cuckoo and the Winner's Circle buzzer are documented), which team opens game 2, and who gives clues in the tie-breaker. The full research report (about 7,800 words, every source and conflict) is in the command's <code>research/reports</code> folder.</p>
+</section>
+
+</div></main>
+
+</body></html>

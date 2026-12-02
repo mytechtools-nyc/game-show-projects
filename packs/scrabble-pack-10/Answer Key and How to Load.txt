@@ -1,0 +1,30 @@
+SCRABBLE PACK 10 - ANSWER KEY AND HOW TO LOAD
+Made Nov 16, 2026. Files are already in the engine:
+  Game Show Engines > Scrabble > SCRABBLE-FINAL-MAC > Games > Game10A, Game10B, Sprint10
+The clues are in "Scrabble Pack 10 Host Sheet.pdf" (the engine's files don't hold clues).
+
+HOW TO LOAD
+1. Open Scrabble-Game-1920.swf and Scrabble-CPanel.swf in Flash Player (File > Open).
+2. Game Info: type the four player names, type 10 in Game, click Set Info.
+3. Show Open (or Front Game to skip it) and play. Word 5 of each match is the Speedword.
+4. Sprint: the green + loads words 1-4. Bonus Sprint: the counter starts at 5, so + loads 6 and 7.
+
+MATCH 1 CROSSWORD (Game10A)
+  1. SCARECROW  (9, building on O)  stoppers U H F
+  2. TAILOR     (6, building on R)  stoppers E H G
+  3. ELEVATOR   (8, building on L)  stoppers I N U
+  4. MATCHES    (7, building on T)  stoppers I W P
+  5. TELESCOPE  (9, building on S)  Speedword
+
+MATCH 2 CROSSWORD (Game10B)
+  1. CALENDAR   (8, building on E)  stoppers U F I
+  2. DEBATERS   (8, building on A)  stoppers O H M
+  3. ANCHOR     (6, building on R)  stoppers E S W
+  4. BARBER     (6, building on A)  stoppers U N L
+  5. BLANKET    (7, building on E)  Speedword
+
+SPRINT (Sprint10, same four words for both Sprint players)
+  word1 CACTUS (6) / word2 VOLCANO (7) / word3 DINOSAUR (8) / word4 SUNFLOWER (9)
+
+BONUS SPRINT (10 seconds, both words)
+  word6 PIRATE (6) / word7 GIRAFFE (7)

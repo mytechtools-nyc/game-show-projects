@@ -1,0 +1,209 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Scrabble Pack 10</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Sans+3:wght@400;600;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: one report column; each Crossword match shows its board beside (wide) or above (narrow) its word table */
+:root {
+  --bg: #F2F4F8; --surface: #FFFFFF; --ink: #17213A; --muted: #586379; --rule: #D6DCE6;
+  --accent: #2C5A98; --pink: #F1AABD; --blue: #9EC4EC; --sq: #E4E8EF; --star: #B9BFCB;
+  --tile: #FBEFD1; --tile-ink: #2A2414; --tile-edge: #C9A75A; --build-bg: #17213A; --build-fg: #FFFFFF;
+  --chip-pink: #B23A5E; --chip-blue: #2C5A98;
+  --display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0F141E; --surface: #161D2A; --ink: #E6EBF3; --muted: #9AA5B9; --rule: #2A3446;
+  --accent: #8DB6EC; --pink: #8E4A60; --blue: #36608E; --sq: #212A3A; --star: #4A5366;
+  --tile: #EADFC0; --tile-ink: #1C1810; --tile-edge: #B89650; --build-bg: #E6EBF3; --build-fg: #0F141E;
+  --chip-pink: #F2A3BA; --chip-blue: #9EC4EC; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0F141E; --surface: #161D2A; --ink: #E6EBF3; --muted: #9AA5B9; --rule: #2A3446;
+  --accent: #8DB6EC; --pink: #8E4A60; --blue: #36608E; --sq: #212A3A; --star: #4A5366;
+  --tile: #EADFC0; --tile-ink: #1C1810; --tile-edge: #B89650; --build-bg: #E6EBF3; --build-fg: #0F141E;
+  --chip-pink: #F2A3BA; --chip-blue: #9EC4EC; color-scheme: dark }
+body { background: var(--bg); color: var(--ink); font: 16px/1.55 var(--body); }
+.page { max-width: 1040px; margin: 0 auto; padding-block: 40px 64px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 44px; }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; line-height: 1.15; }
+h1 { font-size: clamp(2rem, 5vw, 3rem); font-weight: 800; letter-spacing: -0.01em; }
+h2 { font-size: 1.45rem; font-weight: 700; }
+h3 { font-size: 1.05rem; font-weight: 700; }
+p { margin: 0; max-width: 68ch; }
+.eyebrow { font: 700 0.78rem/1 var(--display); letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
+header { display: grid; gap: 14px; }
+.lede { font-size: 1.12rem; color: var(--muted); }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1px; background: var(--rule);
+  border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; margin: 6px 0 0; }
+.facts div { background: var(--surface); padding: 12px 14px; display: grid; gap: 2px; min-width: 0; }
+.facts dt { font: 700 0.72rem/1.2 var(--display); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.facts dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+section { display: grid; gap: 16px; }
+section > header { gap: 6px; }
+.mono { font-family: var(--mono); font-size: 0.88em; }
+.muted { color: var(--muted); }
+ul.plain { margin: 0; padding-left: 1.1em; display: grid; gap: 6px; max-width: 72ch; }
+.tw { overflow-x: auto; border: 1px solid var(--rule); border-radius: 8px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 0.95rem; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; vertical-align: top; padding: 9px 12px; border-bottom: 1px solid var(--rule); }
+tbody tr:last-child td { border-bottom: 0; }
+th { font: 700 0.74rem/1.2 var(--display); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); background: var(--bg); }
+td.num { font-family: var(--display); font-weight: 700; color: var(--muted); }
+.ans { font-family: var(--display); letter-spacing: 0.06em; }
+.note { color: var(--muted); font-size: 0.84rem; margin-top: 3px; }
+.bon { font-size: 0.88rem; white-space: nowrap; }
+.chip { display: inline-block; font: 700 0.68rem/1.5 var(--display); letter-spacing: 0.06em; text-transform: uppercase;
+  padding: 0 6px; border-radius: 4px; border: 1px solid currentColor; }
+.chip.pink { color: var(--chip-pink); } .chip.blue { color: var(--chip-blue); }
+.speed { font: 700 0.7rem/1.5 var(--display); letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+.match { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: 22px; align-items: start; }
+@media (max-width: 860px) { .match { grid-template-columns: minmax(0, 1fr); } }
+.board-wrap { max-width: 420px; width: 100%; }
+.board { display: grid; grid-template-columns: 0.8fr repeat(15, 1fr); gap: 2px; padding: 8px; background: var(--surface);
+  border: 1px solid var(--rule); border-radius: 8px; }
+.ax { font: 600 0.62rem/1 var(--display); color: var(--muted); display: grid; place-items: center; aspect-ratio: 1; }
+.sq { aspect-ratio: 1; background: var(--sq); border-radius: 2px; display: grid; place-items: stretch; min-width: 0; }
+.sq.pink { background: var(--pink); } .sq.blue { background: var(--blue); } .sq.star { background: var(--star); }
+.tile { margin: 1px; border-radius: 2px; background: var(--tile); color: var(--tile-ink); box-shadow: inset 0 0 0 1px var(--tile-edge);
+  display: grid; place-items: center; font: 800 clamp(0.55rem, 1.9vw, 0.95rem)/1 var(--display); }
+.tile.build { background: var(--build-bg); color: var(--build-fg); box-shadow: none; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 0.84rem; color: var(--muted); margin-top: 8px; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.sw { width: 12px; height: 12px; border-radius: 2px; display: inline-block; }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; }
+.two > div { display: grid; gap: 10px; min-width: 0; }
+a { color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.sources li { overflow-wrap: anywhere; }
+footer { color: var(--muted); font-size: 0.86rem; border-top: 1px solid var(--rule); padding-top: 16px; }
+</style>
+
+<div class="page">
+<header>
+  <div class="eyebrow">Game Show Projects · Scrabble</div>
+  <h1>Scrabble Pack 10</h1>
+  <p class="lede">Game Pack 10 for Aubrey's homebrew Scrabble engine: two Crossword matches, the Sprint, and the Bonus Sprint, written in the engine builder's file format and loaded into the engine on Nov 16, 2026. It is the first pack from the new <span class="mono">/gameshows-scrabble</span> command.</p>
+  <dl class="facts">
+    <div><dt>Pack number</dt><dd>10 (type 10 in the Game box)</dd></div>
+    <div><dt>Engine folders</dt><dd class="mono">Game10A · Game10B · Sprint10</dd></div>
+    <div><dt>Host sheet and answer key</dt><dd>Desktop › Scrabble Pack 10</dd></div>
+    <div><dt>Format modeled</dt><dd>NBC, Dec 1986 – Mar 1990</dd></div>
+  </dl>
+</header>
+
+<section>
+  <header><h2>Summary</h2></header>
+  <ul class="plain">
+    <li><b>Built:</b> 10 Crossword words (4 + a Speedword per match), 4 Sprint words, and 2 Bonus Sprint words, each with an original pun clue in the show's style.</li>
+    <li><b>Where:</b> the files are in <span class="mono">Game Show Engines › Scrabble › SCRABBLE-FINAL-MAC › Games</span>. No existing pack was changed.</li>
+    <li><b>Clues:</b> the engine's files hold no clues, so the clues are in <span class="mono">Scrabble Pack 10 Host Sheet.pdf</span>, with both boards, the Stoppers, and the bonus squares.</li>
+    <li><b>Checked:</b> the build script reproduced the engine's own sample pack (Game 0) field for field before it wrote pack 10. Each board is laid out so every word crosses the one before it and touches nothing else.</li>
+  </ul>
+</section>
+
+<section>
+  <header><h2>How the show works</h2><p class="muted">The NBC game show (Chuck Woolery, 1984–1990 and 1993), in the four-player format the engine runs.</p></header>
+  <div class="tw"><table>
+    <thead><tr><th>Segment</th><th>How it plays</th><th>Show money</th></tr></thead>
+    <tbody>
+      <tr><td><b>Crossword 1</b></td><td>Two players. For each word the host gives the building letter, the length, and a pun clue. Players draw two numbered tiles and place one; the tiles hold every missing letter plus 3 Stoppers. A Stopper or a wrong guess passes control. First to 3 words wins.</td><td>$500; bonus squares pay $500 (blue) or $1,000 (pink) for a solve right after a letter lands there</td></tr>
+      <tr><td><b>Speedword</b></td><td>After the third Stopper or at 2–2, letters fill in by themselves in random order until one is left. A wrong buzz locks that player out of the word.</td><td>Bonus squares stay live</td></tr>
+      <tr><td><b>Sprint 1</b></td><td>The Crossword 1 winner plays four words of rising length. Two letters are offered and the player picks one; no Stoppers. The clock counts up; a wrong guess adds 10 seconds.</td><td>Sets the time to beat</td></tr>
+      <tr><td><b>Crossword 2</b></td><td>Two new players, same rules. They don't watch Sprint 1.</td><td>$500</td></tr>
+      <tr><td><b>Sprint 2</b></td><td>The Crossword 2 winner plays the same four words with the clock counting down from the time to beat.</td><td>$1,000 and the title</td></tr>
+      <tr><td><b>Bonus Sprint</b></td><td>The Sprint winner solves a 6-letter and a 7-letter word in 10 seconds total. Any wrong guess ends it.</td><td>Jackpot from $5,000, +$1,000 each time it goes unwon</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <header><h2>Match 1 Crossword</h2><p class="muted mono">Game10A</p></header>
+  <div class="match">
+    <div><div class="board-wrap"><div class="board" role="img" aria-label="15 by 15 board with the five words filled in"><span class="ax"></span><span class="ax">1</span><span class="ax">2</span><span class="ax">3</span><span class="ax">4</span><span class="ax">5</span><span class="ax">6</span><span class="ax">7</span><span class="ax">8</span><span class="ax">9</span><span class="ax">10</span><span class="ax">11</span><span class="ax">12</span><span class="ax">13</span><span class="ax">14</span><span class="ax">15</span><span class="ax">A</span><span class="sq pink"></span><span class="sq "></span><span class="sq "></span><span class="sq blue"></span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="sq pink"></span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="sq blue"></span><span class="sq "></span><span class="sq "></span><span class="sq pink"></span><span class="ax">B</span><span class="sq "></span><span class="sq pink"></span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="sq blue"></span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="sq blue"></span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="sq pink"></span><span class="sq "></span><span class="ax">C</span><span class="sq "></span><span class="sq "></span><span class="sq pink"></span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="sq blue"><b class="tile">T</b></span><span class="sq "></span><span class="sq blue"></span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="sq pink"></span><span class="sq "></span><span class="sq "></span><span class="ax">D</span><span class="sq blue"></span><span class="sq "></span><span class="sq "></span><span class="sq pink"></span><span class="sq "></span><span class="sq "></span><span class="sq "><b class="tile">A</b></span><span class="sq blue"></span><span class="sq "></span><span class="sq "></span><span class="sq "><b class="tile">M</b></span><span class="sq pink"></span><span class="sq "></span><span class="sq "></span><span class="sq blue"></span><span class="ax">E</span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="sq pink"></span><span class="sq "></span><span class="sq "><b class="tile">I</b></span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="sq pink"><b class="tile">A</b></span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="ax">F</span><span class="sq "></span><span class="sq blue"></span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="sq blue"><b class="tile">E</b></span><span class="sq "><b class="tile build">L</b></span><span class="sq "><b class="tile">E</b></span><span class="sq "><b class="tile">V</b></span><span class="sq blue"><b class="tile">A</b></span><span class="sq "><b class="tile build">T</b></span><span class="sq "><b class="tile">O</b></span><span class="sq "><b class="tile">R</b></span><span class="sq blue"></span><span class="sq "></span><span class="ax">G</span><span class="sq "></span><span class="sq "></span><span class="sq blue"></span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="sq blue"><b class="tile">O</b></span><span class="sq "></span><span class="sq blue"></span><span class="sq "></span><span class="sq "><b class="tile">C</b></span><span class="sq "></span><span class="sq blue"></span><span class="sq "></span><span class="sq "></span><span class="ax">H</span><span class="sq pink"><b class="tile">S</b></span><span class="sq "><b class="tile">C</b></span><span class="sq "><b class="tile">A</b></span><span class="sq blue"><b class="tile">R</b></span><span class="sq "><b class="tile">E</b></span><span class="sq "><b class="tile">C</b></span><span class="sq "><b class="tile build">R</b></span><span class="sq star"><b class="tile build">O</b></span><span class="sq "><b class="tile">W</b></span><span class="sq "></span><span class="sq "><b class="tile">H</b></span><span class="sq blue"></span><span class="sq "></span><span class="sq "></span><span class="sq pink"></span><span class="ax">I</span><span class="sq "></span><span class="sq "></span><span class="sq blue"></span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="sq blue"></span><span class="sq "></span><span class="sq blue"></span><span class="sq "></span><span class="sq "><b class="tile">E</b></span><span class="sq "></span><span class="sq blue"></span><span class="sq "></span><span class="sq "></span><span class="ax">J</span><span class="sq "></span><span class="sq blue"></span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="sq blue"></span><span class="sq "><b class="tile">T</b></span><span class="sq "><b class="tile">E</b></span><span class="sq "><b class="tile">L</b></span><span class="sq blue"><b class="tile">E</b></span><span class="sq "><b class="tile build">S</b></span><span class="sq "><b class="tile">C</b></span><span class="sq "><b class="tile">O</b></span><span class="sq blue"><b class="tile">P</b></span><span class="sq "><b class="tile">E</b></span><span class="ax">K</span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="sq pink"></span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="sq pink"></span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="ax">L</span><span class="sq blue"></span><span class="sq "></span><span class="sq "></span><span class="sq pink"></span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="sq blue"></span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="sq pink"></span><span class="sq "></span><span class="sq "></span><span class="sq blue"></span><span class="ax">M</span><span class="sq "></span><span class="sq "></span><span class="sq pink"></span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="sq blue"></span><span class="sq "></span><span class="sq blue"></span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="sq pink"></span><span class="sq "></span><span class="sq "></span><span class="ax">N</span><span class="sq "></span><span class="sq pink"></span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="sq blue"></span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="sq blue"></span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="sq pink"></span><span class="sq "></span><span class="ax">O</span><span class="sq pink"></span><span class="sq "></span><span class="sq "></span><span class="sq blue"></span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="sq pink"></span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="sq blue"></span><span class="sq "></span><span class="sq "></span><span class="sq pink"></span></div></div>
+      <div class="legend"><span><i class="sw" style="background:var(--pink)"></i>Pink $1,000</span><span><i class="sw" style="background:var(--blue)"></i>Blue $500</span><span><i class="sw" style="background:var(--star)"></i>Star (no bonus)</span><span><i class="sw" style="background:var(--build-bg)"></i>Building letter</span></div>
+    </div>
+    <div class="tw"><table><thead><tr><th>#</th><th>Host reads</th><th>Answer</th><th>Stoppers</th><th>Bonus squares</th></tr></thead><tbody><tr><td class="num">1</td><td>9 letters, building on <b>O</b>. This guy is outstanding in his field.<div class="note">Classic pun: stands out in a farm field.</div></td><td><b class="ans">SCARECROW</b><div class="note">Across from H1</div></td><td class="mono">U H F</td><td class="bon"><span class="chip pink">pink $1,000</span> S · H1<br><span class="chip blue">blue $500</span> R · H4</td></tr><tr><td class="num">2</td><td>6 letters, building on <b>R</b>. This person keeps customers in stitches without telling a single joke.<div class="note">Misdirect toward a comedian. &#x27;Without telling a joke&#x27; rules out JESTER.</div></td><td><b class="ans">TAILOR</b><div class="note">Down from C7</div></td><td class="mono">E H G</td><td class="bon"><span class="chip blue">blue $500</span> T · C7<br><span class="chip blue">blue $500</span> O · G7</td></tr><tr><td class="num">3</td><td>8 letters, building on <b>L</b>. It has its ups and downs.<div class="note">ESCALATOR is 9 letters, so it doesn&#x27;t fit.</div></td><td><b class="ans">ELEVATOR</b><div class="note">Across from F6</div></td><td class="mono">I N U</td><td class="bon"><span class="chip blue">blue $500</span> E · F6<br><span class="chip blue">blue $500</span> A · F10</td></tr><tr><td class="num">4</td><td>7 letters, building on <b>T</b>. Kept in a box, they&#x27;re always ready to strike.<div class="note">Misdirect toward a labor strike or bowling. &#x27;Kept in a box&#x27; points to MATCHES, not BOWLERS.</div></td><td><b class="ans">MATCHES</b><div class="note">Down from D11</div></td><td class="mono">I W P</td><td class="bon"><span class="chip pink">pink $1,000</span> A · E11</td></tr><tr><td class="num">5</td><td><span class="speed">Speedword</span> 9 letters, building on <b>S</b>. It spends every night looking up to the stars.<div class="note">Misdirect toward a fan. ASTRONOMER is 10 letters, so it doesn&#x27;t fit.</div></td><td><b class="ans">TELESCOPE</b><div class="note">Across from J7</div></td><td class="mono"><span class=muted>no tiles</span></td><td class="bon"><span class="chip blue">blue $500</span> E · J10<br><span class="chip blue">blue $500</span> P · J14</td></tr></tbody></table></div>
+  </div>
+</section>
+
+<section>
+  <header><h2>Match 2 Crossword</h2><p class="muted mono">Game10B</p></header>
+  <div class="match">
+    <div><div class="board-wrap"><div class="board" role="img" aria-label="15 by 15 board with the five words filled in"><span class="ax"></span><span class="ax">1</span><span class="ax">2</span><span class="ax">3</span><span class="ax">4</span><span class="ax">5</span><span class="ax">6</span><span class="ax">7</span><span class="ax">8</span><span class="ax">9</span><span class="ax">10</span><span class="ax">11</span><span class="ax">12</span><span class="ax">13</span><span class="ax">14</span><span class="ax">15</span><span class="ax">A</span><span class="sq pink"></span><span class="sq "></span><span class="sq "></span><span class="sq blue"></span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="sq pink"></span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="sq blue"></span><span class="sq "></span><span class="sq "></span><span class="sq pink"></span><span class="ax">B</span><span class="sq "></span><span class="sq pink"></span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="sq blue"></span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="sq blue"></span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="sq pink"></span><span class="sq "></span><span class="ax">C</span><span class="sq "></span><span class="sq "></span><span class="sq pink"></span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="sq blue"></span><span class="sq "></span><span class="sq blue"></span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="sq pink"></span><span class="sq "></span><span class="sq "></span><span class="ax">D</span><span class="sq blue"></span><span class="sq "></span><span class="sq "></span><span class="sq pink"></span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="sq blue"></span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="sq pink"></span><span class="sq "></span><span class="sq "></span><span class="sq blue"></span><span class="ax">E</span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="sq pink"></span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="sq pink"><b class="tile">D</b></span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="ax">F</span><span class="sq "></span><span class="sq blue"></span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="sq blue"></span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="sq blue"></span><span class="sq "><b class="tile">E</b></span><span class="sq "></span><span class="sq "></span><span class="sq blue"></span><span class="sq "></span><span class="ax">G</span><span class="sq "></span><span class="sq "></span><span class="sq blue"></span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="sq blue"></span><span class="sq "></span><span class="sq blue"></span><span class="sq "></span><span class="sq "><b class="tile">B</b></span><span class="sq "></span><span class="sq blue"></span><span class="sq "></span><span class="sq "></span><span class="ax">H</span><span class="sq pink"></span><span class="sq "></span><span class="sq "></span><span class="sq blue"></span><span class="sq "><b class="tile">C</b></span><span class="sq "><b class="tile">A</b></span><span class="sq "><b class="tile">L</b></span><span class="sq star"><b class="tile build">E</b></span><span class="sq "><b class="tile">N</b></span><span class="sq "><b class="tile">D</b></span><span class="sq "><b class="tile build">A</b></span><span class="sq blue"><b class="tile">R</b></span><span class="sq "></span><span class="sq "></span><span class="sq pink"></span><span class="ax">I</span><span class="sq "></span><span class="sq "></span><span class="sq blue"></span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="sq blue"></span><span class="sq "></span><span class="sq blue"></span><span class="sq "></span><span class="sq "><b class="tile">T</b></span><span class="sq "></span><span class="sq blue"></span><span class="sq "></span><span class="sq "></span><span class="ax">J</span><span class="sq "></span><span class="sq blue"></span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="sq blue"><b class="tile">B</b></span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="sq blue"></span><span class="sq "><b class="tile">E</b></span><span class="sq "></span><span class="sq "></span><span class="sq blue"></span><span class="sq "></span><span class="ax">K</span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="sq pink"></span><span class="sq "><b class="tile build">A</b></span><span class="sq "><b class="tile">N</b></span><span class="sq "><b class="tile">C</b></span><span class="sq "><b class="tile">H</b></span><span class="sq "><b class="tile">O</b></span><span class="sq pink"><b class="tile build">R</b></span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="ax">L</span><span class="sq blue"></span><span class="sq "></span><span class="sq "></span><span class="sq pink"></span><span class="sq "></span><span class="sq "><b class="tile">R</b></span><span class="sq "></span><span class="sq blue"></span><span class="sq "></span><span class="sq "></span><span class="sq "><b class="tile">S</b></span><span class="sq pink"></span><span class="sq "></span><span class="sq "></span><span class="sq blue"></span><span class="ax">M</span><span class="sq "></span><span class="sq "></span><span class="sq pink"></span><span class="sq "></span><span class="sq "></span><span class="sq "><b class="tile">B</b></span><span class="sq blue"></span><span class="sq "></span><span class="sq blue"></span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="sq pink"></span><span class="sq "></span><span class="sq "></span><span class="ax">N</span><span class="sq "><b class="tile">B</b></span><span class="sq pink"><b class="tile">L</b></span><span class="sq "><b class="tile">A</b></span><span class="sq "><b class="tile">N</b></span><span class="sq "><b class="tile">K</b></span><span class="sq blue"><b class="tile build">E</b></span><span class="sq "><b class="tile">T</b></span><span class="sq "></span><span class="sq "></span><span class="sq blue"></span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="sq pink"></span><span class="sq "></span><span class="ax">O</span><span class="sq pink"></span><span class="sq "></span><span class="sq "></span><span class="sq blue"></span><span class="sq "></span><span class="sq "><b class="tile">R</b></span><span class="sq "></span><span class="sq pink"></span><span class="sq "></span><span class="sq "></span><span class="sq "></span><span class="sq blue"></span><span class="sq "></span><span class="sq "></span><span class="sq pink"></span></div></div>
+      <div class="legend"><span><i class="sw" style="background:var(--pink)"></i>Pink $1,000</span><span><i class="sw" style="background:var(--blue)"></i>Blue $500</span><span><i class="sw" style="background:var(--star)"></i>Star (no bonus)</span><span><i class="sw" style="background:var(--build-bg)"></i>Building letter</span></div>
+    </div>
+    <div class="tw"><table><thead><tr><th>#</th><th>Host reads</th><th>Answer</th><th>Stoppers</th><th>Bonus squares</th></tr></thead><tbody><tr><td class="num">1</td><td>8 letters, building on <b>E</b>. Its days are numbered.<div class="note">Classic pun.</div></td><td><b class="ans">CALENDAR</b><div class="note">Across from H5</div></td><td class="mono">U F I</td><td class="bon"><span class="chip blue">blue $500</span> R · H12</td></tr><tr><td class="num">2</td><td>8 letters, building on <b>A</b>. These people argue for fun and try to win over the judges.<div class="note">A nod to Coach&#x27;s world. LAWYERS is 7 letters, so it doesn&#x27;t fit.</div></td><td><b class="ans">DEBATERS</b><div class="note">Down from E11</div></td><td class="mono">O H M</td><td class="bon"><span class="chip pink">pink $1,000</span> D · E11<br><span class="chip pink">pink $1,000</span> R · K11</td></tr><tr><td class="num">3</td><td>6 letters, building on <b>R</b>. It keeps a boat from getting carried away.<div class="note">Also a news anchor; the boat makes it the ship&#x27;s anchor either way.</div></td><td><b class="ans">ANCHOR</b><div class="note">Across from K6</div></td><td class="mono">E S W</td><td class="bon"><span class="chip pink">pink $1,000</span> R · K11, building letter</td></tr><tr><td class="num">4</td><td>6 letters, building on <b>A</b>. This person takes a little off the top, then hands you a mirror.<div class="note">&#x27;Hands you a mirror&#x27; rules out TAXMAN (also 6 letters).</div></td><td><b class="ans">BARBER</b><div class="note">Down from J6</div></td><td class="mono">U N L</td><td class="bon"><span class="chip blue">blue $500</span> B · J6<br><span class="chip blue">blue $500</span> E · N6</td></tr><tr><td class="num">5</td><td><span class="speed">Speedword</span> 7 letters, building on <b>E</b>. It covers for you every night.<div class="note">The building letter&#x27;s position rules out PAJAMAS (same length).</div></td><td><b class="ans">BLANKET</b><div class="note">Across from N1</div></td><td class="mono"><span class=muted>no tiles</span></td><td class="bon"><span class="chip pink">pink $1,000</span> L · N2<br><span class="chip blue">blue $500</span> E · N6, building letter</td></tr></tbody></table></div>
+  </div>
+</section>
+
+<section>
+  <header><h2>Sprint and Bonus Sprint</h2><p class="muted mono">Sprint10</p></header>
+  <div class="two">
+    <div><h3>Sprint (both players, same four words)</h3><div class="tw"><table><thead><tr><th>File</th><th>Host reads</th><th>Answer</th></tr></thead><tbody><tr><td class="mono">word1</td><td>6 letters. A desert plant you should never hug.</td><td><b class="ans">CACTUS</b></td></tr><tr><td class="mono">word2</td><td>7 letters. A mountain that blows its top.</td><td><b class="ans">VOLCANO</b></td></tr><tr><td class="mono">word3</td><td>8 letters. A giant reptile that&#x27;s been extinct for millions of years.<div class="note">Non-bird dinosaurs died out about 66 million years ago (Britannica, &#x27;dinosaur&#x27;: https://www.britannica.com/animal/dinosaur).</div></td><td><b class="ans">DINOSAUR</b></td></tr><tr><td class="mono">word4</td><td>9 letters. A tall yellow bloom named after a star.<div class="note">The star is the Sun.</div></td><td><b class="ans">SUNFLOWER</b></td></tr></tbody></table></div></div>
+    <div><h3>Bonus Sprint (10 seconds, both words)</h3><div class="tw"><table><thead><tr><th>File</th><th>Host reads</th><th>Answer</th></tr></thead><tbody><tr><td class="mono">word6</td><td>6 letters. A sailor who&#x27;s in it for the treasure.</td><td><b class="ans">PIRATE</b></td></tr><tr><td class="mono">word7</td><td>7 letters. The tallest animal on land.<div class="note">Tallest living land animal (Britannica, &#x27;giraffe&#x27;: https://www.britannica.com/animal/giraffe).</div></td><td><b class="ans">GIRAFFE</b></td></tr></tbody></table></div></div>
+  </div>
+</section>
+
+<section>
+  <header><h2>House rules and simplifications</h2><p class="muted">Where this pack, or the engine it runs on, differs from the real show.</p></header>
+  <div class="tw"><table>
+    <thead><tr><th>Topic</th><th>Real show</th><th>This pack and engine</th></tr></thead>
+    <tbody>
+      <tr><td>Sprint word lengths</td><td>Four rising lengths; real sets usually opened with 5 letters (5-6-8-9, 5-7-8-9)</td><td>6-7-8-9, like the engine's sample pack</td></tr>
+      <tr><td>Clue tone</td><td>Suggestive clues with mundane answers, often racy</td><td>Same misdirection, kept classroom-clean</td></tr>
+      <tr><td>Third Stopper</td><td>The other player gets one free guess before Speedword</td><td>The engine goes straight to Speedword; the host can offer the free guess by hand</td></tr>
+      <tr><td>Last Sprint blank</td><td>5 seconds, then a make-up word</td><td>5 seconds, then the 10-second penalty; no make-up words</td></tr>
+      <tr><td>Center star</td><td>No source says it paid a bonus</td><td>Gray, no bonus</td></tr>
+      <tr><td>Building letter on a bonus square</td><td>Not documented</td><td>Counts: solving with only that letter showing pays the bonus (the engine's rule). ANCHOR in Match 2 builds on a pink square.</td></tr>
+      <tr><td>Each clue's answer</td><td>Some clues fit more than one word until letters show</td><td>Each clue was checked against its length and building letter so only one common word fits (for example, "hands you a mirror" rules out TAXMAN)</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <header><h2>How the files were made</h2></header>
+  <ul class="plain">
+    <li><b>The builder's format:</b> read from the builder app's own code (<span class="mono">Scrabble-Builder.swf</span>) and the engine's Operation Guide. Each word file is one <span class="mono">&amp;key=value&amp;</span> field per line: the word, its tiles (every letter but the building letter, then the 3 Stoppers), start square, direction, and building position. Sprint files list the letters with <span class="mono">?</span> for unused boxes.</li>
+    <li><b>Verified:</b> rebuilding the engine's sample pack (Game 0) from its words produced the same values in every field of all 16 files.</li>
+    <li><b>Stoppers:</b> 3 different letters per word, none of them in the word (the builder's rule), chosen from common letters so they tempt.</li>
+    <li><b>Kept for rebuilding:</b> the pack's spec is saved as <span class="mono">packs/pack10.json</span> in the <span class="mono">/gameshows-scrabble</span> command, along with the build script, the host sheet script, the engine notes, and the show bible.</li>
+  </ul>
+</section>
+
+<section>
+  <header><h2>Scrabble on Brownsville Gamer</h2><p class="muted">The channel's earlier Scrabble game-show videos, found during research (views as of Nov 16, 2026).</p></header>
+  <div class="tw"><table>
+    <thead><tr><th>Published</th><th>Video</th><th>Setup</th><th>Views</th></tr></thead>
+    <tbody>
+      <tr><td>2020-05-25</td><td><a href="https://www.youtube.com/watch?v=0knl-AnM-GA">Game Show Playthrough - Scrabble - 1st Appearance</a></td><td>Solo</td><td>125</td></tr>
+      <tr><td>2020-07-10</td><td><a href="https://www.youtube.com/watch?v=ztZ0xpAJuqY">AubreyS and ThatOtherGuy1987 plays Scrabble the Game Show</a></td><td>Two players</td><td>384</td></tr>
+      <tr><td>2020-07-10</td><td><a href="https://www.youtube.com/watch?v=MtHaUr9vjuQ">Scrabble Jay Smith Edition - Attempts 1-3</a></td><td>Five-game champion chase</td><td>155</td></tr>
+      <tr><td>2020-07-22</td><td><a href="https://www.youtube.com/watch?v=-qdef0FkXCU">Scrabble (PC) - Attempt 2</a></td><td>Solo, aiming for the Bonus Sprint</td><td>79</td></tr>
+      <tr><td>2021-05-22</td><td><a href="https://www.youtube.com/watch?v=ILkBzClipwc">Scrabble - Gameshow Marathon (May 2021)</a></td><td>Solo</td><td>279</td></tr>
+      <tr><td>2022-09-17</td><td><a href="https://www.youtube.com/watch?v=aeK-KdNAtV0">Game Show Marathon - You Had One Job! (Scrabble and The Weakest Link X-Press)</a></td><td>Solo</td><td>230</td></tr>
+      <tr><td>2024-11-29</td><td><a href="https://www.youtube.com/watch?v=mYnHIOCli90">BVG plays Chuck Woolery's Scrabble (A memoriam to the late Chuck Woolery)</a></td><td>Solo, play-along</td><td>1,343</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="sources">
+  <header><h2>Sources</h2></header>
+  <ul class="plain">
+    <li>Engine: <span class="mono">SCRABBLE Rules.pdf</span> and <span class="mono">SCRABBLE - CPanel Operation Guide.pdf</span>, in Aubrey's game engines folder; the builder's code in <span class="mono">Scrabble-Builder.swf</span></li>
+    <li>Wikipedia, "Scrabble (game show)": <a href="https://en.wikipedia.org/wiki/Scrabble_(game_show)">en.wikipedia.org/wiki/Scrabble_(game_show)</a>, plus its 2007, 2011, and 2019 revisions</li>
+    <li>The Strong National Museum of Play, "Scrabble: A Television Hit": <a href="https://www.museumofplay.org/blog/scrabble-a-television-hit/">museumofplay.org/blog/scrabble-a-television-hit</a></li>
+    <li>Game Shows Wiki, Scrabble quotes and catchphrases: <a href="https://gameshows.fandom.com/wiki/Scrabble_(1980s-90s)/Quotes_%26_Catchphrases">gameshows.fandom.com</a> (fan wiki)</li>
+    <li>TV Guide, Scrabble: <a href="https://www.tvguide.com/tvshows/scrabble/1030183964/">tvguide.com/tvshows/scrabble</a></li>
+    <li>Britannica, "dinosaur" and "giraffe" (Sprint clue facts): <a href="https://www.britannica.com/animal/dinosaur">britannica.com/animal/dinosaur</a>, <a href="https://www.britannica.com/animal/giraffe">britannica.com/animal/giraffe</a></li>
+    <li>Brownsville Gamer channel search: <a href="https://www.youtube.com/channel/UCqqP3H61IyE8yFi-y4PenOw/search?query=scrabble">youtube.com/channel/UCqqP3H61IyE8yFi-y4PenOw</a></li>
+    <li>Full research report (about 100 sources, era-tagged): <span class="mono">~/.claude/skills/gameshows-scrabble/research/reports/Scrabble TV game show format.md</span></li>
+  </ul>
+</section>
+
+<footer>Fan-made game content for private use with Aubrey's own engine. Not affiliated with the show, its producers, or the Scrabble trademark owners (Hasbro in the US and Canada, Mattel elsewhere). Clues are original.</footer>
+</div>
+
+</body></html>

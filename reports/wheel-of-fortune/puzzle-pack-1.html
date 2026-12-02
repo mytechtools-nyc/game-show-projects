@@ -1,0 +1,248 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Wheel Puzzle Pack 1</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column; puzzle boards drawn as 14-column tile grids (12/14/14/12) beside their notes. */
+:root {
+  --bg: #f3f4f6;
+  --paper: #ffffff;
+  --ink: #1d2433;
+  --muted: #5b6475;
+  --rule: #d9dde5;
+  --accent: #2f5d8a;
+  --tile: #fbfaf6;
+  --tile-ink: #141a26;
+  --tile-off: #c9d3df;
+  --tile-hide: #7f93ab;
+  --board: #24364d;
+  --font-display: "Barlow Condensed", "Arial Narrow", Arial, sans-serif;
+  --font-body: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #12161e; --paper: #1a2029; --ink: #e6e9ef; --muted: #a2abba; --rule: #2e3644;
+    --accent: #8db6e0; --tile: #eef0f3; --tile-ink: #111722; --tile-off: #2c3a4d; --tile-hide: #4d6582; --board: #0c121b;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #12161e; --paper: #1a2029; --ink: #e6e9ef; --muted: #a2abba; --rule: #2e3644;
+  --accent: #8db6e0; --tile: #eef0f3; --tile-ink: #111722; --tile-off: #2c3a4d; --tile-hide: #4d6582; --board: #0c121b;
+  color-scheme: dark;
+}
+body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 17px; line-height: 1.55; }
+.wrap { max-width: 920px; margin: 0 auto; padding-block: 40px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 40px; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 700; line-height: 1.1; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(2.4rem, 6vw, 3.4rem); letter-spacing: 0.01em; }
+h2 { font-size: 1.75rem; border-bottom: 2px solid var(--ink); padding-bottom: 6px; }
+h3 { font-size: 1.3rem; }
+p { margin: 0; max-width: 68ch; }
+a { color: var(--accent); }
+.eyebrow { font-family: var(--font-display); text-transform: uppercase; letter-spacing: 0.12em; font-weight: 600; color: var(--muted); font-size: 0.95rem; }
+header { display: grid; gap: 10px; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { font-family: var(--font-display); font-weight: 600; font-size: 0.95rem; letter-spacing: 0.04em; border: 1px solid var(--rule); background: var(--paper); padding: 2px 10px; border-radius: 3px; }
+section { display: grid; gap: 16px; }
+.path { font-family: var(--font-mono); font-size: 0.85rem; background: var(--paper); border: 1px solid var(--rule); padding: 10px 12px; overflow-x: auto; white-space: pre; user-select: all; }
+ol.steps { margin: 0; padding-left: 1.4em; display: grid; gap: 4px; }
+.puzzles { display: grid; gap: 18px; }
+.puzzle { background: var(--paper); border: 1px solid var(--rule); padding: 18px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+.puzzle .info { display: grid; gap: 8px; min-width: 0; }
+.answer { font-family: var(--font-display); font-weight: 600; font-size: 1.35rem; letter-spacing: 0.03em; }
+.cat { font-family: var(--font-display); text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.95rem; color: var(--accent); font-weight: 700; }
+.note { color: var(--muted); font-size: 0.95rem; }
+.boardbox { min-width: 0; display: grid; gap: 6px; }
+.board { background: var(--board); padding: 8px; border-radius: 6px; display: grid; grid-template-columns: repeat(14, minmax(0, 1fr)); gap: 3px; }
+.cell { aspect-ratio: 3 / 4; border-radius: 2px; display: grid; place-items: center; font-family: var(--font-display); font-weight: 700; font-size: clamp(0.7rem, 2.1vw, 1.05rem); color: var(--tile-ink); }
+.cell.off { background: var(--tile-off); }
+.cell.on { background: var(--tile); }
+.cell.hide { background: var(--tile); color: transparent; }
+.cell.none { background: transparent; }
+.boardcap { font-family: var(--font-display); font-size: 0.9rem; letter-spacing: 0.05em; color: var(--muted); text-transform: uppercase; }
+.tablebox { overflow-x: auto; background: var(--paper); border: 1px solid var(--rule); }
+table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
+th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font-family: var(--font-display); text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.85rem; color: var(--muted); font-weight: 600; }
+tr:last-child td { border-bottom: none; }
+td.num, td code, .code { font-family: var(--font-mono); font-size: 0.85rem; font-variant-numeric: tabular-nums; }
+ul.list { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; }
+@media (max-width: 680px) {
+  .puzzle { grid-template-columns: minmax(0, 1fr); }
+  body { font-size: 16px; }
+}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Game show project report</div>
+    <h1>Wheel Puzzle Pack 1</h1>
+    <div class="meta">
+      <span class="chip">Game Pack 1</span>
+      <span class="chip">4 puzzles + bonus</span>
+      <span class="chip">Homebrew Wheel engine, Mac</span>
+      <span class="chip">Made Nov 9, 2026</span>
+    </div>
+  </header>
+
+  <section>
+    <h2>Summary</h2>
+    <p>A new game pack for Aubrey's homebrew Wheel engine: four front-game puzzles and one Bonus Round puzzle, written as a general mix at full show difficulty for YouTube viewers and adult game nights. The files use the exact format that the engine's puzzle builder (WoF-Builder) writes when you click "Compile Code." Their format was checked byte for byte against a builder-made file and against the layouts in the sample pack.</p>
+    <div class="path">~/Desktop/Wheel Puzzle Pack 1/Game1/   puzzle1.txt  puzzle2.txt  puzzle3.txt  puzzle4.txt  puzzleBonus.txt
+~/Desktop/Wheel Puzzle Pack 1/Wheel Pack 1 Host Sheet.pdf
+~/Desktop/Wheel Puzzle Pack 1/Answer Key and How to Load.txt</div>
+    <p>The four-page host sheet has the run of show, the engine's quick rules, loading steps, and each puzzle's board with letter counts and notes. The bonus page also shows the board after R S T L N E.</p>
+    <h3>How to load it</h3>
+    <ol class="steps">
+      <li>Copy the <strong>Game1</strong> folder into <span class="code">Game Show Engines › Wheel of Fortune › Wheel of Fortune Game › WHEEL-FINAL-MAC › Games</span>.</li>
+      <li>Open the game screen and the control panel. Type <strong>1</strong> in Game Pack and click Set Info.</li>
+      <li>In Game Play, click the plus sign to load puzzle 1, then Load Board.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>The puzzles</h2>
+    <div class="puzzles" id="puzzles"></div>
+  </section>
+
+  <section>
+    <h2>How the show works</h2>
+    <p>The current US format (Season 44, 2026), from the research behind <span class="code">/gameshows-wheel-of-fortune</span>.</p>
+    <div class="tablebox"><table>
+      <thead><tr><th>Segment</th><th>What happens</th><th>Money</th></tr></thead>
+      <tbody>
+        <tr><td>Opener</td><td>30 seconds of quick toss-ups in one category. The last solver starts Round 1.</td><td class="num">$1,000 each</td></tr>
+        <tr><td>Rounds 1–4+</td><td>Spin, call a consonant, earn the wedge value for each copy. Buy vowels, keep spinning, or solve. Only the solver keeps the round's bank.</td><td class="num">Top wedge $2,500 / $3,500 / $3,500 / $5,000; vowels $250</td></tr>
+        <tr><td>Round 2</td><td>Two Mystery Wedges: take $1,000 per consonant, or flip for $10,000 or Bankrupt.</td><td class="num">$10,000</td></tr>
+        <tr><td>Round 3</td><td>Prize Puzzle (usually a trip) and the Express wedge: $1,000 consonants without spinning; a miss counts as Bankrupt.</td><td class="num">$1,000 per consonant</td></tr>
+        <tr><td>Triple Toss-Up</td><td>Three themed toss-ups before Round 4. Solving the third starts Round 4.</td><td class="num">$2,000 each; $10,000 for a sweep</td></tr>
+        <tr><td>Speed-Up</td><td>One final spin sets every consonant's value. Vowels are free. Three seconds to solve after a hit.</td><td class="num">Spin + $1,000</td></tr>
+        <tr><td>Bonus Round</td><td>R S T L N E revealed, then 3 consonants and 1 vowel (4 consonants with the Wild Card). Ten seconds to solve.</td><td class="num">$40,000–$100,000; $1,000,000 with the Million Dollar Wedge</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <h2>How the homebrew engine plays it</h2>
+    <p>From the engine's Rules and Control Panel guides. These are the rules this pack runs under.</p>
+    <ul class="list">
+      <li>Three players. Red starts Round 1, Yellow Round 2, Blue Round 3. Y counts as a consonant.</li>
+      <li>Five seconds to choose spin, vowel, or solve, and five seconds to call a consonant after a spin.</li>
+      <li>The host takes the Final Spin. Consonants are worth the spin plus $1,000, vowels are free, and players get three seconds to solve after a hit.</li>
+      <li>Wedges: Bankrupt, Lose a Turn, Free Play, Wild Card, two Mystery Wedges, $1,000 Express, and the Million Dollar wedge. The Infinite version has one wheel layout and loads as many puzzles per pack as you like.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Builder file format</h2>
+    <p>Each puzzle file holds a category line, 52 tile codes (<span class="code">&amp;lit1=</span> … <span class="code">&amp;lit52=</span>), and 52 letters (<span class="code">&amp;l1=</span> … <span class="code">&amp;l52=</span>), with Windows line endings. The tile codes follow the builder's click cycle.</p>
+    <div class="tablebox"><table>
+      <thead><tr><th>Code</th><th>Tile</th></tr></thead>
+      <tbody>
+        <tr><td class="num">x</td><td>Empty (no tile)</td></tr>
+        <tr><td class="num">1</td><td>Letter tile (the letter goes in the matching <span class="code">l</span> value)</td></tr>
+        <tr><td class="num">2</td><td>Ampersand &amp;</td></tr>
+        <tr><td class="num">3</td><td>Hyphen -</td></tr>
+        <tr><td class="num">4</td><td>Apostrophe '</td></tr>
+        <tr><td class="num">5</td><td>Period .</td></tr>
+        <tr><td class="num">6</td><td>Question mark ?</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">Categories encode &amp; as %26 (so "FOOD &amp; DRINK" is stored as FOOD %26 DRINK). The builder has no commas, colons, exclamation points, or numbers, so puzzles are written without them.</p>
+  </section>
+
+  <section>
+    <h2>House rules and simplifications</h2>
+    <ul class="list">
+      <li>Four front-game puzzles, at Aubrey's request. There are no separate toss-up puzzles in this pack.</li>
+      <li>Puzzle 4 is meant for the Final Spin round, so it's long enough to play several turns.</li>
+      <li>Round 3 has no attached prize; announce one if you like.</li>
+      <li>No house rules have been set yet. New ones will be saved to the show bible.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Sources</h2>
+    <ul class="list">
+      <li><a href="https://en.wikipedia.org/wiki/Wheel_of_Fortune_(American_game_show)">Wheel of Fortune (American game show)</a>, Wikipedia: format, wedges, Speed-Up, Bonus Round</li>
+      <li><a href="https://www.buzzerblog.com/2026/08/28/big-toss-up-changes-reportedly-coming-to-wheel-of-fortune/">BuzzerBlog, Aug 28, 2026</a> and <a href="https://www.gameshows.com/news/wheel-of-fortune-fortune-frenzy-explained">GameShows.com</a>: the Season 44 opener</li>
+      <li><a href="https://wheeloffortunehistory.fandom.com/wiki/List_of_categories">Wheel of Fortune History Wiki</a>: categories and Before &amp; After (search snippets only)</li>
+      <li><a href="https://en.wikipedia.org/wiki/Bridge_over_Troubled_Water_(song)">Bridge over Troubled Water (song)</a>, Wikipedia: puzzle 2 fact-check</li>
+      <li><a href="https://en.wikipedia.org/wiki/Brooklyn_Bridge">Brooklyn Bridge</a>, Wikipedia: puzzle 2 fact-check</li>
+      <li>Engine files on Aubrey's Mac: the Rules and Control Panel PDFs, the WoF-Builder app's code, and sample packs Game0 and GameX</li>
+    </ul>
+  </section>
+</div>
+
+<script>
+// Puzzle data: matches the files in ~/Desktop/Wheel Puzzle Pack 1/Game1
+const PACK = [
+  { label: "Round 1", file: "puzzle1.txt", category: "Phrase", lines: ["THE BALL IS", "IN YOUR COURT"],
+    note: "A common idiom: it's your turn to act." },
+  { label: "Round 2", file: "puzzle2.txt", category: "Before & After", lines: ["BROOKLYN", "BRIDGE OVER", "TROUBLED", "WATER"],
+    note: "Brooklyn Bridge + \"Bridge over Troubled Water\" (Simon & Garfunkel, a No. 1 hit in 1970). Fills all four rows." },
+  { label: "Round 3", file: "puzzle3.txt", category: "What Are You Doing?", lines: ["BINGE-WATCHING", "A NEW SERIES"],
+    note: "Uses a hyphen tile. The top line fills the full 14-tile row." },
+  { label: "Round 4 · Final Spin", file: "puzzle4.txt", category: "Food & Drink", lines: ["EVERYTHING", "BAGEL WITH", "CREAM CHEESE"],
+    note: "A New York breakfast, long enough to go several turns at free-vowel pace." },
+  { label: "Bonus Round", file: "puzzleBonus.txt", category: "Thing", lines: ["JIGSAW", "PUZZLE"], bonus: true,
+    note: "R S T L N E reveal only S, L, and E, so the four picks have to do the work." }
+];
+const ROWS_FOR = { 1: [2], 2: [2, 3], 3: [1, 2, 3], 4: [1, 2, 3, 4] };
+const inRow = (r, c) => (r === 1 || r === 4) ? c >= 2 && c <= 13 : c >= 1 && c <= 14;
+function layout(lines) {
+  const rows = ROWS_FOR[lines.length];
+  const width = Math.max(...lines.map(l => l.length));
+  const start = Math.floor((14 - width) / 2) + 1;
+  const order = Array.from({ length: 14 }, (_, i) => i + 1).sort((a, b) => Math.abs(a - start) - Math.abs(b - start) || a - b);
+  const s = order.find(c => rows.every((r, i) => inRow(r, c) && inRow(r, c + lines[i].length - 1)));
+  const grid = {};
+  rows.forEach((r, i) => [...lines[i]].forEach((ch, j) => { if (ch !== " ") grid[r + ":" + (s + j)] = ch; }));
+  return grid;
+}
+function board(lines, reveal) {
+  const grid = layout(lines);
+  const el = document.createElement("div");
+  el.className = "board";
+  el.setAttribute("role", "img");
+  el.setAttribute("aria-label", reveal ? "Bonus board with R S T L N E shown" : "Puzzle board: " + lines.join(" "));
+  for (let r = 1; r <= 4; r++) for (let c = 1; c <= 14; c++) {
+    const d = document.createElement("div");
+    const ch = grid[r + ":" + c];
+    if (!inRow(r, c)) d.className = "cell none";
+    else if (!ch) d.className = "cell off";
+    else if (reveal && /[A-Z]/.test(ch) && !reveal.includes(ch)) { d.className = "cell hide"; d.textContent = ch; }
+    else { d.className = "cell on"; d.textContent = ch; }
+    el.appendChild(d);
+  }
+  return el;
+}
+const host = document.getElementById("puzzles");
+PACK.forEach(p => {
+  const card = document.createElement("article");
+  card.className = "puzzle";
+  const info = document.createElement("div");
+  info.className = "info";
+  info.innerHTML = `<div class="eyebrow">${p.label} · <span class="code">${p.file}</span></div>
+    <div class="cat">${p.category.replace(/&/g, "&amp;")}</div>
+    <div class="answer">${p.lines.join(" ")}</div>
+    <p class="note">${p.note.replace(/&/g, "&amp;")}</p>`;
+  const box = document.createElement("div");
+  box.className = "boardbox";
+  box.appendChild(board(p.lines));
+  if (p.bonus) {
+    const cap = document.createElement("div");
+    cap.className = "boardcap";
+    cap.textContent = "After R S T L N E";
+    box.appendChild(cap);
+    box.appendChild(board(p.lines, "RSTLNE"));
+  }
+  card.append(info, box);
+  host.appendChild(card);
+});
+</script>
+
+</body></html>

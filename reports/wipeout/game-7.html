@@ -1,0 +1,311 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Wipeout Game 7 Report</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: a working report. Header with counts, install, testing, the show, then each board drawn as the kit's monitor wall (brown frames, green screens, blue topic bar) with its answer table. */
+:root {
+  --bg: #eef1ee; --surface: #ffffff; --ink: #1b221f; --muted: #58635d; --line: #d5ddd7; --band: #e3e9e4;
+  --accent: #1f4fa8; --topic: #1f4fa8; --topic-ink: #ffffff;
+  --frame: #6b4423; --screen-top: #3f8a4d; --screen-bottom: #22562d; --screen-ink: #f4fff4;
+  --right: #1a7a43; --wipe: #b3261e; --hot: #9a5b00; --good: #1a7a43; --warn: #a8600a;
+  --display: "Barlow Condensed", "Arial Narrow", Arial, sans-serif;
+  --body: "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #111614; --surface: #19201c; --ink: #e6ece8; --muted: #9ca8a1; --line: #2c3631; --band: #222a26;
+  --accent: #9db8ff; --topic: #2a5cc0; --frame: #8a5a32; --right: #6fcf97; --wipe: #ff8a80; --hot: #f0c060;
+  --good: #6fcf97; --warn: #f0b35a; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #111614; --surface: #19201c; --ink: #e6ece8; --muted: #9ca8a1; --line: #2c3631; --band: #222a26;
+  --accent: #9db8ff; --topic: #2a5cc0; --frame: #8a5a32; --right: #6fcf97; --wipe: #ff8a80; --hot: #f0c060;
+  --good: #6fcf97; --warn: #f0b35a; color-scheme: dark }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.5; }
+.wrap { max-width: 1040px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+header .wrap { padding-block: 36px 16px; display: grid; gap: 10px; }
+main .wrap { padding-block: 12px 56px; display: grid; gap: 36px; }
+.eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+h1 { font-family: var(--display); font-weight: 700; font-size: clamp(36px, 6vw, 56px); line-height: 1; margin: 0; letter-spacing: .01em; text-transform: uppercase; text-wrap: balance; }
+h2 { font-family: var(--display); font-weight: 700; font-size: 28px; line-height: 1.1; margin: 0; text-transform: uppercase; letter-spacing: .02em; text-wrap: balance; }
+h3 { font-family: var(--display); font-weight: 600; font-size: 22px; margin: 0; letter-spacing: .02em; }
+p { margin: 0; max-width: 72ch; }
+.lead { color: var(--muted); }
+section { display: grid; gap: 12px; min-width: 0; }
+.counts { display: flex; flex-wrap: wrap; gap: 28px; margin-top: 6px; }
+.count { display: grid; }
+.count b { font-family: var(--display); font-size: 40px; line-height: 1; font-variant-numeric: tabular-nums; }
+.count span { font-size: 13px; color: var(--muted); }
+.tbl { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 4px; min-width: 0; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; }
+th { text-align: left; font-family: var(--mono); font-size: 11px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding: 9px 12px; border-bottom: 1px solid var(--line); white-space: nowrap; background: var(--band); }
+td { padding: 7px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+tr:last-child td { border-bottom: 0; }
+td.num { font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--muted); }
+td.ans { font-weight: 600; white-space: nowrap; }
+code { font-family: var(--mono); font-size: 13px; background: var(--band); padding: 1px 6px; border-radius: 3px; overflow-wrap: anywhere; }
+ol, ul { margin: 0; padding-left: 22px; display: grid; gap: 6px; max-width: 74ch; }
+a { color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ok { color: var(--good); font-weight: 700; white-space: nowrap; }
+.todo { color: var(--warn); font-weight: 700; white-space: nowrap; }
+.tag { font-family: var(--mono); font-size: 11px; font-weight: 500; color: var(--muted); letter-spacing: 0; }
+.board-block { display: grid; gap: 10px; min-width: 0; }
+.bhead { display: grid; gap: 2px; }
+.set { display: grid; gap: 8px; justify-self: start; width: 100%; max-width: 640px; }
+.topic { background: var(--topic); color: var(--topic-ink); font-family: var(--display); font-weight: 700; font-size: 18px; letter-spacing: .04em; text-align: center; padding: 8px 12px; border-radius: 3px; text-wrap: balance; }
+.grid { display: grid; gap: 6px; }
+.grid.c4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.mon { position: relative; display: grid; grid-template-rows: 1fr auto; place-items: center; min-height: 82px; padding: 16px 6px 6px; border: 5px solid var(--frame); border-radius: 4px; background: linear-gradient(var(--screen-top), var(--screen-bottom)); color: var(--screen-ink); text-align: center; }
+.mon .t { font-family: var(--display); font-weight: 700; font-size: 15px; line-height: 1.1; letter-spacing: .03em; overflow-wrap: anywhere; }
+.mon .n { position: absolute; top: 2px; left: 5px; font-family: var(--mono); font-size: 10px; opacity: .75; }
+.mon .k { font-family: var(--mono); font-size: 10px; letter-spacing: .06em; text-transform: uppercase; padding: 1px 5px; border-radius: 2px; margin-top: 4px; background: #ffffff; }
+.mon.r .k { color: #1a7a43; }
+.mon.w .k { color: #ffffff; background: #b3261e; }
+.mon.h .k { color: #1b221f; background: #f2c14e; }
+.mon.w { filter: saturate(.55); }
+.pill { font-family: var(--mono); font-size: 11px; letter-spacing: .05em; text-transform: uppercase; font-weight: 500; white-space: nowrap; }
+.pill.r { color: var(--right); }
+.pill.w { color: var(--wipe); }
+.pill.h { color: var(--hot); }
+.say { font-size: 15px; }
+.note { font-size: 14px; color: var(--warn); }
+.src { font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
+@media (max-width: 560px) { .mon { min-height: 70px; border-width: 3px; } .mon .t { font-size: 12px; } .mon .k { font-size: 8px; } }
+</style>
+
+<header><div class="wrap">
+  <div class="eyebrow">Game Show Projects &middot; Project report &middot; November 20, 2026</div>
+  <h1>Wipeout Game 7 Report</h1>
+  <p class="lead">The second game built for Aubrey's WIPEOUT-2025 kit: seven boards in a general-knowledge mix (sports, geography, music, history, film, and science), built to the Game 0 standard from the 1988-89 Peter Tomarken show.</p>
+  <div class="counts">
+    <div class="count"><b>7</b><span>boards built</span></div>
+    <div class="count"><b>88</b><span>answers fact-checked</span></div>
+    <div class="count"><b>33</b><span>Wipeouts planted</span></div>
+    <div class="count"><b>0</b><span>check errors</span></div>
+  </div>
+</div></header>
+
+<main><div class="wrap">
+
+<section>
+  <h2>Summary</h2>
+  <p>Aubrey ran <code>/gameshows-wipeout</code> again and chose kit game files: one game, the Game 0 general mix, at the next free number. Game 6, the first pack built here, is installed in the kit, and Aubrey reports it loaded and played fine on screen. That makes Game 7 the next number. Every Wipeout comes from the same family as the right answers, such as other pro teams from NFL cities, solo hits by each Beatle, and Best Picture nominees that lost.</p>
+  <div class="tbl"><table>
+    <tr><th>Item</th><th>Where it is</th></tr>
+    <tr><td>Game 7 files (7 boards)</td><td><code>Desktop\Wipeout Game Files\Game7</code></td></tr>
+    <tr><td>Host sheet</td><td><code>Desktop\Wipeout-style Game 7 Host Sheet.pdf</code></td></tr>
+    <tr><td>Copy sheet for Google Docs</td><td><code>Desktop\Wipeout-style Game 7 Questions - Copy for Google Docs.txt</code></td></tr>
+    <tr><td>Programming guide</td><td><code>~/.claude/skills/gameshows-wipeout/references/builder-guide.md</code></td></tr>
+    <tr><td>Show research</td><td><code>~/.claude/skills/gameshows-wipeout/references/show-bible.md</code></td></tr>
+  </table></div>
+  <div class="tbl"><table>
+    <tr><th>Board</th><th>File</th><th>Topic</th></tr><tr><td>Round 1</td><td><code>Round1.txt</code></td><td>CURRENT NFL TEAM NICKNAMES</td></tr><tr><td>Round 1 tie-breaker</td><td><code>Round2-T.txt</code></td><td>COUNTRIES IN AFRICA</td></tr><tr><td>Challenge Round, board 1</td><td><code>Round2-1.txt</code></td><td>SONGS RECORDED BY THE BEATLES</td></tr><tr><td>Challenge Round, board 2</td><td><code>Round2-2.txt</code></td><td>THE ORIGINAL 13 COLONIES</td></tr><tr><td>Challenge Round, board 3</td><td><code>Round2-3.txt</code></td><td>PIXAR ANIMATED FILMS</td></tr><tr><td>Bonus Round demo</td><td><code>Bonus-Demo.txt</code></td><td>PLANETS IN OUR SOLAR SYSTEM</td></tr><tr><td>Bonus Round</td><td><code>Bonus.txt</code></td><td>BEST PICTURE OSCAR WINNERS</td></tr>
+  </table></div>
+</section>
+
+<section>
+  <h2>Install Game 7</h2>
+  <ol>
+    <li>Copy the <code>Game7</code> folder from <code>Desktop\Wipeout Game Files</code> into the kit's <code>WIPEOUT-2025\Games</code> folder, next to Game0 to Game6. It holds the seven <code>.txt</code> files.</li>
+    <li>Open Wipeout-Game-1920 and Wipeout-CPanel. Move the game screen to the second display and press Ctrl-F.</li>
+    <li>Type the player names and <code>7</code> in the Game Pack box, then click Set Info and Round 1.</li>
+    <li>Before going live, load every board once: Load Board, Load Tie-Break, Load Board 1 to 3, Load Demo Board, and Load Bonus Board.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>Testing</h2>
+  <div class="tbl"><table>
+    <tr><th>Check</th><th>Result</th><th>Detail</th></tr>
+    <tr><td>Rebuild Game 0</td><td class="ok">Pass</td><td>Five Game 0 files rebuilt byte for byte. The other two differ only by layout quirks in Game 0 itself, and all seven load the same.</td></tr>
+    <tr><td>Panel read</td><td class="ok">Pass</td><td>A copy of the panel's loader, written from its code, read all seven Game 7 files and returned every topic, answer, and mark unchanged. This is a simulation, not the panel itself.</td></tr>
+    <tr><td>Game 7 against the standard</td><td class="ok">Pass</td><td>0 errors. Every board has the right counts (10 right, 5 Wipeouts, and 1 Hot Spot in Round 1; 8 and 4 on Challenge boards; 6 and 6 on Bonus boards). No answer line is over 15 characters, and no topic is over 52. 0 warnings.</td></tr>
+    <tr><td>Repeat check</td><td class="ok">Pass</td><td>No Game 7 topic matches a Game 0 or Game 6 topic. See the table below.</td></tr>
+    <tr><td>Read back from disk</td><td class="ok">Pass</td><td>All seven delivered files were read back and matched the plan byte for byte.</td></tr>
+    <tr><td>Fact-check</td><td class="ok">Pass</td><td>All 88 answers, right and Wipeout, were checked against the pages listed under each board. Some long pages (the NFL team table, the list of African countries, the Beatles song list, and the Thirteen Colonies) were read partly from an extracted summary rather than word for word. Every claim on the boards was confirmed. Colonial founding years other than Georgia's 1732 were left off because they came only from a summary.</td></tr>
+    <tr><td>Other packs</td><td class="todo">Not checked</td><td>Games 1 to 5 stayed closed (Game 0 rule), so a topic here could repeat one of them. Game 6 was checked, from its build file.</td></tr>
+    <tr><td>The real Builder</td><td class="todo">Not run</td><td>Game 7 wasn't typed into Wipeout-Builder.exe. Its format comes from the Builder's code and the Game 0 rebuild.</td></tr>
+    <tr><td>Live game, Game 6</td><td class="ok">Pass</td><td>Aubrey reports Game 6, built with the same tool and format, loaded and played fine on screen.</td></tr>
+    <tr><td>Live game, Game 7</td><td class="todo">Not run</td><td>Game 7 hasn't been loaded in the panel yet. Its longest lines (MASSACHUSETTS, SAVING PRIVATE RYAN split over two lines) are within the Game 0 limits.</td></tr>
+  </table></div>
+</section>
+
+<section>
+  <h2>Repeat check</h2>
+  <p>The checker compares every topic with Game 0 and with past builds. Games 1 to 5 stayed closed.</p>
+  <div class="tbl"><table>
+    <tr><th>Board</th><th>Game 0</th><th>Game 6</th><th>Game 7</th></tr>
+    <tr><td>Round 1</td><td>Guinness fastest-mile records</td><td>States that share a border with Canada</td><td>Current NFL team nicknames</td></tr>
+    <tr><td>Tie-breaker</td><td>International Doritos flavors</td><td>Cities that have hosted the Summer Olympics</td><td>Countries in Africa</td></tr>
+    <tr><td>Challenge 1</td><td>Natural fabrics</td><td>Sitcoms set in New York City</td><td>Songs recorded by the Beatles</td></tr>
+    <tr><td>Challenge 2</td><td>Bart Simpson's prank calls</td><td>Presidents who served as vice president first</td><td>The original 13 colonies</td></tr>
+    <tr><td>Challenge 3</td><td>Hosted the Oscars multiple times</td><td>Players whose numbers the Yankees retired</td><td>Pixar animated films</td></tr>
+    <tr><td>Bonus demo</td><td>Year of the ___</td><td>The Seven Dwarfs</td><td>Planets in our solar system</td></tr>
+    <tr><td>Bonus</td><td>California draw lotteries</td><td>Elements with one-letter symbols</td><td>Best Picture Oscar winners</td></tr>
+  </table></div>
+</section>
+
+<section>
+  <h2>How the show works</h2>
+  <p>Wipeout ran in syndication from September 12, 1988, to June 9, 1989, for 195 episodes. Peter Tomarken of Press Your Luck hosted, Bob Fraser created it, and Dames-Fraser produced it with Paramount. Reruns aired on USA Network from 1989 to 1991.</p>
+  <div class="tbl"><table>
+    <tr><th>Stage</th><th>How it plays</th></tr>
+    <tr><td>Round 1</td><td>Three players face 16 answers: 11 right and 5 Wipeouts. They pick in turn. Each right answer pays $25 more than the last one found, and a player can keep going or pass. One right answer hides the Hot Spot prize. The top two advance.</td></tr>
+    <tr><td>Challenge Round</td><td>A best-two-of-three bidding duel on boards of 8 right and 4 Wipeouts, borrowed from Name That Tune. A Wipeout lets the opponent steal the board with one right answer.</td></tr>
+    <tr><td>Bonus Round</td><td>Twelve answers, 6 right. The player has 60 seconds to touch six monitors and hit the button, which reveals how many are right but not which ones. Six of six wins a car.</td></tr>
+  </table></div>
+  <h3>Show and kit</h3>
+  <p>The kit's rules govern Aubrey's games.</p>
+  <div class="tbl"><table>
+    <tr><th>Item</th><th>1988-89 show</th><th>Aubrey's kit</th></tr>
+    <tr><td>Wipeout penalty</td><td>Lose that turn's money (Wikipedia; two fan sites say all money)</td><td>Score set to $0</td></tr>
+    <tr><td>Lost Hot Spot</td><td>Another answer becomes the Hot Spot</td><td>The next right answer found wins it</td></tr>
+    <tr><td>Tie for 2nd</td><td>Coin toss picks who starts</td><td>The next player in line starts</td></tr>
+    <tr><td>Bonus without a touch screen</td><td>Not applicable</td><td>Untimed play, up to 5 lock-ins</td></tr>
+  </table></div>
+</section>
+
+<section>
+  <h2>Game 7</h2>
+  <p>Each board is drawn the way the kit's game screen lays out the monitors, with the key showing. Players see only the green screens. The Challenge boards appear in file order. On the game screen, those 12 monitors frame the bid display.</p>
+  <article class="board-block">
+    <div class="bhead">
+      <h3>Round 1 <span class="tag">Round1.txt</span></h3>
+      <p class="lead">11 right (one is the Hot Spot) and 5 Wipeouts. Right answers pay $25, $50, $75, and on up to $275.</p>
+    </div>
+    <div class="set">
+      <div class="topic">CURRENT NFL TEAM NICKNAMES</div>
+      <div class="grid c4"><div class="mon r"><span class="n">1</span><span class="t">PACKERS</span><span class="k">Right</span></div><div class="mon r"><span class="n">2</span><span class="t">RAVENS</span><span class="k">Right</span></div><div class="mon w"><span class="n">3</span><span class="t">BULLS</span><span class="k">Wipeout</span></div><div class="mon r"><span class="n">4</span><span class="t">CHIEFS</span><span class="k">Right</span></div><div class="mon r"><span class="n">5</span><span class="t">LIONS</span><span class="k">Right</span></div><div class="mon h"><span class="n">6</span><span class="t">GIANTS</span><span class="k">Hot Spot</span></div><div class="mon w"><span class="n">7</span><span class="t">ORIOLES</span><span class="k">Wipeout</span></div><div class="mon r"><span class="n">8</span><span class="t">STEELERS</span><span class="k">Right</span></div><div class="mon w"><span class="n">9</span><span class="t">TIGERS</span><span class="k">Wipeout</span></div><div class="mon r"><span class="n">10</span><span class="t">BEARS</span><span class="k">Right</span></div><div class="mon r"><span class="n">11</span><span class="t">SAINTS</span><span class="k">Right</span></div><div class="mon r"><span class="n">12</span><span class="t">BRONCOS</span><span class="k">Right</span></div><div class="mon w"><span class="n">13</span><span class="t">OILERS</span><span class="k">Wipeout</span></div><div class="mon r"><span class="n">14</span><span class="t">FALCONS</span><span class="k">Right</span></div><div class="mon r"><span class="n">15</span><span class="t">TITANS</span><span class="k">Right</span></div><div class="mon w"><span class="n">16</span><span class="t">HAWKS</span><span class="k">Wipeout</span></div></div>
+    </div>
+    <p class="say">Host says: &ldquo;Which of these are nicknames of current NFL teams?&rdquo;</p><p class="note">Host note: Every Wipeout is another pro team from an NFL city: Bulls and Bears, Orioles and Ravens, Tigers and Lions, Hawks and Falcons, and the old Houston Oilers, now the Titans.</p>
+    <div class="tbl"><table>
+      <tr><th>#</th><th>Answer</th><th>Result</th><th>Why</th></tr><tr><td class="num">1</td><td class="ans">PACKERS</td><td><span class="pill r">Right</span></td><td>Green Bay Packers, NFC North.</td></tr><tr><td class="num">2</td><td class="ans">RAVENS</td><td><span class="pill r">Right</span></td><td>Baltimore Ravens, AFC North.</td></tr><tr><td class="num">3</td><td class="ans">BULLS</td><td><span class="pill w">Wipeout</span></td><td>The Chicago Bulls play in the NBA. Chicago's NFL team is the Bears.</td></tr><tr><td class="num">4</td><td class="ans">CHIEFS</td><td><span class="pill r">Right</span></td><td>Kansas City Chiefs, AFC West.</td></tr><tr><td class="num">5</td><td class="ans">LIONS</td><td><span class="pill r">Right</span></td><td>Detroit Lions, NFC North.</td></tr><tr><td class="num">6</td><td class="ans">GIANTS</td><td><span class="pill h">Hot Spot</span></td><td>New York Giants, NFC East. They play in East Rutherford, N.J.</td></tr><tr><td class="num">7</td><td class="ans">ORIOLES</td><td><span class="pill w">Wipeout</span></td><td>The Baltimore Orioles play in MLB. Baltimore's NFL team is the Ravens.</td></tr><tr><td class="num">8</td><td class="ans">STEELERS</td><td><span class="pill r">Right</span></td><td>Pittsburgh Steelers, AFC North.</td></tr><tr><td class="num">9</td><td class="ans">TIGERS</td><td><span class="pill w">Wipeout</span></td><td>The Detroit Tigers play in MLB. Detroit's NFL team is the Lions.</td></tr><tr><td class="num">10</td><td class="ans">BEARS</td><td><span class="pill r">Right</span></td><td>Chicago Bears, NFC North.</td></tr><tr><td class="num">11</td><td class="ans">SAINTS</td><td><span class="pill r">Right</span></td><td>New Orleans Saints, NFC South.</td></tr><tr><td class="num">12</td><td class="ans">BRONCOS</td><td><span class="pill r">Right</span></td><td>Denver Broncos, AFC West.</td></tr><tr><td class="num">13</td><td class="ans">OILERS</td><td><span class="pill w">Wipeout</span></td><td>The Houston Oilers moved to Tennessee in 1997 and became the Titans for the 1999 season. Today's Oilers are the NHL's Edmonton Oilers.</td></tr><tr><td class="num">14</td><td class="ans">FALCONS</td><td><span class="pill r">Right</span></td><td>Atlanta Falcons, NFC South.</td></tr><tr><td class="num">15</td><td class="ans">TITANS</td><td><span class="pill r">Right</span></td><td>Tennessee Titans, AFC South. The franchise was the Houston Oilers until its 1997 move.</td></tr><tr><td class="num">16</td><td class="ans">HAWKS</td><td><span class="pill w">Wipeout</span></td><td>The Atlanta Hawks play in the NBA. Atlanta's NFL team is the Falcons.</td></tr>
+    </table></div>
+    <p class="src">Sources: <a href="https://en.wikipedia.org/wiki/National_Football_League">National Football League</a>, <a href="https://en.wikipedia.org/wiki/Chicago_Bulls">Chicago Bulls</a>, <a href="https://en.wikipedia.org/wiki/Baltimore_Orioles">Baltimore Orioles</a>, <a href="https://en.wikipedia.org/wiki/Detroit_Tigers">Detroit Tigers</a>, <a href="https://en.wikipedia.org/wiki/Tennessee_Titans">Tennessee Titans</a>, <a href="https://en.wikipedia.org/wiki/Edmonton_Oilers">Edmonton Oilers</a>, <a href="https://en.wikipedia.org/wiki/Atlanta_Hawks">Atlanta Hawks</a></p>
+  </article>
+  <article class="board-block">
+    <div class="bhead">
+      <h3>Round 1 tie-breaker <span class="tag">Round2-T.txt</span></h3>
+      <p class="lead">Only for a tie for 2nd. Tied players alternate. A Wipeout loses, and the 8th right answer wins.</p>
+    </div>
+    <div class="set">
+      <div class="topic">COUNTRIES IN AFRICA</div>
+      <div class="grid c4"><div class="mon r"><span class="n">1</span><span class="t">GHANA</span><span class="k">Right</span></div><div class="mon w"><span class="n">2</span><span class="t">GUYANA</span><span class="k">Wipeout</span></div><div class="mon r"><span class="n">3</span><span class="t">MADAGASCAR</span><span class="k">Right</span></div><div class="mon r"><span class="n">4</span><span class="t">KENYA</span><span class="k">Right</span></div><div class="mon r"><span class="n">5</span><span class="t">MOROCCO</span><span class="k">Right</span></div><div class="mon w"><span class="n">6</span><span class="t">OMAN</span><span class="k">Wipeout</span></div><div class="mon w"><span class="n">7</span><span class="t">PAPUA NEW<br>GUINEA</span><span class="k">Wipeout</span></div><div class="mon r"><span class="n">8</span><span class="t">SENEGAL</span><span class="k">Right</span></div><div class="mon r"><span class="n">9</span><span class="t">ETHIOPIA</span><span class="k">Right</span></div><div class="mon r"><span class="n">10</span><span class="t">GUINEA</span><span class="k">Right</span></div><div class="mon w"><span class="n">11</span><span class="t">YEMEN</span><span class="k">Wipeout</span></div><div class="mon r"><span class="n">12</span><span class="t">BOTSWANA</span><span class="k">Right</span></div></div>
+    </div>
+    <p class="say">Host says: &ldquo;Which of these countries are in Africa?&rdquo;</p>
+    <div class="tbl"><table>
+      <tr><th>#</th><th>Answer</th><th>Result</th><th>Why</th></tr><tr><td class="num">1</td><td class="ans">GHANA</td><td><span class="pill r">Right</span></td><td>West African country; capital Accra.</td></tr><tr><td class="num">2</td><td class="ans">GUYANA</td><td><span class="pill w">Wipeout</span></td><td>Guyana is in South America; capital Georgetown. Ghana and Guinea are the African ones.</td></tr><tr><td class="num">3</td><td class="ans">MADAGASCAR</td><td><span class="pill r">Right</span></td><td>Island country off Africa's southeast coast; capital Antananarivo.</td></tr><tr><td class="num">4</td><td class="ans">KENYA</td><td><span class="pill r">Right</span></td><td>East African country; capital Nairobi.</td></tr><tr><td class="num">5</td><td class="ans">MOROCCO</td><td><span class="pill r">Right</span></td><td>North African country; capital Rabat.</td></tr><tr><td class="num">6</td><td class="ans">OMAN</td><td><span class="pill w">Wipeout</span></td><td>Oman is in West Asia, on the Arabian Peninsula; capital Muscat.</td></tr><tr><td class="num">7</td><td class="ans">PAPUA NEW GUINEA</td><td><span class="pill w">Wipeout</span></td><td>Papua New Guinea is in Oceania, in Melanesia; capital Port Moresby.</td></tr><tr><td class="num">8</td><td class="ans">SENEGAL</td><td><span class="pill r">Right</span></td><td>West African country; capital Dakar.</td></tr><tr><td class="num">9</td><td class="ans">ETHIOPIA</td><td><span class="pill r">Right</span></td><td>East African country in the Horn of Africa; capital Addis Ababa.</td></tr><tr><td class="num">10</td><td class="ans">GUINEA</td><td><span class="pill r">Right</span></td><td>West African country; capital Conakry.</td></tr><tr><td class="num">11</td><td class="ans">YEMEN</td><td><span class="pill w">Wipeout</span></td><td>Yemen is in West Asia, on the Arabian Peninsula; capital Sanaa.</td></tr><tr><td class="num">12</td><td class="ans">BOTSWANA</td><td><span class="pill r">Right</span></td><td>Southern African country; capital Gaborone.</td></tr>
+    </table></div>
+    <p class="src">Sources: <a href="https://en.wikipedia.org/wiki/List_of_sovereign_states_and_dependent_territories_in_Africa">List of sovereign states and dependent territories in Africa</a>, <a href="https://en.wikipedia.org/wiki/Guyana">Guyana</a>, <a href="https://en.wikipedia.org/wiki/Oman">Oman</a>, <a href="https://en.wikipedia.org/wiki/Papua_New_Guinea">Papua New Guinea</a>, <a href="https://en.wikipedia.org/wiki/Yemen">Yemen</a></p>
+  </article>
+  <article class="board-block">
+    <div class="bhead">
+      <h3>Challenge Round, board 1 <span class="tag">Round2-1.txt</span></h3>
+      <p class="lead">8 right, 4 Wipeouts. The Round 1 leader opens the bidding.</p>
+    </div>
+    <div class="set">
+      <div class="topic">SONGS RECORDED BY THE BEATLES</div>
+      <div class="grid c4"><div class="mon r"><span class="n">1</span><span class="t">PENNY LANE</span><span class="k">Right</span></div><div class="mon w"><span class="n">2</span><span class="t">IMAGINE</span><span class="k">Wipeout</span></div><div class="mon r"><span class="n">3</span><span class="t">HEY JUDE</span><span class="k">Right</span></div><div class="mon r"><span class="n">4</span><span class="t">OCTOPUS'S<br>GARDEN</span><span class="k">Right</span></div><div class="mon r"><span class="n">5</span><span class="t">COME<br>TOGETHER</span><span class="k">Right</span></div><div class="mon w"><span class="n">6</span><span class="t">LIVE AND<br>LET DIE</span><span class="k">Wipeout</span></div><div class="mon r"><span class="n">7</span><span class="t">YESTERDAY</span><span class="k">Right</span></div><div class="mon w"><span class="n">8</span><span class="t">MY SWEET<br>LORD</span><span class="k">Wipeout</span></div><div class="mon r"><span class="n">9</span><span class="t">ELEANOR<br>RIGBY</span><span class="k">Right</span></div><div class="mon r"><span class="n">10</span><span class="t">HERE COMES<br>THE SUN</span><span class="k">Right</span></div><div class="mon r"><span class="n">11</span><span class="t">LET IT BE</span><span class="k">Right</span></div><div class="mon w"><span class="n">12</span><span class="t">PHOTOGRAPH</span><span class="k">Wipeout</span></div></div>
+    </div>
+    <p class="say">Host says: &ldquo;Which of these songs were recorded by the Beatles, as a band?&rdquo;</p><p class="note">Host note: Each Wipeout is a solo hit by one Beatle: Lennon, Harrison, McCartney (with Wings), and Starr.</p>
+    <div class="tbl"><table>
+      <tr><th>#</th><th>Answer</th><th>Result</th><th>Why</th></tr><tr><td class="num">1</td><td class="ans">PENNY LANE</td><td><span class="pill r">Right</span></td><td>Beatles, 1967: a double A-side single with Strawberry Fields Forever, also on Magical Mystery Tour.</td></tr><tr><td class="num">2</td><td class="ans">IMAGINE</td><td><span class="pill w">Wipeout</span></td><td>John Lennon solo, 1971, the title track of his album Imagine.</td></tr><tr><td class="num">3</td><td class="ans">HEY JUDE</td><td><span class="pill r">Right</span></td><td>Beatles single, 1968.</td></tr><tr><td class="num">4</td><td class="ans">OCTOPUS'S GARDEN</td><td><span class="pill r">Right</span></td><td>Beatles, Abbey Road (1969). Written and sung by Ringo Starr.</td></tr><tr><td class="num">5</td><td class="ans">COME TOGETHER</td><td><span class="pill r">Right</span></td><td>Beatles, Abbey Road (1969).</td></tr><tr><td class="num">6</td><td class="ans">LIVE AND LET DIE</td><td><span class="pill w">Wipeout</span></td><td>Paul McCartney and Wings, 1973, from the James Bond film's soundtrack.</td></tr><tr><td class="num">7</td><td class="ans">YESTERDAY</td><td><span class="pill r">Right</span></td><td>Beatles, Help! (1965).</td></tr><tr><td class="num">8</td><td class="ans">MY SWEET LORD</td><td><span class="pill w">Wipeout</span></td><td>George Harrison solo, 1970, from All Things Must Pass.</td></tr><tr><td class="num">9</td><td class="ans">ELEANOR RIGBY</td><td><span class="pill r">Right</span></td><td>Beatles, Revolver (1966).</td></tr><tr><td class="num">10</td><td class="ans">HERE COMES THE SUN</td><td><span class="pill r">Right</span></td><td>Beatles, Abbey Road (1969). Written and sung by George Harrison.</td></tr><tr><td class="num">11</td><td class="ans">LET IT BE</td><td><span class="pill r">Right</span></td><td>Beatles, 1970: a single and the title track of the album Let It Be.</td></tr><tr><td class="num">12</td><td class="ans">PHOTOGRAPH</td><td><span class="pill w">Wipeout</span></td><td>Ringo Starr solo, 1973, co-written with George Harrison.</td></tr>
+    </table></div>
+    <p class="src">Sources: <a href="https://en.wikipedia.org/wiki/List_of_songs_recorded_by_the_Beatles">List of songs recorded by the Beatles</a>, <a href="https://en.wikipedia.org/wiki/Imagine_(John_Lennon_song)">Imagine (John Lennon song)</a>, <a href="https://en.wikipedia.org/wiki/Live_and_Let_Die_(song)">Live and Let Die (song)</a>, <a href="https://en.wikipedia.org/wiki/My_Sweet_Lord">My Sweet Lord</a>, <a href="https://en.wikipedia.org/wiki/Photograph_(Ringo_Starr_song)">Photograph (Ringo Starr song)</a></p>
+  </article>
+  <article class="board-block">
+    <div class="bhead">
+      <h3>Challenge Round, board 2 <span class="tag">Round2-2.txt</span></h3>
+      <p class="lead">8 right, 4 Wipeouts. The other player opens the bidding.</p>
+    </div>
+    <div class="set">
+      <div class="topic">THE ORIGINAL 13 COLONIES</div>
+      <div class="grid c4"><div class="mon r"><span class="n">1</span><span class="t">RHODE<br>ISLAND</span><span class="k">Right</span></div><div class="mon w"><span class="n">2</span><span class="t">VERMONT</span><span class="k">Wipeout</span></div><div class="mon r"><span class="n">3</span><span class="t">GEORGIA</span><span class="k">Right</span></div><div class="mon r"><span class="n">4</span><span class="t">DELAWARE</span><span class="k">Right</span></div><div class="mon r"><span class="n">5</span><span class="t">MASSACHUSETTS</span><span class="k">Right</span></div><div class="mon r"><span class="n">6</span><span class="t">NORTH<br>CAROLINA</span><span class="k">Right</span></div><div class="mon w"><span class="n">7</span><span class="t">KENTUCKY</span><span class="k">Wipeout</span></div><div class="mon r"><span class="n">8</span><span class="t">CONNECTICUT</span><span class="k">Right</span></div><div class="mon w"><span class="n">9</span><span class="t">MAINE</span><span class="k">Wipeout</span></div><div class="mon r"><span class="n">10</span><span class="t">MARYLAND</span><span class="k">Right</span></div><div class="mon w"><span class="n">11</span><span class="t">FLORIDA</span><span class="k">Wipeout</span></div><div class="mon r"><span class="n">12</span><span class="t">NEW<br>HAMPSHIRE</span><span class="k">Right</span></div></div>
+    </div>
+    <p class="say">Host says: &ldquo;Which of these were among the original Thirteen Colonies?&rdquo;</p>
+    <div class="tbl"><table>
+      <tr><th>#</th><th>Answer</th><th>Result</th><th>Why</th></tr><tr><td class="num">1</td><td class="ans">RHODE ISLAND</td><td><span class="pill r">Right</span></td><td>Colony of Rhode Island and Providence Plantations, in New England.</td></tr><tr><td class="num">2</td><td class="ans">VERMONT</td><td><span class="pill w">Wipeout</span></td><td>An independent republic from 1777 to 1791, then the 14th state.</td></tr><tr><td class="num">3</td><td class="ans">GEORGIA</td><td><span class="pill r">Right</span></td><td>Province of Georgia, founded in 1732, the last of the thirteen.</td></tr><tr><td class="num">4</td><td class="ans">DELAWARE</td><td><span class="pill r">Right</span></td><td>Delaware Colony, one of the Middle Colonies.</td></tr><tr><td class="num">5</td><td class="ans">MASSACHUSETTS</td><td><span class="pill r">Right</span></td><td>Province of Massachusetts Bay, in New England.</td></tr><tr><td class="num">6</td><td class="ans">NORTH CAROLINA</td><td><span class="pill r">Right</span></td><td>Province of North Carolina, one of the Southern Colonies.</td></tr><tr><td class="num">7</td><td class="ans">KENTUCKY</td><td><span class="pill w">Wipeout</span></td><td>Part of Virginia (the District of Kentucky) until it became the 15th state on June 1, 1792.</td></tr><tr><td class="num">8</td><td class="ans">CONNECTICUT</td><td><span class="pill r">Right</span></td><td>Connecticut Colony, in New England.</td></tr><tr><td class="num">9</td><td class="ans">MAINE</td><td><span class="pill w">Wipeout</span></td><td>Part of Massachusetts (the District of Maine) until it became the 23rd state in 1820.</td></tr><tr><td class="num">10</td><td class="ans">MARYLAND</td><td><span class="pill r">Right</span></td><td>Province of Maryland, one of the thirteen.</td></tr><tr><td class="num">11</td><td class="ans">FLORIDA</td><td><span class="pill w">Wipeout</span></td><td>East and West Florida were British colonies from 1763 to 1783, but they stayed loyal to Britain during the Revolution.</td></tr><tr><td class="num">12</td><td class="ans">NEW HAMPSHIRE</td><td><span class="pill r">Right</span></td><td>Province of New Hampshire, in New England.</td></tr>
+    </table></div>
+    <p class="src">Sources: <a href="https://en.wikipedia.org/wiki/Thirteen_Colonies">Thirteen Colonies</a>, <a href="https://en.wikipedia.org/wiki/Vermont_Republic">Vermont Republic</a>, <a href="https://en.wikipedia.org/wiki/Kentucky">Kentucky</a>, <a href="https://en.wikipedia.org/wiki/District_of_Maine">District of Maine</a>, <a href="https://en.wikipedia.org/wiki/East_Florida">East Florida</a>, <a href="https://en.wikipedia.org/wiki/West_Florida">West Florida</a></p>
+  </article>
+  <article class="board-block">
+    <div class="bhead">
+      <h3>Challenge Round, board 3 <span class="tag">Round2-3.txt</span></h3>
+      <p class="lead">Played only if the boards split 1-1. The Round 1 leader opens.</p>
+    </div>
+    <div class="set">
+      <div class="topic">PIXAR ANIMATED FILMS</div>
+      <div class="grid c4"><div class="mon r"><span class="n">1</span><span class="t">BRAVE</span><span class="k">Right</span></div><div class="mon r"><span class="n">2</span><span class="t">TOY STORY</span><span class="k">Right</span></div><div class="mon w"><span class="n">3</span><span class="t">ANTZ</span><span class="k">Wipeout</span></div><div class="mon r"><span class="n">4</span><span class="t">RATATOUILLE</span><span class="k">Right</span></div><div class="mon w"><span class="n">5</span><span class="t">FROZEN</span><span class="k">Wipeout</span></div><div class="mon r"><span class="n">6</span><span class="t">MONSTERS,<br>INC.</span><span class="k">Right</span></div><div class="mon r"><span class="n">7</span><span class="t">COCO</span><span class="k">Right</span></div><div class="mon r"><span class="n">8</span><span class="t">A BUG'S LIFE</span><span class="k">Right</span></div><div class="mon r"><span class="n">9</span><span class="t">WALL-E</span><span class="k">Right</span></div><div class="mon w"><span class="n">10</span><span class="t">MONSTERS VS.<br>ALIENS</span><span class="k">Wipeout</span></div><div class="mon r"><span class="n">11</span><span class="t">FINDING<br>NEMO</span><span class="k">Right</span></div><div class="mon w"><span class="n">12</span><span class="t">BIG HERO 6</span><span class="k">Wipeout</span></div></div>
+    </div>
+    <p class="say">Host says: &ldquo;Which of these animated films were made by Pixar?&rdquo;</p><p class="note">Host note: Antz raced A Bug's Life into theaters in 1998, and Monsters vs. Aliens sits beside Monsters, Inc.</p>
+    <div class="tbl"><table>
+      <tr><th>#</th><th>Answer</th><th>Result</th><th>Why</th></tr><tr><td class="num">1</td><td class="ans">BRAVE</td><td><span class="pill r">Right</span></td><td>Pixar, 2012.</td></tr><tr><td class="num">2</td><td class="ans">TOY STORY</td><td><span class="pill r">Right</span></td><td>Pixar, 1995, its first feature.</td></tr><tr><td class="num">3</td><td class="ans">ANTZ</td><td><span class="pill w">Wipeout</span></td><td>DreamWorks, 1998. It beat Pixar's A Bug's Life into theaters by about two months.</td></tr><tr><td class="num">4</td><td class="ans">RATATOUILLE</td><td><span class="pill r">Right</span></td><td>Pixar, 2007.</td></tr><tr><td class="num">5</td><td class="ans">FROZEN</td><td><span class="pill w">Wipeout</span></td><td>Walt Disney Animation Studios, 2013, not Pixar.</td></tr><tr><td class="num">6</td><td class="ans">MONSTERS, INC.</td><td><span class="pill r">Right</span></td><td>Pixar, 2001.</td></tr><tr><td class="num">7</td><td class="ans">COCO</td><td><span class="pill r">Right</span></td><td>Pixar, 2017.</td></tr><tr><td class="num">8</td><td class="ans">A BUG'S LIFE</td><td><span class="pill r">Right</span></td><td>Pixar, 1998.</td></tr><tr><td class="num">9</td><td class="ans">WALL-E</td><td><span class="pill r">Right</span></td><td>Pixar, 2008.</td></tr><tr><td class="num">10</td><td class="ans">MONSTERS VS. ALIENS</td><td><span class="pill w">Wipeout</span></td><td>DreamWorks Animation, 2009.</td></tr><tr><td class="num">11</td><td class="ans">FINDING NEMO</td><td><span class="pill r">Right</span></td><td>Pixar, 2003.</td></tr><tr><td class="num">12</td><td class="ans">BIG HERO 6</td><td><span class="pill w">Wipeout</span></td><td>Walt Disney Animation Studios, 2014, not Pixar.</td></tr>
+    </table></div>
+    <p class="src">Sources: <a href="https://en.wikipedia.org/wiki/List_of_Pixar_films">List of Pixar films</a>, <a href="https://en.wikipedia.org/wiki/Antz">Antz</a>, <a href="https://en.wikipedia.org/wiki/Frozen_(2013_film)">Frozen (2013 film)</a>, <a href="https://en.wikipedia.org/wiki/Monsters_vs._Aliens">Monsters vs. Aliens</a>, <a href="https://en.wikipedia.org/wiki/Big_Hero_6_(film)">Big Hero 6 (film)</a></p>
+  </article>
+  <article class="board-block">
+    <div class="bhead">
+      <h3>Bonus Round demo <span class="tag">Bonus-Demo.txt</span></h3>
+      <p class="lead">The host demos the round before the real board. 6 right, 6 wrong.</p>
+    </div>
+    <div class="set">
+      <div class="topic">PLANETS IN OUR SOLAR SYSTEM</div>
+      <div class="grid c4"><div class="mon r"><span class="n">1</span><span class="t">MERCURY</span><span class="k">Right</span></div><div class="mon w"><span class="n">2</span><span class="t">PLUTO</span><span class="k">Wipeout</span></div><div class="mon r"><span class="n">3</span><span class="t">VENUS</span><span class="k">Right</span></div><div class="mon w"><span class="n">4</span><span class="t">THE MOON</span><span class="k">Wipeout</span></div><div class="mon r"><span class="n">5</span><span class="t">MARS</span><span class="k">Right</span></div><div class="mon w"><span class="n">6</span><span class="t">CERES</span><span class="k">Wipeout</span></div><div class="mon r"><span class="n">7</span><span class="t">JUPITER</span><span class="k">Right</span></div><div class="mon w"><span class="n">8</span><span class="t">TITAN</span><span class="k">Wipeout</span></div><div class="mon r"><span class="n">9</span><span class="t">SATURN</span><span class="k">Right</span></div><div class="mon w"><span class="n">10</span><span class="t">HALLEY'S<br>COMET</span><span class="k">Wipeout</span></div><div class="mon r"><span class="n">11</span><span class="t">NEPTUNE</span><span class="k">Right</span></div><div class="mon w"><span class="n">12</span><span class="t">THE SUN</span><span class="k">Wipeout</span></div></div>
+    </div>
+    <p class="say">Host says: &ldquo;Watch me find six of the eight planets in our solar system.&rdquo;</p>
+    <div class="tbl"><table>
+      <tr><th>#</th><th>Answer</th><th>Result</th><th>Why</th></tr><tr><td class="num">1</td><td class="ans">MERCURY</td><td><span class="pill r">Right</span></td><td>Planet, the closest to the Sun.</td></tr><tr><td class="num">2</td><td class="ans">PLUTO</td><td><span class="pill w">Wipeout</span></td><td>Reclassified as a dwarf planet by the IAU in 2006.</td></tr><tr><td class="num">3</td><td class="ans">VENUS</td><td><span class="pill r">Right</span></td><td>Planet, second from the Sun.</td></tr><tr><td class="num">4</td><td class="ans">THE MOON</td><td><span class="pill w">Wipeout</span></td><td>Earth's moon, not a planet.</td></tr><tr><td class="num">5</td><td class="ans">MARS</td><td><span class="pill r">Right</span></td><td>Planet, fourth from the Sun.</td></tr><tr><td class="num">6</td><td class="ans">CERES</td><td><span class="pill w">Wipeout</span></td><td>A dwarf planet, the largest object in the asteroid belt between Mars and Jupiter.</td></tr><tr><td class="num">7</td><td class="ans">JUPITER</td><td><span class="pill r">Right</span></td><td>Planet, the largest in the solar system.</td></tr><tr><td class="num">8</td><td class="ans">TITAN</td><td><span class="pill w">Wipeout</span></td><td>Saturn's largest moon.</td></tr><tr><td class="num">9</td><td class="ans">SATURN</td><td><span class="pill r">Right</span></td><td>Planet, sixth from the Sun.</td></tr><tr><td class="num">10</td><td class="ans">HALLEY'S COMET</td><td><span class="pill w">Wipeout</span></td><td>A comet that returns about every 76 years; next due in 2061.</td></tr><tr><td class="num">11</td><td class="ans">NEPTUNE</td><td><span class="pill r">Right</span></td><td>Planet, the farthest from the Sun.</td></tr><tr><td class="num">12</td><td class="ans">THE SUN</td><td><span class="pill w">Wipeout</span></td><td>The star at the heart of our solar system.</td></tr>
+    </table></div>
+    <p class="src">Sources: <a href="https://science.nasa.gov/solar-system/planets/">planets</a>, <a href="https://science.nasa.gov/dwarf-planets/pluto/">pluto</a>, <a href="https://science.nasa.gov/dwarf-planets/ceres/">ceres</a>, <a href="https://science.nasa.gov/saturn/moons/titan/">titan</a>, <a href="https://science.nasa.gov/solar-system/comets/1p-halley/">1p-halley</a>, <a href="https://science.nasa.gov/sun/">sun</a></p>
+  </article>
+  <article class="board-block">
+    <div class="bhead">
+      <h3>Bonus Round <span class="tag">Bonus.txt</span></h3>
+      <p class="lead">6 right, 6 wrong. Sixty seconds to light all six right answers for the car.</p>
+    </div>
+    <div class="set">
+      <div class="topic">BEST PICTURE OSCAR WINNERS</div>
+      <div class="grid c4"><div class="mon w"><span class="n">1</span><span class="t">CITIZEN<br>KANE</span><span class="k">Wipeout</span></div><div class="mon r"><span class="n">2</span><span class="t">ROCKY</span><span class="k">Right</span></div><div class="mon w"><span class="n">3</span><span class="t">PULP<br>FICTION</span><span class="k">Wipeout</span></div><div class="mon r"><span class="n">4</span><span class="t">BRAVEHEART</span><span class="k">Right</span></div><div class="mon r"><span class="n">5</span><span class="t">CHICAGO</span><span class="k">Right</span></div><div class="mon w"><span class="n">6</span><span class="t">JAWS</span><span class="k">Wipeout</span></div><div class="mon w"><span class="n">7</span><span class="t">SAVING<br>PRIVATE RYAN</span><span class="k">Wipeout</span></div><div class="mon r"><span class="n">8</span><span class="t">CASABLANCA</span><span class="k">Right</span></div><div class="mon r"><span class="n">9</span><span class="t">GLADIATOR</span><span class="k">Right</span></div><div class="mon w"><span class="n">10</span><span class="t">GOODFELLAS</span><span class="k">Wipeout</span></div><div class="mon w"><span class="n">11</span><span class="t">STAR WARS</span><span class="k">Wipeout</span></div><div class="mon r"><span class="n">12</span><span class="t">FORREST<br>GUMP</span><span class="k">Right</span></div></div>
+    </div>
+    <p class="say">Host says: &ldquo;Find the six films that won the Academy Award for Best Picture.&rdquo;</p><p class="note">Host note: All six Wipeouts were nominated for Best Picture and lost.</p>
+    <div class="tbl"><table>
+      <tr><th>#</th><th>Answer</th><th>Result</th><th>Why</th></tr><tr><td class="num">1</td><td class="ans">CITIZEN KANE</td><td><span class="pill w">Wipeout</span></td><td>Nominated for 1941; How Green Was My Valley won.</td></tr><tr><td class="num">2</td><td class="ans">ROCKY</td><td><span class="pill r">Right</span></td><td>Won Best Picture for 1976 (49th Academy Awards).</td></tr><tr><td class="num">3</td><td class="ans">PULP FICTION</td><td><span class="pill w">Wipeout</span></td><td>Nominated for 1994; Forrest Gump won.</td></tr><tr><td class="num">4</td><td class="ans">BRAVEHEART</td><td><span class="pill r">Right</span></td><td>Won Best Picture for 1995 (68th Academy Awards).</td></tr><tr><td class="num">5</td><td class="ans">CHICAGO</td><td><span class="pill r">Right</span></td><td>Won Best Picture for 2002 (75th Academy Awards).</td></tr><tr><td class="num">6</td><td class="ans">JAWS</td><td><span class="pill w">Wipeout</span></td><td>Nominated for 1975; One Flew Over the Cuckoo's Nest won.</td></tr><tr><td class="num">7</td><td class="ans">SAVING PRIVATE RYAN</td><td><span class="pill w">Wipeout</span></td><td>Nominated for 1998; Shakespeare in Love won.</td></tr><tr><td class="num">8</td><td class="ans">CASABLANCA</td><td><span class="pill r">Right</span></td><td>Won Best Picture at the 16th Academy Awards (the Academy counts it as a 1943 film).</td></tr><tr><td class="num">9</td><td class="ans">GLADIATOR</td><td><span class="pill r">Right</span></td><td>Won Best Picture for 2000 (73rd Academy Awards).</td></tr><tr><td class="num">10</td><td class="ans">GOODFELLAS</td><td><span class="pill w">Wipeout</span></td><td>Nominated for 1990; Dances With Wolves won.</td></tr><tr><td class="num">11</td><td class="ans">STAR WARS</td><td><span class="pill w">Wipeout</span></td><td>Nominated for 1977; Annie Hall won.</td></tr><tr><td class="num">12</td><td class="ans">FORREST GUMP</td><td><span class="pill r">Right</span></td><td>Won Best Picture for 1994 (67th Academy Awards), beating Pulp Fiction.</td></tr>
+    </table></div>
+    <p class="src">Sources: <a href="https://en.wikipedia.org/wiki/Academy_Award_for_Best_Picture">Academy Award for Best Picture</a></p>
+  </article>
+</section>
+
+<section>
+  <h2>House rules and simplifications</h2>
+  <ul>
+    <li><b>The kit's rules govern play.</b> Where the kit differs from the show, the kit wins.</li>
+    <li><b>Game 0 only.</b> Only Game 0 was opened. Games 1 to 5 stayed closed.</li>
+    <li><b>Round 1 says "current."</b> The Houston Oilers were an NFL team until 1997, so the topic bar says current to make the Oilers a fair Wipeout. The board is accurate as of November 2026. A future team rename would need an update.</li>
+    <li><b>Band recordings only.</b> On the Beatles board, solo hits count as Wipeouts even though a Beatle sang them. The host says "as a band" when reading the category.</li>
+    <li><b>Florida is a Wipeout.</b> East and West Florida were British colonies, but they stayed loyal during the Revolution and were not among the Thirteen.</li>
+    <li><b>Oscar years follow the Academy's list.</b> Each year is the film year, with the ceremony number. Casablanca is listed as a 1943 film.</li>
+    <li><b>The demo board alternates.</b> As in Game 0, only the demo board runs right and wrong in turn, and it's kept easy. Every other board is scattered.</li>
+    <li><b>Prizes are up to the host.</b> The sources don't name the Hot Spot or Challenge Round prizes.</li>
+    <li><b>Classroom-safe content.</b> Game 0's prank-call board set the format, not the tone.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Sources</h2>
+  <ul>
+    <li><a href="https://en.wikipedia.org/wiki/Wipeout_(1988_game_show)">Wikipedia: Wipeout (1988 game show)</a>, for rules, dates, and production details</li>
+    <li><a href="https://www.loogslair.com/gameshow/rules/wipeout.html">Loogslair: Wipeout rules</a> and <a href="https://allthetropes.org/wiki/Wipeout_(1988_game_show)">All The Tropes</a>, for play details</li>
+    <li><a href="https://www.thetvdb.com/series/wipeout/allseasons/official">TheTVDB episode guide</a>, for real 1988 categories</li>
+    <li><a href="https://illustriousgameshowpage.com/tomarkentribute.html">The Illustrious Game Show Page: A Tribute to Tomarken</a></li>
+    <li>Aubrey's kit: <code>WIPEOUT Rules.pdf</code>, <code>WIPEOUT - CPanel Operation Guide.pdf</code>, the Builder, panel, and game programs, and Game 0</li>
+    <li>Sources for each answer are listed under its board above</li>
+  </ul>
+  <p class="lead">Fandom, TV Tropes, Game Show Central, and tviv.org couldn't be read. The Brownsville Gamer playlists page came back empty, so Aubrey's own Wipeout episodes weren't reviewed.</p>
+</section>
+
+</div></main>
+
+</body></html>

@@ -1,0 +1,16 @@
+{"pack": 1,
+ "title": "Wheel Puzzle Pack 1",
+ "made": "Nov 9, 2026",
+ "final_spin": true,
+ "puzzles": [
+  {"category": "PHRASE", "answer": "THE BALL IS / IN YOUR COURT",
+   "note": "Common idiom: it's your turn to act or decide."},
+  {"category": "BEFORE & AFTER", "answer": "BROOKLYN / BRIDGE OVER / TROUBLED / WATER",
+   "note": "Brooklyn Bridge + \"Bridge over Troubled Water\" (Simon & Garfunkel, No. 1 on the Hot 100 in 1970). Shared word: BRIDGE."},
+  {"category": "WHAT ARE YOU DOING?", "answer": "BINGE-WATCHING / A NEW SERIES",
+   "note": "The hyphen tile shows from the start. Accept BINGE WATCHING A NEW SERIES as said aloud."},
+  {"category": "FOOD & DRINK", "answer": "EVERYTHING / BAGEL WITH / CREAM CHEESE",
+   "note": "Long on purpose for the Final Spin round: free vowels, one letter per turn."}
+ ],
+ "bonus": {"category": "THING", "answer": "JIGSAW / PUZZLE",
+   "note": "R S T L N E show only S, L, and E. Common picks like C D M A reveal only the A."}}

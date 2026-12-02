@@ -1,0 +1,98 @@
+{
+ "pack": 10,
+ "title": "Scrabble Pack 10",
+ "made": "Nov 16, 2026",
+ "matches": {
+  "A": {
+   "words": [
+    {
+     "word": "SCARECROW",
+     "clue": "This guy is outstanding in his field.",
+     "note": "Classic pun: stands out in a farm field."
+    },
+    {
+     "word": "TAILOR",
+     "clue": "This person keeps customers in stitches without telling a single joke.",
+     "note": "Misdirect toward a comedian. 'Without telling a joke' rules out JESTER."
+    },
+    {
+     "word": "ELEVATOR",
+     "clue": "It has its ups and downs.",
+     "note": "ESCALATOR is 9 letters, so it doesn't fit."
+    },
+    {
+     "word": "MATCHES",
+     "clue": "Kept in a box, they're always ready to strike.",
+     "note": "Misdirect toward a labor strike or bowling. 'Kept in a box' points to MATCHES, not BOWLERS."
+    }
+   ],
+   "speedword": {
+    "word": "TELESCOPE",
+    "clue": "It spends every night looking up to the stars.",
+    "note": "Misdirect toward a fan. ASTRONOMER is 10 letters, so it doesn't fit."
+   }
+  },
+  "B": {
+   "words": [
+    {
+     "word": "CALENDAR",
+     "clue": "Its days are numbered.",
+     "note": "Classic pun."
+    },
+    {
+     "word": "DEBATERS",
+     "clue": "These people argue for fun and try to win over the judges.",
+     "note": "A nod to Coach's world. LAWYERS is 7 letters, so it doesn't fit."
+    },
+    {
+     "word": "ANCHOR",
+     "clue": "It keeps a boat from getting carried away.",
+     "note": "Also a news anchor; the boat makes it the ship's anchor either way."
+    },
+    {
+     "word": "BARBER",
+     "clue": "This person takes a little off the top, then hands you a mirror.",
+     "note": "'Hands you a mirror' rules out TAXMAN (also 6 letters)."
+    }
+   ],
+   "speedword": {
+    "word": "BLANKET",
+    "clue": "It covers for you every night.",
+    "note": "The building letter's position rules out PAJAMAS (same length)."
+   }
+  }
+ },
+ "sprint": {
+  "words": [
+   {
+    "word": "CACTUS",
+    "clue": "A desert plant you should never hug."
+   },
+   {
+    "word": "VOLCANO",
+    "clue": "A mountain that blows its top."
+   },
+   {
+    "word": "DINOSAUR",
+    "clue": "A giant reptile that's been extinct for millions of years.",
+    "note": "Non-bird dinosaurs died out about 66 million years ago (Britannica, 'dinosaur': https://www.britannica.com/animal/dinosaur)."
+   },
+   {
+    "word": "SUNFLOWER",
+    "clue": "A tall yellow bloom named after a star.",
+    "note": "The star is the Sun."
+   }
+  ],
+  "bonus": [
+   {
+    "word": "PIRATE",
+    "clue": "A sailor who's in it for the treasure."
+   },
+   {
+    "word": "GIRAFFE",
+    "clue": "The tallest animal on land.",
+    "note": "Tallest living land animal (Britannica, 'giraffe': https://www.britannica.com/animal/giraffe)."
+   }
+  ]
+ }
+}

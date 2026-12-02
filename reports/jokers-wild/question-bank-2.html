@@ -1,0 +1,780 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Joker's Wild-style Question Bank 2</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Shrikhand&display=swap">
+<style>
+/* Layout: one host-card column. Five category "slides" up top (like the reel slides) jump to five sections of numbered question cards. */
+:root {
+  --bg: #F6F3F8;
+  --surface: #FFFFFF;
+  --ink: #24152F;
+  --muted: #66566F;
+  --line: #E2D9E8;
+  --slide: #2B1838;
+  --slide-ink: #FFE29A;
+  --gold: #C98A00;
+  --gold-ink: #7E5300;
+  --gold-wash: #FFF3D6;
+  --red: #B42A3B;
+  --used: #EDE7F1;
+  --font-display: "Shrikhand", "Cooper Black", Georgia, serif;
+  --font-body: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #140C1A; --surface: #1F1428; --ink: #F3ECF7; --muted: #B3A3BE; --line: #3A2B47;
+    --slide: #0C0711; --slide-ink: #FFD772; --gold: #F2B531; --gold-ink: #F6C65A; --gold-wash: #33270C;
+    --red: #F27D8A; --used: #2A1E34; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #140C1A; --surface: #1F1428; --ink: #F3ECF7; --muted: #B3A3BE; --line: #3A2B47;
+  --slide: #0C0711; --slide-ink: #FFD772; --gold: #F2B531; --gold-ink: #F6C65A; --gold-wash: #33270C;
+  --red: #F27D8A; --used: #2A1E34; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); font-size: 1rem; line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 860px; margin: 0 auto; padding-block: 2rem 3rem; display: grid; gap: 1.75rem; }
+header { display: grid; gap: 0.6rem; }
+.eyebrow { font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+h1 { font-family: var(--font-display); font-weight: 400; font-size: clamp(2.2rem, 6vw, 3.4rem); line-height: 1.05; margin: 0; text-wrap: balance; }
+h1 .accent { color: var(--red); }
+.lede { margin: 0; color: var(--muted); max-width: 62ch; }
+
+.reels { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.slide {
+  flex: 1 1 140px; min-width: 0;
+  display: grid; gap: 0.2rem; align-content: center; justify-items: center; text-align: center;
+  background: var(--slide); color: var(--slide-ink);
+  border: 3px solid var(--gold); border-radius: 10px;
+  padding: 0.85rem 0.6rem; text-decoration: none;
+  box-shadow: inset 0 0 0 2px rgba(0,0,0,0.35);
+}
+.slide:hover, .slide:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+.slide .nm { font-family: var(--font-display); font-size: 1.05rem; line-height: 1.15; }
+.slide .ct { font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.85; font-variant-numeric: tabular-nums; }
+
+.values { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
+.values li { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 0.45rem 0.7rem; font-size: 0.9rem; }
+.values b { color: var(--gold-ink); font-variant-numeric: tabular-nums; }
+
+.toolbar { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+button { font: inherit; cursor: pointer; }
+.btn {
+  border: 2px solid var(--ink); background: var(--surface); color: var(--ink);
+  border-radius: 999px; padding: 0.4rem 1rem; font-weight: 700; font-size: 0.92rem;
+}
+.btn[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.btn.warn { border-color: var(--red); color: var(--red); }
+.btn:focus-visible, .reveal:focus-visible, input:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.toolbar .note { color: var(--muted); font-size: 0.85rem; }
+
+section.cat { display: grid; gap: 0.75rem; scroll-margin-top: 1rem; }
+.cat-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem; border-bottom: 3px solid var(--gold); padding-bottom: 0.35rem; }
+h2 { font-family: var(--font-display); font-weight: 400; font-size: 1.75rem; margin: 0; line-height: 1.1; }
+.cat-head .ct { color: var(--muted); font-size: 0.85rem; font-variant-numeric: tabular-nums; }
+ol.qs { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
+.q {
+  display: grid; grid-template-columns: 2.4rem minmax(0, 1fr) auto; gap: 0.25rem 0.8rem; align-items: start;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 0.85rem 0.9rem;
+}
+.q .num { font-family: var(--font-display); font-size: 1.35rem; color: var(--red); line-height: 1.2; text-align: center; font-variant-numeric: tabular-nums; }
+.q .body { min-width: 0; display: grid; gap: 0.45rem; }
+.q .text { margin: 0; font-size: 1.14rem; line-height: 1.45; }
+.ans { display: grid; gap: 0.15rem; background: var(--gold-wash); border-radius: 8px; padding: 0.5rem 0.7rem; }
+.ans .lbl { font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold-ink); font-weight: 700; }
+.ans .a { font-weight: 700; font-size: 1.08rem; }
+.ans .acc { font-size: 0.88rem; color: var(--muted); }
+.src { font-size: 0.8rem; color: var(--muted); }
+.src a { color: inherit; }
+.reveal { justify-self: start; border: 2px dashed var(--gold); background: transparent; color: var(--gold-ink); border-radius: 8px; padding: 0.35rem 0.8rem; font-weight: 700; font-size: 0.9rem; }
+.used { display: flex; align-items: center; gap: 0.35rem; font-size: 0.82rem; color: var(--muted); white-space: nowrap; padding-top: 0.2rem; }
+.used input { width: 1.1rem; height: 1.1rem; accent-color: var(--red); }
+.q.is-used { background: var(--used); }
+.q.is-used .text, .q.is-used .ans { opacity: 0.55; }
+.q.is-used .num { text-decoration: line-through; }
+.card { font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 700; color: var(--red); }
+.ranked { margin: 0.15rem 0 0; padding: 0; list-style: decimal inside; columns: 2 170px; column-gap: 1.2rem; font-weight: 700; }
+.ranked li { break-inside: avoid; }
+.cat-note { margin: 0; color: var(--muted); font-size: 0.92rem; max-width: 70ch; }
+footer { color: var(--muted); font-size: 0.82rem; border-top: 1px solid var(--line); padding-top: 1rem; display: grid; gap: 0.3rem; }
+@media (max-width: 480px) {
+  .q { grid-template-columns: 2rem minmax(0, 1fr); }
+  .q .used { grid-column: 2; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .q { transition: background-color 0.15s ease; }
+}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Fan-made &middot; Classic rules, 1977&ndash;86 &middot; Brownsville Gamer stream</div>
+    <h1>Joker's Wild-style <span class="accent">Question Bank 2</span></h1>
+    <p class="lede">Five categories, eight questions each. Mystery plays for double: the player picks a card number and you reveal its category. In How Low Will You Go, both players answer and the higher-ranked answer wins.</p>
+  </header>
+
+  <nav class="reels" id="reels" aria-label="Categories"></nav>
+
+  <ul class="values" aria-label="Question values">
+    <li>Single <b>$50</b></li>
+    <li>Pair <b>$100</b></li>
+    <li>Natural triple <b>$200</b> + bonus prize</li>
+    <li>Mystery plays <b>double</b>: $100 / $200 / $400</li>
+    <li>Off the board with 1 joker <b>$50</b>, with 2 jokers <b>$50 or $100</b></li>
+    <li>Three jokers: any category, right answer <b>wins</b></li>
+    <li>Miss: opponent may <b>steal</b></li>
+    <li>First to <b>$500</b> wins (equal turns)</li>
+  </ul>
+
+  <div class="toolbar">
+    <button class="btn" id="hideBtn" type="button" aria-pressed="false">Hide answers</button>
+    <button class="btn warn" id="resetBtn" type="button">Reset used</button>
+    <span class="note" id="note">Check &ldquo;Used&rdquo; after each question. It's saved in this browser.</span>
+  </div>
+
+  <main id="bank"></main>
+
+  <footer>
+    <div>Fan-made recreation of The Joker's Wild format for Brownsville Gamer. Not affiliated with the show or its owners.</div>
+    <div>Every answer was checked against the linked source on October 28, 2026.</div>
+  </footer>
+</div>
+
+<script>
+const BANK = {
+ "categories": [
+  {
+   "name": "Mystery",
+   "note": "Plays for double: $100 single, $200 pair, $400 triple. The player picks a card number; reveal its category, then read the question.",
+   "questions": [
+    {
+     "q": "What element has the chemical symbol Au?",
+     "a": "Gold",
+     "accept": "",
+     "src": {
+      "label": "Gold",
+      "url": "https://en.wikipedia.org/wiki/Gold"
+     },
+     "card": "Science",
+     "ranked": null
+    },
+    {
+     "q": "What is the capital city of Australia?",
+     "a": "Canberra",
+     "accept": "",
+     "src": {
+      "label": "Canberra",
+      "url": "https://en.wikipedia.org/wiki/Canberra"
+     },
+     "card": "Geography",
+     "ranked": null
+    },
+    {
+     "q": "What Major League Baseball team has won a record 27 World Series titles?",
+     "a": "The New York Yankees",
+     "accept": "Yankees",
+     "src": {
+      "label": "New York Yankees",
+      "url": "https://en.wikipedia.org/wiki/New_York_Yankees"
+     },
+     "card": "Sports",
+     "ranked": null
+    },
+    {
+     "q": "Released in 1937, what was Walt Disney's first feature-length animated film?",
+     "a": "*Snow White and the Seven Dwarfs*",
+     "accept": "*Snow White*",
+     "src": {
+      "label": "Snow White and the Seven Dwarfs (1937 film)",
+      "url": "https://en.wikipedia.org/wiki/Snow_White_and_the_Seven_Dwarfs_(1937_film)"
+     },
+     "card": "Movies",
+     "ranked": null
+    },
+    {
+     "q": "What NBC comedy follows the employees of Dunder Mifflin's Scranton, Pennsylvania, branch?",
+     "a": "*The Office*",
+     "accept": "",
+     "src": {
+      "label": "The Office (American TV series)",
+      "url": "https://en.wikipedia.org/wiki/The_Office_(American_TV_series)"
+     },
+     "card": "Television",
+     "ranked": null
+    },
+    {
+     "q": "What spice is made from the dried crimson threads of a crocus flower?",
+     "a": "Saffron",
+     "accept": "",
+     "src": {
+      "label": "Saffron",
+      "url": "https://en.wikipedia.org/wiki/Saffron"
+     },
+     "card": "Food & Drink",
+     "ranked": null
+    },
+    {
+     "q": "In Greek mythology, who flew too close to the Sun on wings held together with wax?",
+     "a": "Icarus",
+     "accept": "",
+     "src": {
+      "label": "Icarus",
+      "url": "https://en.wikipedia.org/wiki/Icarus"
+     },
+     "card": "Mythology",
+     "ranked": null
+    },
+    {
+     "q": "Who painted *The Starry Night* in 1889?",
+     "a": "Vincent van Gogh",
+     "accept": "Van Gogh",
+     "src": {
+      "label": "The Starry Night",
+      "url": "https://en.wikipedia.org/wiki/The_Starry_Night"
+     },
+     "card": "Art",
+     "ranked": null
+    }
+   ]
+  },
+  {
+   "name": "History",
+   "note": "",
+   "questions": [
+    {
+     "q": "The Titanic sank in April of what year?",
+     "a": "1912",
+     "accept": "",
+     "src": {
+      "label": "Titanic",
+      "url": "https://en.wikipedia.org/wiki/Titanic"
+     },
+     "card": null,
+     "ranked": null
+    },
+    {
+     "q": "Who was the first woman to fly solo across the Atlantic Ocean?",
+     "a": "Amelia Earhart",
+     "accept": "Earhart",
+     "src": {
+      "label": "Amelia Earhart",
+      "url": "https://en.wikipedia.org/wiki/Amelia_Earhart"
+     },
+     "card": null,
+     "ranked": null
+    },
+    {
+     "q": "In what year did the Berlin Wall fall?",
+     "a": "1989",
+     "accept": "",
+     "src": {
+      "label": "Berlin Wall",
+      "url": "https://en.wikipedia.org/wiki/Berlin_Wall"
+     },
+     "card": null,
+     "ranked": null
+    },
+    {
+     "q": "In 1922, Howard Carter's team discovered the tomb of what Egyptian pharaoh?",
+     "a": "Tutankhamun",
+     "accept": "King Tut",
+     "src": {
+      "label": "Tutankhamun",
+      "url": "https://en.wikipedia.org/wiki/Tutankhamun"
+     },
+     "card": null,
+     "ranked": null
+    },
+    {
+     "q": "In 1963, Martin Luther King Jr. gave his “I Have a Dream” speech from the steps of what memorial?",
+     "a": "The Lincoln Memorial",
+     "accept": "",
+     "src": {
+      "label": "I Have a Dream",
+      "url": "https://en.wikipedia.org/wiki/I_Have_a_Dream"
+     },
+     "card": null,
+     "ranked": null
+    },
+    {
+     "q": "In 1215, England's King John sealed what charter of rights at Runnymede?",
+     "a": "Magna Carta",
+     "accept": "",
+     "src": {
+      "label": "Magna Carta",
+      "url": "https://en.wikipedia.org/wiki/Magna_Carta"
+     },
+     "card": null,
+     "ranked": null
+    },
+    {
+     "q": "Who became Emperor of the French in 1804?",
+     "a": "Napoleon Bonaparte",
+     "accept": "Napoleon; Napoleon I",
+     "src": {
+      "label": "Napoleon",
+      "url": "https://en.wikipedia.org/wiki/Napoleon"
+     },
+     "card": null,
+     "ranked": null
+    },
+    {
+     "q": "From 1892 to 1954, about 12 million immigrants were processed at what island station in New York Harbor?",
+     "a": "Ellis Island",
+     "accept": "",
+     "src": {
+      "label": "Ellis Island",
+      "url": "https://en.wikipedia.org/wiki/Ellis_Island"
+     },
+     "card": null,
+     "ranked": null
+    }
+   ]
+  },
+  {
+   "name": "Word Origins",
+   "note": "",
+   "questions": [
+    {
+     "q": "The word “alphabet” comes from the first two letters of what language's alphabet?",
+     "a": "Greek (alpha and beta)",
+     "accept": "Greek",
+     "src": {
+      "label": "Alphabet",
+      "url": "https://en.wikipedia.org/wiki/Alphabet"
+     },
+     "card": null,
+     "ranked": null
+    },
+    {
+     "q": "The word “robot” comes from a Czech word meaning what kind of work?",
+     "a": "Forced labor",
+     "accept": "Drudgery; compulsory service",
+     "src": {
+      "label": "Robot",
+      "url": "https://en.wikipedia.org/wiki/Robot"
+     },
+     "card": null,
+     "ranked": null
+    },
+    {
+     "q": "The word “quarantine” comes from a Venetian word meaning how many days?",
+     "a": "Forty",
+     "accept": "40",
+     "src": {
+      "label": "Quarantine",
+      "url": "https://en.wikipedia.org/wiki/Quarantine"
+     },
+     "card": null,
+     "ranked": null
+    },
+    {
+     "q": "The word “muscle” comes from the Latin for “little” what animal?",
+     "a": "Mouse",
+     "accept": "",
+     "src": {
+      "label": "Muscle",
+      "url": "https://en.wikipedia.org/wiki/Muscle"
+     },
+     "card": null,
+     "ranked": null
+    },
+    {
+     "q": "The word “salary” comes from a Latin word meaning “pertaining to” what?",
+     "a": "Salt",
+     "accept": "",
+     "src": {
+      "label": "Salary",
+      "url": "https://en.wikipedia.org/wiki/Salary"
+     },
+     "card": null,
+     "ranked": null
+    },
+    {
+     "q": "The word “boycott” comes from Charles Boycott, a land agent targeted in 1880 in what country?",
+     "a": "Ireland",
+     "accept": "",
+     "src": {
+      "label": "Boycott",
+      "url": "https://en.wikipedia.org/wiki/Boycott"
+     },
+     "card": null,
+     "ranked": null
+    },
+    {
+     "q": "The word “jeans” comes from Gênes, the French name for what Italian city?",
+     "a": "Genoa",
+     "accept": "Genova",
+     "src": {
+      "label": "Jeans",
+      "url": "https://en.wikipedia.org/wiki/Jeans"
+     },
+     "card": null,
+     "ranked": null
+    },
+    {
+     "q": "What food is named after an 18th-century English earl who, as the story goes, ate it so he wouldn't leave his card game?",
+     "a": "The sandwich",
+     "accept": "",
+     "src": {
+      "label": "Sandwich",
+      "url": "https://en.wikipedia.org/wiki/Sandwich"
+     },
+     "card": null,
+     "ranked": null
+    }
+   ]
+  },
+  {
+   "name": "Politics",
+   "note": "",
+   "questions": [
+    {
+     "q": "How many years is a single term for a U.S. senator?",
+     "a": "Six",
+     "accept": "6",
+     "src": {
+      "label": "United States Senate",
+      "url": "https://en.wikipedia.org/wiki/United_States_Senate"
+     },
+     "card": null,
+     "ranked": null
+    },
+    {
+     "q": "Which amendment to the U.S. Constitution says no one can be elected president more than twice?",
+     "a": "The 22nd Amendment",
+     "accept": "Twenty-second",
+     "src": {
+      "label": "Twenty-second Amendment",
+      "url": "https://en.wikipedia.org/wiki/Twenty-second_Amendment_to_the_United_States_Constitution"
+     },
+     "card": null,
+     "ranked": null
+    },
+    {
+     "q": "What is the minimum age to serve as President of the United States?",
+     "a": "35",
+     "accept": "",
+     "src": {
+      "label": "President of the United States",
+      "url": "https://en.wikipedia.org/wiki/President_of_the_United_States"
+     },
+     "card": null,
+     "ranked": null
+    },
+    {
+     "q": "What London address is the official residence of the British prime minister?",
+     "a": "10 Downing Street",
+     "accept": "Downing Street",
+     "src": {
+      "label": "10 Downing Street",
+      "url": "https://en.wikipedia.org/wiki/10_Downing_Street"
+     },
+     "card": null,
+     "ranked": null
+    },
+    {
+     "q": "What number amendment, added in 1920, protects women's right to vote?",
+     "a": "The 19th Amendment",
+     "accept": "Nineteenth",
+     "src": {
+      "label": "Nineteenth Amendment",
+      "url": "https://en.wikipedia.org/wiki/Nineteenth_Amendment_to_the_United_States_Constitution"
+     },
+     "card": null,
+     "ranked": null
+    },
+    {
+     "q": "Since 1869, federal law has set the U.S. Supreme Court at how many justices?",
+     "a": "Nine",
+     "accept": "9",
+     "src": {
+      "label": "Supreme Court of the United States",
+      "url": "https://en.wikipedia.org/wiki/Supreme_Court_of_the_United_States"
+     },
+     "card": null,
+     "ranked": null
+    },
+    {
+     "q": "The headquarters of the United Nations is in what U.S. city?",
+     "a": "New York City",
+     "accept": "Manhattan",
+     "src": {
+      "label": "Headquarters of the United Nations",
+      "url": "https://en.wikipedia.org/wiki/Headquarters_of_the_United_Nations"
+     },
+     "card": null,
+     "ranked": null
+    },
+    {
+     "q": "What is the name for the Senate tactic of extending debate to delay or block a vote?",
+     "a": "A filibuster",
+     "accept": "",
+     "src": {
+      "label": "Filibuster in the United States Senate",
+      "url": "https://en.wikipedia.org/wiki/Filibuster_in_the_United_States_Senate"
+     },
+     "card": null,
+     "ranked": null
+    }
+   ]
+  },
+  {
+   "name": "How Low Will You Go",
+   "note": "House rules: the spinner answers first, then the opponent gives a different answer. The higher-ranked answer (closer to #1) wins the money. An answer not on the list loses; if neither is on the list, no one scores.",
+   "questions": [
+    {
+     "q": "Name one of the 7 most populous U.S. states (2020 census).",
+     "a": "",
+     "accept": "",
+     "src": {
+      "label": "List of U.S. states and territories by population",
+      "url": "https://en.wikipedia.org/wiki/List_of_U.S._states_and_territories_by_population"
+     },
+     "card": null,
+     "ranked": [
+      "California",
+      "Texas",
+      "Florida",
+      "New York",
+      "Pennsylvania",
+      "Illinois",
+      "Ohio"
+     ]
+    },
+    {
+     "q": "Name one of the 7 largest U.S. states by total area.",
+     "a": "",
+     "accept": "",
+     "src": {
+      "label": "List of U.S. states and territories by area",
+      "url": "https://en.wikipedia.org/wiki/List_of_U.S._states_and_territories_by_area"
+     },
+     "card": null,
+     "ranked": [
+      "Alaska",
+      "Texas",
+      "California",
+      "Montana",
+      "New Mexico",
+      "Arizona",
+      "Nevada"
+     ]
+    },
+    {
+     "q": "Name one of the 7 most populous U.S. cities (2020 census).",
+     "a": "",
+     "accept": "",
+     "src": {
+      "label": "List of United States cities by population",
+      "url": "https://en.wikipedia.org/wiki/List_of_United_States_cities_by_population"
+     },
+     "card": null,
+     "ranked": [
+      "New York City",
+      "Los Angeles",
+      "Chicago",
+      "Houston",
+      "Phoenix",
+      "Philadelphia",
+      "San Antonio"
+     ]
+    },
+    {
+     "q": "Name a continent. They're ranked by land area.",
+     "a": "",
+     "accept": "",
+     "src": {
+      "label": "Continent",
+      "url": "https://en.wikipedia.org/wiki/Continent"
+     },
+     "card": null,
+     "ranked": [
+      "Asia",
+      "Africa",
+      "North America",
+      "South America",
+      "Antarctica",
+      "Europe",
+      "Australia (or Oceania)"
+     ]
+    },
+    {
+     "q": "Name one of the 7 largest planets in our solar system, by diameter.",
+     "a": "",
+     "accept": "",
+     "src": {
+      "label": "NASA Planetary Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/"
+     },
+     "card": null,
+     "ranked": [
+      "Jupiter",
+      "Saturn",
+      "Uranus",
+      "Neptune",
+      "Earth",
+      "Venus",
+      "Mars"
+     ]
+    },
+    {
+     "q": "Name one of the 7 most common last names in the U.S. (2010 census).",
+     "a": "",
+     "accept": "",
+     "src": {
+      "label": "List of most common surnames in North America",
+      "url": "https://en.wikipedia.org/wiki/List_of_most_common_surnames_in_North_America"
+     },
+     "card": null,
+     "ranked": [
+      "Smith",
+      "Johnson",
+      "Williams",
+      "Brown",
+      "Jones",
+      "Garcia",
+      "Miller"
+     ]
+    },
+    {
+     "q": "Name one of the 7 most populous countries in the world.",
+     "a": "",
+     "accept": "",
+     "src": {
+      "label": "List of countries and dependencies by population",
+      "url": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_population"
+     },
+     "card": null,
+     "ranked": [
+      "India",
+      "China",
+      "United States",
+      "Indonesia",
+      "Pakistan",
+      "Nigeria",
+      "Brazil"
+     ]
+    },
+    {
+     "q": "Name one of the 7 highest mountains on Earth.",
+     "a": "",
+     "accept": "",
+     "src": {
+      "label": "List of highest mountains on Earth",
+      "url": "https://en.wikipedia.org/wiki/List_of_highest_mountains_on_Earth"
+     },
+     "card": null,
+     "ranked": [
+      "Mount Everest",
+      "K2",
+      "Kangchenjunga",
+      "Lhotse",
+      "Makalu",
+      "Cho Oyu",
+      "Dhaulagiri"
+     ]
+    }
+   ]
+  }
+ ]
+};
+
+const KEY = "jw-bank-stream-2-v1";
+const state = { used: {}, hide: false };
+try { Object.assign(state, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) {}
+function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+
+function esc(s) { return s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+function fmt(s) { return esc(s).replace(/\*([^*]+)\*/g, "<i>$1</i>"); }
+function slug(s) { return s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, ""); }
+
+const bank = document.getElementById("bank");
+const reels = document.getElementById("reels");
+
+function leftIn(ci) {
+  return BANK.categories[ci].questions.filter((_, qi) => !state.used[ci + "-" + qi]).length;
+}
+
+function render() {
+  reels.innerHTML = BANK.categories.map((c, ci) =>
+    `<a class="slide" href="#${slug(c.name)}"><span class="nm">${esc(c.name)}</span><span class="ct" id="slide-ct-${ci}">${leftIn(ci)} left</span></a>`
+  ).join("");
+  bank.innerHTML = BANK.categories.map((c, ci) => `
+    <section class="cat" id="${slug(c.name)}" aria-labelledby="h-${ci}">
+      <div class="cat-head"><h2 id="h-${ci}">${esc(c.name)}</h2><span class="ct" id="cat-ct-${ci}">${leftIn(ci)} of ${c.questions.length} left</span></div>
+      ${c.note ? `<p class="cat-note">${esc(c.note)}</p>` : ""}
+      <ol class="qs">${c.questions.map((q, qi) => {
+        const id = ci + "-" + qi, used = !!state.used[id];
+        return `<li class="q${used ? " is-used" : ""}" id="q-${id}">
+          <div class="num">${qi + 1}</div>
+          <div class="body">
+            ${q.card ? `<span class="card">Category: ${esc(q.card)}</span>` : ""}<p class="text">${fmt(q.q)}</p>
+            <div class="ans" id="ans-${id}"${state.hide ? " hidden" : ""}>
+              <span class="lbl">${q.ranked ? "Ranked answers (#1 is best)" : "Answer"}</span>
+              ${q.ranked ? `<ol class="ranked">${q.ranked.map(r => `<li>${fmt(r)}</li>`).join("")}</ol>` : `<span class="a">${fmt(q.a)}</span>`}
+              ${q.accept ? `<span class="acc">Also accept: ${fmt(q.accept)}</span>` : ""}
+            </div>
+            <button class="reveal" type="button" id="rev-${id}" data-id="${id}"${state.hide ? "" : " hidden"}>Show answer</button>
+            <div class="src">Source: <a href="${esc(q.src.url)}" target="_blank" rel="noopener">${esc(q.src.label)}</a></div>
+          </div>
+          <label class="used" for="used-${id}"><input type="checkbox" id="used-${id}" data-id="${id}"${used ? " checked" : ""}> Used</label>
+        </li>`;
+      }).join("")}</ol>
+    </section>`).join("");
+  document.getElementById("hideBtn").setAttribute("aria-pressed", String(state.hide));
+}
+
+function updateCounts() {
+  BANK.categories.forEach((c, ci) => {
+    const n = leftIn(ci);
+    document.getElementById("slide-ct-" + ci).textContent = n + " left";
+    document.getElementById("cat-ct-" + ci).textContent = n + " of " + c.questions.length + " left";
+  });
+}
+
+bank.addEventListener("change", e => {
+  const id = e.target.dataset && e.target.dataset.id;
+  if (!id || e.target.type !== "checkbox") return;
+  if (e.target.checked) state.used[id] = true; else delete state.used[id];
+  document.getElementById("q-" + id).classList.toggle("is-used", e.target.checked);
+  save(); updateCounts();
+});
+
+bank.addEventListener("click", e => {
+  const btn = e.target.closest(".reveal");
+  if (!btn) return;
+  document.getElementById("ans-" + btn.dataset.id).hidden = false;
+  btn.hidden = true;
+});
+
+document.getElementById("hideBtn").addEventListener("click", () => {
+  state.hide = !state.hide; save(); render();
+});
+
+let resetArmed = null;
+const resetBtn = document.getElementById("resetBtn");
+resetBtn.addEventListener("click", () => {
+  if (!resetArmed) {
+    resetBtn.textContent = "Click again to reset";
+    resetArmed = setTimeout(() => { resetBtn.textContent = "Reset used"; resetArmed = null; }, 3000);
+    return;
+  }
+  clearTimeout(resetArmed); resetArmed = null;
+  state.used = {}; save(); render();
+  resetBtn.textContent = "Reset used";
+  document.getElementById("note").textContent = "All questions are back in play.";
+});
+
+render();
+</script>
+
+</body></html>

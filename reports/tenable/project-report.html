@@ -1,0 +1,232 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Tenable Project Report</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Condensed:wght@700&display=swap">
+<style>
+/* Layout: a plain report column with numbered sections (the order is the report's structure) and full-width tables. */
+:root {
+  --bg: #F2F5F9; --surface: #FFFFFF; --ink: #14203A; --muted: #566177; --line: #DCE2EC;
+  --head: #EAF0F6; --accent: #0B7A66; --rule: #18C29C;
+  --font-display: "Barlow Condensed", "Arial Narrow", Impact, sans-serif;
+  --font-body: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0C1424; --surface: #141E33; --ink: #E8EEF7; --muted: #A3B0C6; --line: #2A3650;
+    --head: #1C2840; --accent: #4BD6B4; --rule: #18C29C; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0C1424; --surface: #141E33; --ink: #E8EEF7; --muted: #A3B0C6; --line: #2A3650;
+  --head: #1C2840; --accent: #4BD6B4; --rule: #18C29C; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 1rem; line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 920px; margin: 0 auto; padding-block: 2rem 3rem; display: grid; gap: 2rem; }
+header { display: grid; gap: 0.5rem; border-bottom: 3px solid var(--rule); padding-bottom: 1rem; }
+.eyebrow { font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+h1 { font-family: var(--font-display); font-weight: 700; font-size: clamp(2.3rem, 6vw, 3.2rem); line-height: 1.05; margin: 0; text-wrap: balance; }
+header p { margin: 0; color: var(--muted); max-width: 66ch; }
+section { display: grid; gap: 0.75rem; min-width: 0; }
+h2 { font-size: 1.35rem; margin: 0; text-wrap: balance; }
+h2 .sn { color: var(--accent); font-variant-numeric: tabular-nums; margin-right: 0.4rem; }
+h3 { font-size: 1.12rem; margin: 0; display: flex; gap: 0.6rem; align-items: baseline; flex-wrap: wrap; }
+h3 .count { font-size: 0.82rem; color: var(--muted); font-weight: 400; }
+.list { display: grid; gap: 0.5rem; min-width: 0; padding-top: 0.9rem; border-top: 1px solid var(--line); }
+p, ul, ol { margin: 0; max-width: 72ch; }
+ul, ol { padding-left: 1.25rem; display: grid; gap: 0.3rem; }
+.fine { color: var(--muted); font-size: 0.87rem; }
+a { color: var(--accent); }
+a:focus-visible { outline: 3px solid var(--rule); outline-offset: 2px; }
+code { font-size: 0.92em; overflow-wrap: anywhere; }
+.tbl { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
+th, td { text-align: left; vertical-align: top; padding: 0.5rem 0.7rem; border-bottom: 1px solid var(--line); }
+thead th { background: var(--head); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+tbody tr:last-child td { border-bottom: 0; }
+td.n, th.n { width: 3rem; text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); }
+table.kv th { width: 34%; background: var(--head); font-weight: 700; }
+td.acc { color: var(--muted); font-size: 0.87rem; }
+td.v { font-variant-numeric: tabular-nums; white-space: nowrap; }
+footer { color: var(--muted); font-size: 0.82rem; border-top: 1px solid var(--line); padding-top: 1rem; }
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Game Show Projects &middot; October 31, 2026</div>
+    <h1>Tenable Project Report</h1>
+    <p>A Tenable-style list bank for a Brownsville Gamer stream, built on the show's final format and played in dollars.</p>
+  </header>
+
+  <section>
+    <h2><span class="sn">1</span>Summary</h2>
+    <div class="tbl"><table class="kv"><tbody>
+      <tr><th>What was built</th><td>A list bank: 7 lists and 70 answers, enough for one full game (5 rounds plus 2 Final choices)</td></tr>
+      <tr><th>For</th><td>Brownsville Gamer stream</td></tr>
+      <tr><th>Rules</th><td>Tenable's final format (Series 5&ndash;7, 2021&ndash;24), team of 5 with a captain, in dollars</td></tr>
+      <tr><th>Topics (chosen by Clyde)</th><td>A general-knowledge mix, one subject per list</td></tr>
+      <tr><th>Host PDF</th><td>Desktop: <code>Tenable List Bank - Stream.pdf</code> (9 pages: cover and rules, one page per list with check boxes, sources). One column, so copied text stays in order.</td></tr>
+      <tr><th>Copy sheet for Google Docs</th><td>Desktop: <code>Tenable Questions - Copy for Google Docs.txt</code>. Open it, press Ctrl+A and Ctrl+C, and paste into Google Docs.</td></tr>
+      <tr><th>New command</th><td><code>/gameshows-tenable</code>, created from the show research below</td></tr>
+    </tbody></table></div>
+    <div class="tbl"><table>
+      <thead><tr><th>Round</th><th>Subject</th><th>List</th><th>Type</th></tr></thead>
+      <tbody><tr><td>Round 1</td><td>Geography</td><td>Mississippi River States</td><td>Exact-ten set</td></tr><tr><td>Round 2</td><td>Film</td><td>First 10 Pixar Films</td><td>First 10</td></tr><tr><td>Round 3</td><td>Music</td><td>The Beatles' First 10 No. 1s</td><td>First 10</td></tr><tr><td>Round 4</td><td>Game Shows</td><td>Name the Show</td><td>Clue list</td></tr><tr><td>Round 5: Captain's Round</td><td>Sports</td><td>MLB Career Home Run Leaders</td><td>Top 10 ranking</td></tr><tr><td>Final: Choice A</td><td>History</td><td>First 10 US Presidents</td><td>First 10</td></tr><tr><td>Final: Choice B</td><td>Science</td><td>First 10 Elements</td><td>First 10</td></tr></tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <h2><span class="sn">2</span>How the show works</h2>
+    <p>Tenable is a British quiz that ran on ITV from 2016 to 2024, hosted by Warwick Davis. A team of five people who know each other tries to complete lists of ten items, with one player taking on each list. Five right answers qualifies that player for the Final and starts the money. The Final decides whether the team keeps any of it.</p>
+    <div class="tbl"><table>
+      <thead><tr><th>Correct answers</th><th>Show</th><th>This set</th></tr></thead>
+      <tbody>
+        <tr><td>0&ndash;4</td><td class="v">&pound;0</td><td class="v">$0</td></tr>
+        <tr><td>5</td><td class="v">&pound;1,000</td><td class="v">$1,000</td></tr><tr><td>6</td><td class="v">&pound;2,500</td><td class="v">$2,500</td></tr><tr><td>7</td><td class="v">&pound;5,000</td><td class="v">$5,000</td></tr><tr><td>8</td><td class="v">&pound;10,000</td><td class="v">$10,000</td></tr><tr><td>9</td><td class="v">&pound;15,000</td><td class="v">$15,000</td></tr><tr><td>10</td><td class="v">&pound;25,000</td><td class="v">$25,000</td></tr>
+      </tbody>
+    </table></div>
+    <ul>
+      <li><b>Rounds 1&ndash;4:</b> the captain assigns one teammate to each list after hearing the subject. Each teammate plays once, with no conferring. A player can stick and bank the round's value from the fifth right answer on. Ten right banks the top value automatically.</li>
+      <li><b>Life:</b> each player survives one mistake. A second mistake ends the round, eliminates the player, and forfeits that round's money.</li>
+      <li><b>Nominate:</b> three per game, shared by the team. The player asks a teammate for an answer, then uses it or doesn't. It stops at five right.</li>
+      <li><b>Overrule:</b> once per round in Rounds 1&ndash;4. The captain replaces the player's answer. The original is tested first, and if it was right, it earns nothing. It stops at five right.</li>
+      <li><b>Round 5, the Captain's Round:</b> the captain plays with one life and any Nominates left, and reaches the Final whatever happens. After a money answer, the captain can bring back one eliminated teammate by dropping one step down the ladder. A brought-back teammate reaches the Final only if the captain sticks or completes the list.</li>
+      <li><b>The Final:</b> the team picks one of two lists. Players answer one at a time, captain first, with no lifelines. A wrong answer eliminates that player. Complete the list and the team splits the jackpot. Fail and they win nothing. The jackpot tops out at five times the top round value, and it's $500 for the captain alone if the team banks nothing.</li>
+      <li><b>The feel:</b> each answer climbs the ten-slot Tower from the bottom up until it lands or runs out. The main tension beat is "play on or stick?" from the fifth answer on.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="sn">3</span>What's in this game</h2>
+    <p>All 7 lists, in Tower order, with the sources used to check them. Players can give answers in any order.</p>
+    
+    <article class="list">
+      <h3>Mississippi River States <span class="count">Round 1 &middot; Geography &middot; Exact-ten set</span></h3>
+      <p><b>Read aloud:</b> Name the 10 US states that the Mississippi River passes through or borders.</p>
+      <p><b>Rules:</b> The Mississippi River itself only. A state that touches only a river flowing into it doesn't count. Based on Wikipedia's Mississippi River article, checked October 31, 2026. Answers can come in any order.</p>
+      <div class="tbl"><table>
+        <thead><tr><th class="n">Slot</th><th>Answer</th></tr></thead>
+        <tbody><tr><td class="n">1</td><td><b>Minnesota</b></td></tr><tr><td class="n">2</td><td><b>Wisconsin</b></td></tr><tr><td class="n">3</td><td><b>Iowa</b></td></tr><tr><td class="n">4</td><td><b>Illinois</b></td></tr><tr><td class="n">5</td><td><b>Missouri</b></td></tr><tr><td class="n">6</td><td><b>Kentucky</b></td></tr><tr><td class="n">7</td><td><b>Tennessee</b></td></tr><tr><td class="n">8</td><td><b>Arkansas</b></td></tr><tr><td class="n">9</td><td><b>Mississippi</b></td></tr><tr><td class="n">10</td><td><b>Louisiana</b></td></tr></tbody>
+      </table></div>
+      <p><b>Tower order:</b> North to south along the river. <b>Judging:</b> Full state names, no abbreviations. The state of Mississippi counts, even though the question gives it away.</p>
+      <p><b>Watch for:</b> Likely wrong answers: Ohio, Indiana, Alabama, Nebraska, Kansas, Texas.</p>
+      <p class="fine"><b>Expected toughest answers (an estimate):</b> Kentucky, Tennessee, Arkansas. <b>Sources:</b> <a href="https://en.wikipedia.org/wiki/Mississippi_River" target="_blank" rel="noopener">Mississippi River</a>; <a href="https://en.wikipedia.org/wiki/Great_River_Road" target="_blank" rel="noopener">Great River Road</a></p>
+    </article>
+    <article class="list">
+      <h3>First 10 Pixar Films <span class="count">Round 2 &middot; Film &middot; First 10</span></h3>
+      <p><b>Read aloud:</b> Name the first 10 feature films released by Pixar.</p>
+      <p><b>Rules:</b> Theatrical features in release order, based on Wikipedia's List of Pixar films, checked October 31, 2026. Sequels count. Shorts don't. Answers can come in any order.</p>
+      <div class="tbl"><table>
+        <thead><tr><th class="n">Slot</th><th>Answer</th><th>Released</th><th>Also accept</th></tr></thead>
+        <tbody><tr><td class="n">1</td><td><b><i>Toy Story</i></b></td><td class="v">1995</td><td class="acc"></td></tr><tr><td class="n">2</td><td><b><i>A Bug's Life</i></b></td><td class="v">1998</td><td class="acc">Bug's Life</td></tr><tr><td class="n">3</td><td><b><i>Toy Story 2</i></b></td><td class="v">1999</td><td class="acc"></td></tr><tr><td class="n">4</td><td><b><i>Monsters, Inc.</i></b></td><td class="v">2001</td><td class="acc">Monsters Inc</td></tr><tr><td class="n">5</td><td><b><i>Finding Nemo</i></b></td><td class="v">2003</td><td class="acc">Nemo</td></tr><tr><td class="n">6</td><td><b><i>The Incredibles</i></b></td><td class="v">2004</td><td class="acc">Incredibles</td></tr><tr><td class="n">7</td><td><b><i>Cars</i></b></td><td class="v">2006</td><td class="acc"></td></tr><tr><td class="n">8</td><td><b><i>Ratatouille</i></b></td><td class="v">2007</td><td class="acc"></td></tr><tr><td class="n">9</td><td><b><i>WALL-E</i></b></td><td class="v">2008</td><td class="acc"></td></tr><tr><td class="n">10</td><td><b><i>Up</i></b></td><td class="v">2009</td><td class="acc"></td></tr></tbody>
+      </table></div>
+      <p><b>Tower order:</b> Release order. <b>Judging:</b> <i>Buzz Lightyear of Star Command: The Adventure Begins</i> (2000) doesn't count. It was a direct-to-video film from Disney Television Animation.</p>
+      <p><b>Watch for:</b> <i>Toy Story 3</i> is No. 11 (2010) and <i>Cars 2</i> is No. 12 (2011). Both are wrong.</p>
+      <p class="fine"><b>Expected toughest answers (an estimate):</b> A Bug's Life, Toy Story 2, Ratatouille. <b>Sources:</b> <a href="https://en.wikipedia.org/wiki/List_of_Pixar_films" target="_blank" rel="noopener">List of Pixar films</a></p>
+    </article>
+    <article class="list">
+      <h3>The Beatles' First 10 No. 1s <span class="count">Round 3 &middot; Music &middot; First 10</span></h3>
+      <p><b>Read aloud:</b> Name the first 10 songs by The Beatles to reach No. 1 on the Billboard Hot 100.</p>
+      <p><b>Rules:</b> US chart only, in the order each song first hit No. 1, based on Wikipedia's lists of Billboard Hot 100 number ones for 1964 and 1965, checked October 31, 2026. Answers can come in any order.</p>
+      <div class="tbl"><table>
+        <thead><tr><th class="n">Slot</th><th>Answer</th><th>First at No. 1</th><th>Also accept</th></tr></thead>
+        <tbody><tr><td class="n">1</td><td><b>"I Want to Hold Your Hand"</b></td><td class="v">February 1, 1964</td><td class="acc">Hold Your Hand</td></tr><tr><td class="n">2</td><td><b>"She Loves You"</b></td><td class="v">March 21, 1964</td><td class="acc"></td></tr><tr><td class="n">3</td><td><b>"Can't Buy Me Love"</b></td><td class="v">April 4, 1964</td><td class="acc"></td></tr><tr><td class="n">4</td><td><b>"Love Me Do"</b></td><td class="v">May 30, 1964</td><td class="acc"></td></tr><tr><td class="n">5</td><td><b>"A Hard Day's Night"</b></td><td class="v">August 1, 1964</td><td class="acc">Hard Day's Night</td></tr><tr><td class="n">6</td><td><b>"I Feel Fine"</b></td><td class="v">December 26, 1964</td><td class="acc"></td></tr><tr><td class="n">7</td><td><b>"Eight Days a Week"</b></td><td class="v">March 13, 1965</td><td class="acc"></td></tr><tr><td class="n">8</td><td><b>"Ticket to Ride"</b></td><td class="v">May 22, 1965</td><td class="acc"></td></tr><tr><td class="n">9</td><td><b>"Help!"</b></td><td class="v">September 4, 1965</td><td class="acc"></td></tr><tr><td class="n">10</td><td><b>"Yesterday"</b></td><td class="v">October 9, 1965</td><td class="acc"></td></tr></tbody>
+      </table></div>
+      <p><b>Tower order:</b> The date each song first hit No. 1. <b>Judging:</b> The title has to be clear, but close is fine. Don't accept lyrics that aren't in the title.</p>
+      <p><b>Watch for:</b> "We Can Work It Out" is No. 11 (January 8, 1966) and "Paperback Writer" is No. 12 (June 25, 1966). Both are wrong.</p>
+      <p class="fine"><b>Expected toughest answers (an estimate):</b> "Love Me Do", "I Feel Fine", "Eight Days a Week". <b>Sources:</b> <a href="https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1964" target="_blank" rel="noopener">List of Billboard Hot 100 number ones of 1964</a>; <a href="https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1965" target="_blank" rel="noopener">List of Billboard Hot 100 number ones of 1965</a>; <a href="https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1966" target="_blank" rel="noopener">List of Billboard Hot 100 number ones of 1966</a></p>
+    </article>
+    <article class="list">
+      <h3>Name the Show <span class="count">Round 4 &middot; Game Shows &middot; Clue list</span></h3>
+      <p><b>Read aloud:</b> The Tower shows 10 American game show hosts and the years they hosted. Name the 10 shows.</p>
+      <p><b>Rules:</b> Name the show each person hosted across the years shown. US versions only. Checked against each show's Wikipedia article on October 31, 2026. Answers can come in any order.</p>
+      <div class="tbl"><table>
+        <thead><tr><th class="n">Slot</th><th>Host on the Tower</th><th>Answer</th><th>Also accept</th></tr></thead>
+        <tbody><tr><td class="n">1</td><td>Howie Mandel, 2005–2010</td><td><b><i>Deal or No Deal</i></b></td><td class="acc">Deal</td></tr><tr><td class="n">2</td><td>Richard Dawson, 1976–1985</td><td><b><i>Family Feud</i></b></td><td class="acc">Feud</td></tr><tr><td class="n">3</td><td>Peter Marshall, 1966–1981</td><td><b><i>Hollywood Squares</i></b></td><td class="acc">The Hollywood Squares, Squares</td></tr><tr><td class="n">4</td><td>Alex Trebek, 1984–2020</td><td><b><i>Jeopardy!</i></b></td><td class="acc"></td></tr><tr><td class="n">5</td><td>Jack Barry, 1972–1984</td><td><b><i>The Joker's Wild</i></b></td><td class="acc">Joker's Wild</td></tr><tr><td class="n">6</td><td>Gene Rayburn, 1963–1984</td><td><b><i>Match Game</i></b></td><td class="acc">The Match Game</td></tr><tr><td class="n">7</td><td>Peter Tomarken, 1983–1986</td><td><b><i>Press Your Luck</i></b></td><td class="acc"></td></tr><tr><td class="n">8</td><td>Bob Barker, 1972–2007</td><td><b><i>The Price Is Right</i></b></td><td class="acc">Price Is Right</td></tr><tr><td class="n">9</td><td>Pat Sajak, 1981–2024</td><td><b><i>Wheel of Fortune</i></b></td><td class="acc">Wheel</td></tr><tr><td class="n">10</td><td>Regis Philbin, 1999–2002</td><td><b><i>Who Wants to Be a Millionaire</i></b></td><td class="acc">Millionaire</td></tr></tbody>
+      </table></div>
+      <p><b>Tower order:</b> Alphabetical by show. A correct answer replaces its host on the Tower. <b>Judging:</b> Show all 10 hosts on screen, or read them all before the first answer. Only the show that matches the years counts. Another show the same person hosted is wrong.</p>
+      <p><b>Watch for:</b> The years are a guide, not a full history. Barry's range includes a break from 1975 to 1977, and Dawson and Mandel later came back for short runs.</p>
+      <p class="fine"><b>Expected toughest answers (an estimate):</b> Press Your Luck, The Joker's Wild, Match Game. <b>Sources:</b> <a href="https://en.wikipedia.org/wiki/Deal_or_No_Deal_(American_game_show)" target="_blank" rel="noopener">Deal or No Deal (American game show)</a>; <a href="https://en.wikipedia.org/wiki/Family_Feud" target="_blank" rel="noopener">Family Feud</a>; <a href="https://en.wikipedia.org/wiki/Hollywood_Squares" target="_blank" rel="noopener">Hollywood Squares</a>; <a href="https://en.wikipedia.org/wiki/Jeopardy!" target="_blank" rel="noopener">Jeopardy!</a>; <a href="https://en.wikipedia.org/wiki/The_Joker%27s_Wild" target="_blank" rel="noopener">The Joker's Wild</a>; <a href="https://en.wikipedia.org/wiki/Match_Game" target="_blank" rel="noopener">Match Game</a>; <a href="https://en.wikipedia.org/wiki/Press_Your_Luck" target="_blank" rel="noopener">Press Your Luck</a>; <a href="https://en.wikipedia.org/wiki/The_Price_Is_Right_(American_game_show)" target="_blank" rel="noopener">The Price Is Right (American game show)</a>; <a href="https://en.wikipedia.org/wiki/Wheel_of_Fortune_(American_game_show)" target="_blank" rel="noopener">Wheel of Fortune (American game show)</a>; <a href="https://en.wikipedia.org/wiki/Who_Wants_to_Be_a_Millionaire_(American_game_show)" target="_blank" rel="noopener">Who Wants to Be a Millionaire (American game show)</a></p>
+    </article>
+    <article class="list">
+      <h3>MLB Career Home Run Leaders <span class="count">Round 5: Captain's Round &middot; Sports &middot; Top 10 ranking</span></h3>
+      <p><b>Read aloud:</b> Name the top 10 home run hitters in Major League Baseball history.</p>
+      <p><b>Rules:</b> Career home runs, from Wikipedia's list of career home run leaders, updated for the 2026 season and checked October 31, 2026. All 10 are retired. Answers can come in any order.</p>
+      <div class="tbl"><table>
+        <thead><tr><th class="n">Slot</th><th>Answer</th><th>Home runs</th><th>Also accept</th></tr></thead>
+        <tbody><tr><td class="n">1</td><td><b>Barry Bonds</b></td><td class="v">762</td><td class="acc"></td></tr><tr><td class="n">2</td><td><b>Hank Aaron</b></td><td class="v">755</td><td class="acc"></td></tr><tr><td class="n">3</td><td><b>Babe Ruth</b></td><td class="v">714</td><td class="acc"></td></tr><tr><td class="n">4</td><td><b>Albert Pujols</b></td><td class="v">703</td><td class="acc"></td></tr><tr><td class="n">5</td><td><b>Alex Rodriguez</b></td><td class="v">696</td><td class="acc">A-Rod</td></tr><tr><td class="n">6</td><td><b>Willie Mays</b></td><td class="v">660</td><td class="acc"></td></tr><tr><td class="n">7</td><td><b>Ken Griffey Jr.</b></td><td class="v">630</td><td class="acc">Griffey</td></tr><tr><td class="n">8</td><td><b>Jim Thome</b></td><td class="v">612</td><td class="acc"></td></tr><tr><td class="n">9</td><td><b>Sammy Sosa</b></td><td class="v">609</td><td class="acc"></td></tr><tr><td class="n">10</td><td><b>Frank Robinson</b></td><td class="v">586</td><td class="acc"></td></tr></tbody>
+      </table></div>
+      <p><b>Tower order:</b> Most home runs at the top. <b>Judging:</b> Last names are fine, except that a player must say which Robinson and which Rodriguez.</p>
+      <p><b>Watch for:</b> Mark McGwire is No. 11 (583), Harmon Killebrew is No. 12 (573), Rafael Palmeiro is No. 13 (569), and Reggie Jackson is No. 14 (563). All are wrong.</p>
+      <p class="fine"><b>Expected toughest answers (an estimate):</b> Frank Robinson, Jim Thome, Albert Pujols. <b>Sources:</b> <a href="https://en.wikipedia.org/wiki/List_of_Major_League_Baseball_career_home_run_leaders" target="_blank" rel="noopener">List of Major League Baseball career home run leaders</a></p>
+    </article>
+    <article class="list">
+      <h3>First 10 US Presidents <span class="count">Final: Choice A &middot; History &middot; First 10</span></h3>
+      <p><b>Read aloud:</b> Name the first 10 presidents of the United States.</p>
+      <p><b>Rules:</b> Presidents numbered 1 through 10, based on the Library of Congress chronological list, checked October 31, 2026. Answers can come in any order.</p>
+      <div class="tbl"><table>
+        <thead><tr><th class="n">Slot</th><th>Answer</th><th>In office</th><th>Also accept</th></tr></thead>
+        <tbody><tr><td class="n">1</td><td><b>George Washington</b></td><td class="v">1789–1797</td><td class="acc"></td></tr><tr><td class="n">2</td><td><b>John Adams</b></td><td class="v">1797–1801</td><td class="acc"></td></tr><tr><td class="n">3</td><td><b>Thomas Jefferson</b></td><td class="v">1801–1809</td><td class="acc"></td></tr><tr><td class="n">4</td><td><b>James Madison</b></td><td class="v">1809–1817</td><td class="acc"></td></tr><tr><td class="n">5</td><td><b>James Monroe</b></td><td class="v">1817–1825</td><td class="acc"></td></tr><tr><td class="n">6</td><td><b>John Quincy Adams</b></td><td class="v">1825–1829</td><td class="acc"></td></tr><tr><td class="n">7</td><td><b>Andrew Jackson</b></td><td class="v">1829–1837</td><td class="acc"></td></tr><tr><td class="n">8</td><td><b>Martin Van Buren</b></td><td class="v">1837–1841</td><td class="acc"></td></tr><tr><td class="n">9</td><td><b>William Henry Harrison</b></td><td class="v">1841</td><td class="acc">William Harrison</td></tr><tr><td class="n">10</td><td><b>John Tyler</b></td><td class="v">1841–1845</td><td class="acc"></td></tr></tbody>
+      </table></div>
+      <p><b>Tower order:</b> Order in office. <b>Judging:</b> Last names are fine, except that a player who says only "Adams" or "Harrison" must give the first name. Benjamin Harrison is wrong.</p>
+      <p><b>Watch for:</b> James K. Polk is No. 11. Other likely wrong answers: Zachary Taylor, Abraham Lincoln.</p>
+      <p class="fine"><b>Expected toughest answers (an estimate):</b> Martin Van Buren, William Henry Harrison, John Tyler. <b>Sources:</b> <a href="https://guides.loc.gov/presidents-portraits/chronological" target="_blank" rel="noopener">Library of Congress: Presidents, chronological list</a>; <a href="https://en.wikipedia.org/wiki/List_of_presidents_of_the_United_States" target="_blank" rel="noopener">List of presidents of the United States</a></p>
+    </article>
+    <article class="list">
+      <h3>First 10 Elements <span class="count">Final: Choice B &middot; Science &middot; First 10</span></h3>
+      <p><b>Read aloud:</b> Name the first 10 elements of the periodic table.</p>
+      <p><b>Rules:</b> Atomic numbers 1 through 10, based on the Royal Society of Chemistry periodic table, checked October 31, 2026. Names only, not symbols. Answers can come in any order.</p>
+      <div class="tbl"><table>
+        <thead><tr><th class="n">Slot</th><th>Answer</th><th>Symbol</th></tr></thead>
+        <tbody><tr><td class="n">1</td><td><b>Hydrogen</b></td><td class="v">H</td></tr><tr><td class="n">2</td><td><b>Helium</b></td><td class="v">He</td></tr><tr><td class="n">3</td><td><b>Lithium</b></td><td class="v">Li</td></tr><tr><td class="n">4</td><td><b>Beryllium</b></td><td class="v">Be</td></tr><tr><td class="n">5</td><td><b>Boron</b></td><td class="v">B</td></tr><tr><td class="n">6</td><td><b>Carbon</b></td><td class="v">C</td></tr><tr><td class="n">7</td><td><b>Nitrogen</b></td><td class="v">N</td></tr><tr><td class="n">8</td><td><b>Oxygen</b></td><td class="v">O</td></tr><tr><td class="n">9</td><td><b>Fluorine</b></td><td class="v">F</td></tr><tr><td class="n">10</td><td><b>Neon</b></td><td class="v">Ne</td></tr></tbody>
+      </table></div>
+      <p><b>Tower order:</b> Atomic number. <b>Judging:</b> A symbol alone doesn't count. Ask for the name.</p>
+      <p><b>Watch for:</b> Sodium is No. 11.</p>
+      <p class="fine"><b>Expected toughest answers (an estimate):</b> Beryllium, Boron, Fluorine. <b>Sources:</b> <a href="https://periodic-table.rsc.org/" target="_blank" rel="noopener">Royal Society of Chemistry: Periodic Table</a>; <a href="https://en.wikipedia.org/wiki/List_of_chemical_elements" target="_blank" rel="noopener">List of chemical elements</a></p>
+    </article>
+  </section>
+
+  <section>
+    <h2><span class="sn">4</span>House rules and simplifications</h2>
+    <ul>
+      <li><b>Dollars instead of pounds,</b> using the show's numbers: $1,000 to $25,000 per round, $125,000 maximum, $500 default.</li>
+      <li><b>American lists.</b> The real show leans British, so these lists suit a US audience.</li>
+      <li><b>Round 4 is built for the channel.</b> Nine of its ten shows appear in the Game Show Marathon playlists. <i>Who Wants to Be a Millionaire</i> is the exception.</li>
+      <li><b>One free answer.</b> The state of Mississippi is in the Round 1 question, so that slot is close to a gimme.</li>
+      <li><b>Built: list bank only.</b> There's no Tower page, host script, or rules sheet this time. <code>/gameshows-tenable</code> can build those. The lists aren't formatted for any particular game software.</li>
+      <li><b>Rulings still open.</b> The sources don't settle these, so the show bible marks them as assumptions: all Overrule outcomes where the captain's answer is right, repeat answers, the slot order on the Tower, the Final order for brought-back players, and a Final with brought-back players and a $0 jackpot.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="sn">5</span>How the lists were checked</h2>
+    <ul>
+      <li><b>Every answer</b> was checked against its linked source on October 31, 2026.</li>
+      <li><b>Beatles:</b> the discography page was hard to read for 1965 and left out "Eight Days a Week," so the list uses Wikipedia's year-by-year Hot 100 lists. Those show it at No. 1 on March 13, 1965.</li>
+      <li><b>Home runs:</b> Wikipedia's table is updated for the 2026 season. All 14 leaders checked are retired, and the top active player, Giancarlo Stanton, has 456 (No. 40), so the top 10 won't change soon.</li>
+      <li><b>Presidents and elements:</b> two sources agree on each. Direct reads of the White House, Britannica, PubChem, and Los Alamos pages failed, so the Library of Congress and the Royal Society of Chemistry are the primary sources.</li>
+      <li><b>Mississippi River:</b> two Wikipedia articles agree on the ten states. The National Park Service page read didn't list them, and the Parkway Commission's site blocked a direct read, so this list has no government source.</li>
+      <li><b>Host years:</b> these follow each show's Wikipedia article. <i>Match Game</i> premiered December 31, 1962, though the article gives Rayburn's range as 1963 to 1984. Trebek's last episode aired January 8, 2021, after he died in November 2020.</li>
+      <li><b>Files:</b> a script confirmed 7 lists of exactly ten distinct answers, with no answer in the read-aloud text except the state of Mississippi. A second check looked for all 147 answers, dates, and accepted spellings in both the PDF and the copy sheet, 294 checks in all, and found none missing.</li>
+      <li><b>Not tested:</b> no one has played these lists. The toughest-answer notes are estimates.</li>
+      <li><b>Show rules:</b> no official rulebook was found. The rules come from the reference and fan sources below, which agree on the core game. The buy-back math rests partly on an IMDb example seen only in a search excerpt.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="sn">6</span>Sources</h2>
+    <h3>Show research</h3>
+    <ul><li><a href="https://en.wikipedia.org/wiki/Tenable_(game_show)" target="_blank" rel="noopener">Wikipedia: Tenable (game show)</a></li><li><a href="https://www.ukgameshows.com/ukgs/Tenable" target="_blank" rel="noopener">UKGameShows: Tenable</a></li><li><a href="https://www.whattowatch.com/news/tenable-itv-series-guide-622451" target="_blank" rel="noopener">What to Watch: Tenable series guide</a></li><li><a href="https://whattowatch.com/news/warwick-davis-tenable-itv-427656" target="_blank" rel="noopener">What to Watch: Warwick Davis interview</a></li><li><a href="https://www.bothersbar.co.uk/?p=9567" target="_blank" rel="noopener">Bother's Bar: Tenable show discussion</a></li><li><a href="https://www.buzzerblog.com/review/review-tenable-ios-android/" target="_blank" rel="noopener">BuzzerBlog: Tenable mobile game review</a></li><li><a href="https://www.outsidetheboxltd.co.uk/games/tenable" target="_blank" rel="noopener">Outside the Box: Tenable board game</a></li><li><a href="https://thecompartments.uk/2017/09/24/tenable-and-a-challenge-lists-containing-10-items/" target="_blank" rel="noopener">The Compartments: lists containing 10 items</a></li><li><a href="https://thecompartments.uk/2024/08/30/tenable-questions-friday-30-august-2024-series-7/" target="_blank" rel="noopener">The Compartments: Series 7 final episode</a></li><li><a href="https://thecompartments.uk/2022/10/17/tenable-questions-monday-17-october-2022-series-6-episode-20/" target="_blank" rel="noopener">The Compartments: Series 6 Episode 20</a></li><li><a href="https://www.imdb.com/title/tt7346820/plotsummary/" target="_blank" rel="noopener">IMDb: Tenable plot summary (search excerpt only; the page blocked a direct read)</a></li></ul>
+    <h3>List sources</h3>
+    <ul><li><a href="https://en.wikipedia.org/wiki/Mississippi_River" target="_blank" rel="noopener">Mississippi River</a></li><li><a href="https://en.wikipedia.org/wiki/Great_River_Road" target="_blank" rel="noopener">Great River Road</a></li><li><a href="https://en.wikipedia.org/wiki/List_of_Pixar_films" target="_blank" rel="noopener">List of Pixar films</a></li><li><a href="https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1964" target="_blank" rel="noopener">List of Billboard Hot 100 number ones of 1964</a></li><li><a href="https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1965" target="_blank" rel="noopener">List of Billboard Hot 100 number ones of 1965</a></li><li><a href="https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1966" target="_blank" rel="noopener">List of Billboard Hot 100 number ones of 1966</a></li><li><a href="https://en.wikipedia.org/wiki/Deal_or_No_Deal_(American_game_show)" target="_blank" rel="noopener">Deal or No Deal (American game show)</a></li><li><a href="https://en.wikipedia.org/wiki/Family_Feud" target="_blank" rel="noopener">Family Feud</a></li><li><a href="https://en.wikipedia.org/wiki/Hollywood_Squares" target="_blank" rel="noopener">Hollywood Squares</a></li><li><a href="https://en.wikipedia.org/wiki/Jeopardy!" target="_blank" rel="noopener">Jeopardy!</a></li><li><a href="https://en.wikipedia.org/wiki/The_Joker%27s_Wild" target="_blank" rel="noopener">The Joker's Wild</a></li><li><a href="https://en.wikipedia.org/wiki/Match_Game" target="_blank" rel="noopener">Match Game</a></li><li><a href="https://en.wikipedia.org/wiki/Press_Your_Luck" target="_blank" rel="noopener">Press Your Luck</a></li><li><a href="https://en.wikipedia.org/wiki/The_Price_Is_Right_(American_game_show)" target="_blank" rel="noopener">The Price Is Right (American game show)</a></li><li><a href="https://en.wikipedia.org/wiki/Wheel_of_Fortune_(American_game_show)" target="_blank" rel="noopener">Wheel of Fortune (American game show)</a></li><li><a href="https://en.wikipedia.org/wiki/Who_Wants_to_Be_a_Millionaire_(American_game_show)" target="_blank" rel="noopener">Who Wants to Be a Millionaire (American game show)</a></li><li><a href="https://en.wikipedia.org/wiki/List_of_Major_League_Baseball_career_home_run_leaders" target="_blank" rel="noopener">List of Major League Baseball career home run leaders</a></li><li><a href="https://guides.loc.gov/presidents-portraits/chronological" target="_blank" rel="noopener">Library of Congress: Presidents, chronological list</a></li><li><a href="https://en.wikipedia.org/wiki/List_of_presidents_of_the_United_States" target="_blank" rel="noopener">List of presidents of the United States</a></li><li><a href="https://periodic-table.rsc.org/" target="_blank" rel="noopener">Royal Society of Chemistry: Periodic Table</a></li><li><a href="https://en.wikipedia.org/wiki/List_of_chemical_elements" target="_blank" rel="noopener">List of chemical elements</a></li></ul>
+  </section>
+
+  <footer>Fan-made recreation of the Tenable format for Brownsville Gamer. Not affiliated with the show or its owners.</footer>
+</div>
+
+</body></html>

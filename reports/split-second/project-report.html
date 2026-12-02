@@ -1,0 +1,423 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Split Second Project Report</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@600;700&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: a working report. Header, status, install steps, testing, the show, every board as a small clue board with its answers, then reference tables. */
+:root {
+  --bg: #f4f2f6; --surface: #ffffff; --ink: #221b2b; --muted: #625a70; --line: #ddd6e2; --band: #ebe5ee;
+  --accent: #7a1f5c; --good: #1a7a43; --warn: #a8600a;
+  --board-top: #c98fc0; --board-bottom: #8c2a68; --board-ink: #ffffff; --board-rule: #f3e3ef; --board-frame: #cfc9d4;
+  --display: "Zilla Slab", Georgia, serif;
+  --body: "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #15111a; --surface: #1f1926; --ink: #ece7f0; --muted: #a79fb2; --line: #372e40; --band: #2a2233;
+  --accent: #e7a3d3; --good: #6fcf97; --warn: #f0b35a; --board-frame: #4c4356; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #15111a; --surface: #1f1926; --ink: #ece7f0; --muted: #a79fb2; --line: #372e40; --band: #2a2233;
+  --accent: #e7a3d3; --good: #6fcf97; --warn: #f0b35a; --board-frame: #4c4356; color-scheme: dark }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.5; }
+.wrap { max-width: 1040px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+header .wrap { padding-block: 36px 16px; display: grid; gap: 10px; }
+main .wrap { padding-block: 12px 56px; display: grid; gap: 34px; }
+.eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+h1 { font-family: var(--display); font-weight: 700; font-size: clamp(32px, 5.5vw, 48px); line-height: 1.05; margin: 0; text-wrap: balance; }
+h2 { font-family: var(--display); font-weight: 700; font-size: 24px; margin: 0; text-wrap: balance; }
+h3 { font-family: var(--display); font-weight: 600; font-size: 20px; margin: 8px 0 0; }
+h4 { font-size: 16px; font-weight: 700; margin: 0; line-height: 1.3; }
+p { margin: 0; max-width: 72ch; }
+.lead { color: var(--muted); }
+section { display: grid; gap: 12px; min-width: 0; }
+.counts { display: flex; flex-wrap: wrap; gap: 28px; margin-top: 6px; }
+.count { display: grid; }
+.count b { font-family: var(--display); font-size: 32px; line-height: 1; font-variant-numeric: tabular-nums; }
+.count span { font-size: 13px; color: var(--muted); }
+.tbl { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--accent); border-radius: 4px; min-width: 0; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; }
+th { text-align: left; font-family: var(--mono); font-size: 11px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding: 9px 12px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+td { padding: 8px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+tr:last-child td { border-bottom: 0; }
+td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+code { font-family: var(--mono); font-size: 13px; background: var(--band); padding: 1px 6px; border-radius: 3px; overflow-wrap: anywhere; }
+ol, ul { margin: 0; padding-left: 22px; display: grid; gap: 6px; max-width: 74ch; }
+a { color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ok { color: var(--good); font-weight: 700; white-space: nowrap; }
+.todo { color: var(--warn); font-weight: 700; white-space: nowrap; }
+.tag { font-family: var(--mono); font-size: 11px; font-weight: 500; color: var(--muted); }
+.qs { display: grid; gap: 18px; }
+.q { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 16px; align-items: start; min-width: 0; }
+.board { display: grid; grid-auto-rows: minmax(46px, auto); background: linear-gradient(var(--board-top), var(--board-bottom)); color: var(--board-ink); border: 3px solid var(--board-frame); border-radius: 3px; text-align: center; font-family: var(--display); font-weight: 600; font-size: 14px; line-height: 1.2; letter-spacing: .02em; overflow-wrap: anywhere; }
+.board div { display: grid; place-items: center; padding: 6px 10px; }
+.board div + div { border-top: 1px solid var(--board-rule); }
+.qtext { display: grid; gap: 4px; min-width: 0; }
+.answers { list-style: none; padding: 0; gap: 2px; font-size: 15px; }
+.item { color: var(--muted); }
+.also { color: var(--muted); font-size: 14px; }
+.note { font-size: 14px; color: var(--warn); }
+.src { font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
+@media (max-width: 640px) { .q { grid-template-columns: minmax(0, 1fr); gap: 8px; } }
+</style>
+
+<header><div class="wrap">
+  <div class="eyebrow">Game Show Projects &middot; Project report &middot; November 1, 2026</div>
+  <h1>Split Second Project Report</h1>
+  <p class="lead">A new command, a programming guide, and a complete game for Aubrey's Split Second kit, built on the 1986-87 Monty Hall edition and the Game 0 standard.</p>
+  <div class="counts">
+    <div class="count"><b>27</b><span>boards built</span></div>
+    <div class="count"><b>81</b><span>answers fact-checked</span></div>
+    <div class="count"><b>0</b><span>check errors</span></div>
+    <div class="count"><b>1</b><span>step left: a live run</span></div>
+  </div>
+</div></header>
+
+<main><div class="wrap">
+
+<section>
+  <h2>Summary</h2>
+  <p>Aubrey named Split Second, Monty Hall 1980s edition, as the next show. A working kit was already in the Game Shows 2024 Edition folder, so the job became making files for that kit. Aubrey chose one game with a general mix. It's Game 16, the next free pack number. The new command <code>/gameshows-split-second</code> makes more on request.</p>
+  <div class="tbl"><table>
+    <tr><th>Item</th><th>Where it is</th></tr>
+    <tr><td>Game 16 files (R1, R2, R3)</td><td><code>Desktop\Split Second Game Files\Game16</code></td></tr>
+    <tr><td>Host sheet</td><td><code>Desktop\Split Second-style Game 16 Host Sheet.pdf</code></td></tr>
+    <tr><td>Copy sheet for Google Docs</td><td><code>Desktop\Split Second-style Game 16 Questions - Copy for Google Docs.txt</code></td></tr>
+    <tr><td>Programming guide</td><td><code>~/.claude/skills/gameshows-split-second/references/builder-guide.md</code></td></tr>
+    <tr><td>Show research</td><td><code>~/.claude/skills/gameshows-split-second/references/show-bible.md</code></td></tr>
+  </table></div>
+</section>
+
+<section>
+  <h2>Install Game 16</h2>
+  <ol>
+    <li>Copy the <code>Game16</code> folder from <code>Desktop\Split Second Game Files</code> into the kit's <code>SPLIT-FINAL-2025\Games</code> folder.</li>
+    <li>Open SplitSecond-Game-1920 and SplitSecond-CPanel. Move the game screen to the second display and press Ctrl-F.</li>
+    <li>Type the player names and <code>16</code> in the Game Pack Number box, then click Set Hall Scoring.</li>
+    <li>Click Skip to R1, then the plus sign to load Question 1. Step through all three rounds once before using the game in front of an audience.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>Testing</h2>
+  <div class="tbl"><table>
+    <tr><th>Check</th><th>Result</th><th>Detail</th></tr>
+    <tr><td>Rebuild Game 0</td><td class="ok">Pass</td><td>The tool read all three Game 0 files and rebuilt them byte for byte, so it writes the same format.</td></tr>
+    <tr><td>Panel read</td><td class="ok">Pass</td><td>A copy of the panel's loading steps, written from its code, read all three Game 16 files and returned every board unchanged. This is a simulation, not the panel itself.</td></tr>
+    <tr><td>Game 16 against the standard</td><td class="ok">Pass</td><td>0 errors. The 4 warnings are lowercase in <code>3rd</code>, <code>26th</code>, <code>35th</code>, and <code>NaCl</code>, kept on purpose the way Game 0 keeps <code>2nd</code> and <code>Hg</code>.</td></tr>
+    <tr><td>Read back from disk</td><td class="ok">Pass</td><td>All three delivered files were read back and matched the plan byte for byte.</td></tr>
+    <tr><td>Fact-check</td><td class="ok">Pass</td><td>All 81 answers were checked against the pages listed under each board. Merriam-Webster refused the fetch, so the plurals use Wiktionary.</td></tr>
+    <tr><td>Board font</td><td class="ok">Pass</td><td>The game's clue font includes every plain keyboard character, so <code>?</code>, <code>!</code>, and <code>'</code> will draw. This comes from reading the font inside the program.</td></tr>
+    <tr><td>The real Builder</td><td class="todo">Not run</td><td>Game 16 wasn't typed into SplitSecond-Builder.exe. Its format comes from the Builder's code and the Game 0 rebuild.</td></tr>
+    <tr><td>Live game</td><td class="todo">Not run</td><td>Game 16 hasn't been loaded in the panel or shown on the game screen. Long lines, fit, and timing are unproven until it runs.</td></tr>
+  </table></div>
+</section>
+
+<section>
+  <h2>What the kit's code showed</h2>
+  <p>The Builder, panel, and game are Flash programs. Reading their code turned up four things the PDFs don't say.</p>
+  <ul>
+    <li><b>Line breaks must be CRLF.</b> The panel splits the file on them. A file with plain LF breaks would load as one long question.</li>
+    <li><b>The first line must be <code>qFile=</code> alone.</b> The panel starts at the entry after it, so a question on that line would never appear.</li>
+    <li><b>The equals sign is escaped too.</b> The guide lists <code>%26</code>, <code>%25</code>, and <code>%2B</code>. The Builder also writes <code>=</code> as <code>%3D</code>.</li>
+    <li><b>The bonus always deals exactly one CAR.</b> The rules sheet says at least one. The other four windows draw from $500, $1,000, $1,500, $2,000, and $2,500.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>How the show works</h2>
+  <p>Split Second ran on ABC with Tom Kennedy from 1972 to 1975. Monty Hall, who co-created it with Stefan Hatos, hosted the syndicated revival from December 15, 1986, with Sandy Hoyt announcing. It was taped at CHCH-TV in Hamilton, Ontario. New episodes ran to May 29, 1987, with reruns to September 11, 1987. Sources disagree on the episode count: Wikipedia says 130 and tviv.org says 195.</p>
+  <div class="tbl"><table>
+    <tr><th>Stage</th><th>How it plays</th></tr>
+    <tr><td>Rounds 1 and 2</td><td>One question covers three items on the board. The first player to ring in picks any item, the second picks from the two left, and the third gets the leftover. Fewer right answers means more money each.</td></tr>
+    <tr><td>Countdown Round</td><td>Money stops counting. The leader needs 4 right, second place 5, and third 6. A right answer keeps control, and first to zero wins.</td></tr>
+    <tr><td>Bonus round</td><td>The winner plays for a car. See below.</td></tr>
+  </table></div>
+  <h3>Scoring, Monty Hall version</h3>
+  <div class="tbl"><table>
+    <tr><th>Round</th><th>3 right</th><th>2 right</th><th>1 right</th></tr>
+    <tr><td>Round 1</td><td class="num">$10 each</td><td class="num">$25 each</td><td class="num">$50</td></tr>
+    <tr><td>Round 2</td><td class="num">$20 each</td><td class="num">$50 each</td><td class="num">$100</td></tr>
+  </table></div>
+  <p>Wikipedia and the kit agree on all of these. One tviv.org search result gave $25 for three right in Round 2, and that page wouldn't load to confirm it, so the game uses $20.</p>
+  <h3>Show and kit</h3>
+  <p>The kit's rules govern Aubrey's games.</p>
+  <div class="tbl"><table>
+    <tr><th>Item</th><th>1986-87 show</th><th>Aubrey's kit</th></tr>
+    <tr><td>Questions</td><td>Count not found</td><td>10 in Rounds 1 and 2. Game 0 has 7 in the Countdown</td></tr>
+    <tr><td>Bonus</td><td>One CAR and four $1,000 screens, later three CAR screens and two prizes</td><td>One pick, one CAR, four cash windows</td></tr>
+    <tr><td>Bonus cash</td><td>$1,000</td><td>Four amounts from $500 to $2,500</td></tr>
+    <tr><td>Returning champions</td><td>Up to five games, with a buyout later in the run</td><td>Not tracked. Each game stands alone</td></tr>
+  </table></div>
+</section>
+
+<section>
+  <h2>Game 16</h2>
+  <p>Each small board shows what the game screen will display. The spoken questions and answers aren't in the files, so they live on the host sheet.</p>
+  <h3>Round 1 <span class="tag">R1.txt</span></h3>
+  <p class="lead">Pays $10 each, $25 each, or $50.</p>
+  <div class="qs">
+    <article class="q">
+      <div class="board" aria-label="Board"><div>AUSTRALIA</div><div>CANADA</div><div>TURKEY</div></div>
+      <div class="qtext">
+        <h4>1. Name the capital city of each country.</h4>
+        <ul class="answers"><li><span class="item">AUSTRALIA</span> <b>Canberra</b></li><li><span class="item">CANADA</span> <b>Ottawa</b></li><li><span class="item">TURKEY</span> <b>Ankara</b></li></ul>
+        <p class="src">Sources: <a href="https://en.wikipedia.org/wiki/Canberra">Canberra</a>, <a href="https://en.wikipedia.org/wiki/Ottawa">Ottawa</a>, <a href="https://en.wikipedia.org/wiki/List_of_national_capitals">List of national capitals</a></p>
+      </div>
+    </article>
+    <article class="q">
+      <div class="board" aria-label="Board"><div>"THE GREAT GATSBY"</div><div>"TO KILL A MOCKINGBIRD"</div><div>"BELOVED"</div></div>
+      <div class="qtext">
+        <h4>2. Name the author of each novel.</h4>
+        <ul class="answers"><li><span class="item">"THE GREAT GATSBY"</span> <b>F. Scott Fitzgerald</b> <span class="also">Also accept: Fitzgerald</span></li><li><span class="item">"TO KILL A MOCKINGBIRD"</span> <b>Harper Lee</b> <span class="also">Also accept: Lee</span></li><li><span class="item">"BELOVED"</span> <b>Toni Morrison</b> <span class="also">Also accept: Morrison</span></li></ul>
+        <p class="src">Sources: <a href="https://en.wikipedia.org/wiki/The_Great_Gatsby">The Great Gatsby</a>, <a href="https://en.wikipedia.org/wiki/To_Kill_a_Mockingbird">To Kill a Mockingbird</a>, <a href="https://en.wikipedia.org/wiki/Beloved_(novel)">Beloved (novel)</a></p>
+      </div>
+    </article>
+    <article class="q">
+      <div class="board" aria-label="Board"><div>CPU</div><div>RAM</div><div>USB</div></div>
+      <div class="qtext">
+        <h4>3. Spell out each computer abbreviation.</h4>
+        <ul class="answers"><li><span class="item">CPU</span> <b>Central processing unit</b> <span class="also">Also accept: Central processor</span></li><li><span class="item">RAM</span> <b>Random-access memory</b></li><li><span class="item">USB</span> <b>Universal Serial Bus</b></li></ul>
+        <p class="src">Sources: <a href="https://en.wikipedia.org/wiki/Central_processing_unit">Central processing unit</a>, <a href="https://en.wikipedia.org/wiki/Random-access_memory">Random-access memory</a>, <a href="https://en.wikipedia.org/wiki/USB">USB</a></p>
+      </div>
+    </article>
+    <article class="q">
+      <div class="board" aria-label="Board"><div>BIGGEST BY AREA</div><div>SMALLEST BY AREA</div><div>ENTIRELY IN THE U.S.</div></div>
+      <div class="qtext">
+        <h4>4. Name the Great Lake that fits each description.</h4>
+        <ul class="answers"><li><span class="item">BIGGEST BY AREA</span> <b>Lake Superior</b></li><li><span class="item">SMALLEST BY AREA</span> <b>Lake Ontario</b></li><li><span class="item">ENTIRELY IN THE U.S.</span> <b>Lake Michigan</b></li></ul><p class="note">Host note: The board says by area, so Lake Erie is wrong. Erie is smallest by water volume.</p>
+        <p class="src">Sources: <a href="https://en.wikipedia.org/wiki/Great_Lakes">Great Lakes</a></p>
+      </div>
+    </article>
+    <article class="q">
+      <div class="board" aria-label="Board"><div>JULY 20, 1969</div><div>APRIL 15, 1912</div><div>NOVEMBER 9, 1989</div></div>
+      <div class="qtext">
+        <h4>5. Name the historic event that happened on each date.</h4>
+        <ul class="answers"><li><span class="item">JULY 20, 1969</span> <b>Apollo 11 lands on the Moon</b> <span class="also">Also accept: First Moon landing; Neil Armstrong walks on the Moon</span></li><li><span class="item">APRIL 15, 1912</span> <b>The Titanic sinks</b></li><li><span class="item">NOVEMBER 9, 1989</span> <b>The Berlin Wall falls</b> <span class="also">Also accept: Berlin Wall opens</span></li></ul>
+        <p class="src">Sources: <a href="https://en.wikipedia.org/wiki/Apollo_11">Apollo 11</a>, <a href="https://en.wikipedia.org/wiki/Sinking_of_the_Titanic">Sinking of the Titanic</a>, <a href="https://en.wikipedia.org/wiki/Fall_of_the_Berlin_Wall">Fall of the Berlin Wall</a></p>
+      </div>
+    </article>
+    <article class="q">
+      <div class="board" aria-label="Board"><div>"JAWS"</div><div>"PULP FICTION"</div><div>"OPPENHEIMER"</div></div>
+      <div class="qtext">
+        <h4>6. Name the director of each film.</h4>
+        <ul class="answers"><li><span class="item">"JAWS"</span> <b>Steven Spielberg</b> <span class="also">Also accept: Spielberg</span></li><li><span class="item">"PULP FICTION"</span> <b>Quentin Tarantino</b> <span class="also">Also accept: Tarantino</span></li><li><span class="item">"OPPENHEIMER"</span> <b>Christopher Nolan</b> <span class="also">Also accept: Nolan</span></li></ul>
+        <p class="src">Sources: <a href="https://en.wikipedia.org/wiki/Jaws_(film)">Jaws (film)</a>, <a href="https://en.wikipedia.org/wiki/Pulp_Fiction">Pulp Fiction</a>, <a href="https://en.wikipedia.org/wiki/Oppenheimer_(film)">Oppenheimer (film)</a></p>
+      </div>
+    </article>
+    <article class="q">
+      <div class="board" aria-label="Board"><div>SIDES ON A STOP SIGN *<br>STRIKES FOR AN OUT</div><div>SQUARES ON A CHESSBOARD /<br>LEGS ON A SPIDER</div><div>U.S. SENATORS -<br>SUPREME COURT JUSTICES</div></div>
+      <div class="qtext">
+        <h4>7. Do the math on each line, using the numbers from the trivia.</h4>
+        <ul class="answers"><li><span class="item">SIDES ON A STOP SIGN * STRIKES FOR AN OUT</span> <b>24 (8 × 3)</b></li><li><span class="item">SQUARES ON A CHESSBOARD / LEGS ON A SPIDER</span> <b>8 (64 ÷ 8)</b></li><li><span class="item">U.S. SENATORS - SUPREME COURT JUSTICES</span> <b>91 (100 − 9)</b></li></ul>
+        <p class="src">Sources: <a href="https://en.wikipedia.org/wiki/Stop_sign">Stop sign</a>, <a href="https://en.wikipedia.org/wiki/Strikeout">Strikeout</a>, <a href="https://en.wikipedia.org/wiki/Chessboard">Chessboard</a>, <a href="https://en.wikipedia.org/wiki/Spider">Spider</a>, <a href="https://en.wikipedia.org/wiki/United_States_Senate">United States Senate</a>, <a href="https://en.wikipedia.org/wiki/Supreme_Court_of_the_United_States">Supreme Court of the United States</a></p>
+      </div>
+    </article>
+    <article class="q">
+      <div class="board" aria-label="Board"><div>"HOW YOU DOIN'?"</div><div>"D'OH!"</div><div>"BAZINGA!"</div></div>
+      <div class="qtext">
+        <h4>8. Name the TV character famous for each catchphrase.</h4>
+        <ul class="answers"><li><span class="item">"HOW YOU DOIN'?"</span> <b>Joey Tribbiani</b> <span class="also">Also accept: Joey</span></li><li><span class="item">"D'OH!"</span> <b>Homer Simpson</b> <span class="also">Also accept: Homer</span></li><li><span class="item">"BAZINGA!"</span> <b>Sheldon Cooper</b> <span class="also">Also accept: Sheldon</span></li></ul>
+        <p class="src">Sources: <a href="https://en.wikipedia.org/wiki/Joey_Tribbiani">Joey Tribbiani</a>, <a href="https://en.wikipedia.org/wiki/D%27oh!">D'oh!</a>, <a href="https://en.wikipedia.org/wiki/Sheldon_Cooper">Sheldon Cooper</a></p>
+      </div>
+    </article>
+    <article class="q">
+      <div class="board" aria-label="Board"><div>STANLEY CUP</div><div>LOMBARDI TROPHY</div><div>CLARET JUG</div></div>
+      <div class="qtext">
+        <h4>9. Name the sport each trophy belongs to.</h4>
+        <ul class="answers"><li><span class="item">STANLEY CUP</span> <b>Ice hockey</b> <span class="also">Also accept: Hockey</span></li><li><span class="item">LOMBARDI TROPHY</span> <b>American football</b> <span class="also">Also accept: Football</span></li><li><span class="item">CLARET JUG</span> <b>Golf</b></li></ul>
+        <p class="src">Sources: <a href="https://en.wikipedia.org/wiki/Stanley_Cup">Stanley Cup</a>, <a href="https://en.wikipedia.org/wiki/Vince_Lombardi_Trophy">Vince Lombardi Trophy</a>, <a href="https://en.wikipedia.org/wiki/The_Open_Championship">The Open Championship</a></p>
+      </div>
+    </article>
+    <article class="q">
+      <div class="board" aria-label="Board"><div>PAELLA</div><div>POUTINE</div><div>KIMCHI</div></div>
+      <div class="qtext">
+        <h4>10. Name the country each dish comes from.</h4>
+        <ul class="answers"><li><span class="item">PAELLA</span> <b>Spain</b></li><li><span class="item">POUTINE</span> <b>Canada</b></li><li><span class="item">KIMCHI</span> <b>Korea</b> <span class="also">Also accept: South Korea</span></li></ul>
+        <p class="src">Sources: <a href="https://en.wikipedia.org/wiki/Paella">Paella</a>, <a href="https://en.wikipedia.org/wiki/Poutine">Poutine</a>, <a href="https://en.wikipedia.org/wiki/Kimchi">Kimchi</a></p>
+      </div>
+    </article></div>
+  <h3>Round 2 <span class="tag">R2.txt</span></h3>
+  <p class="lead">Pays $20 each, $50 each, or $100.</p>
+  <div class="qs">
+    <article class="q">
+      <div class="board" aria-label="Board"><div>ZEUS</div><div>HERMES</div><div>HERA</div></div>
+      <div class="qtext">
+        <h4>1. Give the Roman name for each Greek god.</h4>
+        <ul class="answers"><li><span class="item">ZEUS</span> <b>Jupiter</b> <span class="also">Also accept: Jove</span></li><li><span class="item">HERMES</span> <b>Mercury</b></li><li><span class="item">HERA</span> <b>Juno</b></li></ul>
+        <p class="src">Sources: <a href="https://en.wikipedia.org/wiki/Jupiter_(god)">Jupiter (god)</a>, <a href="https://en.wikipedia.org/wiki/Mercury_(mythology)">Mercury (mythology)</a>, <a href="https://en.wikipedia.org/wiki/Juno_(mythology)">Juno (mythology)</a></p>
+      </div>
+    </article>
+    <article class="q">
+      <div class="board" aria-label="Board"><div>IAGO</div><div>SHYLOCK</div><div>PROSPERO</div></div>
+      <div class="qtext">
+        <h4>2. Name the Shakespeare play each character comes from.</h4>
+        <ul class="answers"><li><span class="item">IAGO</span> <b>Othello</b></li><li><span class="item">SHYLOCK</span> <b>The Merchant of Venice</b></li><li><span class="item">PROSPERO</span> <b>The Tempest</b></li></ul>
+        <p class="src">Sources: <a href="https://en.wikipedia.org/wiki/Iago">Iago</a>, <a href="https://en.wikipedia.org/wiki/Shylock">Shylock</a>, <a href="https://en.wikipedia.org/wiki/Prospero">Prospero</a></p>
+      </div>
+    </article>
+    <article class="q">
+      <div class="board" aria-label="Board"><div>ACADIA</div><div>ZION</div><div>GLACIER</div></div>
+      <div class="qtext">
+        <h4>3. Name the state each national park is in.</h4>
+        <ul class="answers"><li><span class="item">ACADIA</span> <b>Maine</b></li><li><span class="item">ZION</span> <b>Utah</b></li><li><span class="item">GLACIER</span> <b>Montana</b></li></ul>
+        <p class="src">Sources: <a href="https://en.wikipedia.org/wiki/Acadia_National_Park">Acadia National Park</a>, <a href="https://en.wikipedia.org/wiki/Zion_National_Park">Zion National Park</a>, <a href="https://en.wikipedia.org/wiki/Glacier_National_Park_(U.S.)">Glacier National Park (U.S.)</a></p>
+      </div>
+    </article>
+    <article class="q">
+      <div class="board" aria-label="Board"><div>BAROMETER</div><div>SEISMOGRAPH</div><div>ANEMOMETER</div></div>
+      <div class="qtext">
+        <h4>4. Tell what each instrument measures.</h4>
+        <ul class="answers"><li><span class="item">BAROMETER</span> <b>Air pressure</b> <span class="also">Also accept: Atmospheric pressure; barometric pressure</span></li><li><span class="item">SEISMOGRAPH</span> <b>Earthquakes</b> <span class="also">Also accept: Ground motion; seismic waves</span></li><li><span class="item">ANEMOMETER</span> <b>Wind speed</b> <span class="also">Also accept: Wind</span></li></ul>
+        <p class="src">Sources: <a href="https://en.wikipedia.org/wiki/Barometer">Barometer</a>, <a href="https://en.wikipedia.org/wiki/Seismometer">Seismometer</a>, <a href="https://en.wikipedia.org/wiki/Anemometer">Anemometer</a></p>
+      </div>
+    </article>
+    <article class="q">
+      <div class="board" aria-label="Board"><div>"RUMOURS"</div><div>"ABBEY ROAD"</div><div>"LEMONADE"</div></div>
+      <div class="qtext">
+        <h4>5. Name the artist behind each album.</h4>
+        <ul class="answers"><li><span class="item">"RUMOURS"</span> <b>Fleetwood Mac</b></li><li><span class="item">"ABBEY ROAD"</span> <b>The Beatles</b></li><li><span class="item">"LEMONADE"</span> <b>Beyoncé</b></li></ul>
+        <p class="src">Sources: <a href="https://en.wikipedia.org/wiki/Rumours_(album)">Rumours (album)</a>, <a href="https://en.wikipedia.org/wiki/Abbey_Road">Abbey Road</a>, <a href="https://en.wikipedia.org/wiki/Lemonade_(Beyonc%C3%A9_album)">Lemonade (Beyoncé album)</a></p>
+      </div>
+    </article>
+    <article class="q">
+      <div class="board" aria-label="Board"><div>3rd PRESIDENT</div><div>26th PRESIDENT</div><div>35th PRESIDENT</div></div>
+      <div class="qtext">
+        <h4>6. Name the U.S. president by number.</h4>
+        <ul class="answers"><li><span class="item">3rd PRESIDENT</span> <b>Thomas Jefferson</b> <span class="also">Also accept: Jefferson</span></li><li><span class="item">26th PRESIDENT</span> <b>Theodore Roosevelt</b> <span class="also">Also accept: Teddy Roosevelt</span></li><li><span class="item">35th PRESIDENT</span> <b>John F. Kennedy</b> <span class="also">Also accept: JFK; Kennedy</span></li></ul><p class="note">Host note: If a player says only Roosevelt, ask which one.</p>
+        <p class="src">Sources: <a href="https://en.wikipedia.org/wiki/List_of_presidents_of_the_United_States">List of presidents of the United States</a></p>
+      </div>
+    </article>
+    <article class="q">
+      <div class="board" aria-label="Board"><div>OBRIGADO</div><div>DANKE</div><div>ARIGATO</div></div>
+      <div class="qtext">
+        <h4>7. Each word means thank you. Name the language.</h4>
+        <ul class="answers"><li><span class="item">OBRIGADO</span> <b>Portuguese</b></li><li><span class="item">DANKE</span> <b>German</b></li><li><span class="item">ARIGATO</span> <b>Japanese</b></li></ul>
+        <p class="src">Sources: <a href="https://en.wiktionary.org/wiki/obrigado">Wiktionary: obrigado</a>, <a href="https://en.wiktionary.org/wiki/danke">Wiktionary: danke</a>, <a href="https://en.wiktionary.org/wiki/arigato">Wiktionary: arigato</a></p>
+      </div>
+    </article>
+    <article class="q">
+      <div class="board" aria-label="Board"><div>FEMUR</div><div>PATELLA</div><div>MANDIBLE</div></div>
+      <div class="qtext">
+        <h4>8. Give the everyday name for each bone.</h4>
+        <ul class="answers"><li><span class="item">FEMUR</span> <b>Thigh bone</b></li><li><span class="item">PATELLA</span> <b>Kneecap</b></li><li><span class="item">MANDIBLE</span> <b>Jawbone</b> <span class="also">Also accept: Lower jaw</span></li></ul>
+        <p class="src">Sources: <a href="https://en.wikipedia.org/wiki/Femur">Femur</a>, <a href="https://en.wikipedia.org/wiki/Patella">Patella</a>, <a href="https://en.wikipedia.org/wiki/Mandible">Mandible</a></p>
+      </div>
+    </article>
+    <article class="q">
+      <div class="board" aria-label="Board"><div>YANKEE STADIUM</div><div>CONEY ISLAND</div><div>FLUSHING MEADOWS</div></div>
+      <div class="qtext">
+        <h4>9. Name the New York City borough for each landmark.</h4>
+        <ul class="answers"><li><span class="item">YANKEE STADIUM</span> <b>The Bronx</b></li><li><span class="item">CONEY ISLAND</span> <b>Brooklyn</b></li><li><span class="item">FLUSHING MEADOWS</span> <b>Queens</b></li></ul>
+        <p class="src">Sources: <a href="https://en.wikipedia.org/wiki/Yankee_Stadium">Yankee Stadium</a>, <a href="https://en.wikipedia.org/wiki/Coney_Island">Coney Island</a>, <a href="https://en.wikipedia.org/wiki/Flushing_Meadows%E2%80%93Corona_Park">Flushing Meadows–Corona Park</a></p>
+      </div>
+    </article>
+    <article class="q">
+      <div class="board" aria-label="Board"><div>GOOSE</div><div>CACTUS</div><div>CRITERION</div></div>
+      <div class="qtext">
+        <h4>10. Pick a word from the board and give its plural.</h4>
+        <ul class="answers"><li><span class="item">GOOSE</span> <b>Geese</b></li><li><span class="item">CACTUS</span> <b>Cacti</b> <span class="also">Also accept: Cactuses</span></li><li><span class="item">CRITERION</span> <b>Criteria</b></li></ul>
+        <p class="src">Sources: <a href="https://en.wiktionary.org/wiki/goose">Wiktionary: goose</a>, <a href="https://en.wiktionary.org/wiki/cactus">Wiktionary: cactus</a>, <a href="https://en.wiktionary.org/wiki/criterion">Wiktionary: criterion</a></p>
+      </div>
+    </article></div>
+  <h3>Countdown Round <span class="tag">R3.txt</span></h3>
+  <p class="lead">First to zero wins. Goals: leader 4, second 5, third 6.</p>
+  <div class="qs">
+    <article class="q">
+      <div class="board" aria-label="Board"><div>HOGWARTS</div><div>PANEM</div><div>TATOOINE</div></div>
+      <div class="qtext">
+        <h4>1. Name the book or movie series each fictional place comes from.</h4>
+        <ul class="answers"><li><span class="item">HOGWARTS</span> <b>Harry Potter</b></li><li><span class="item">PANEM</span> <b>The Hunger Games</b></li><li><span class="item">TATOOINE</span> <b>Star Wars</b></li></ul>
+        <p class="src">Sources: <a href="https://en.wikipedia.org/wiki/Hogwarts">Hogwarts</a>, <a href="https://en.wikipedia.org/wiki/The_Hunger_Games">The Hunger Games</a>, <a href="https://en.wikipedia.org/wiki/Tatooine">Tatooine</a></p>
+      </div>
+    </article>
+    <article class="q">
+      <div class="board" aria-label="Board"><div>LONE STAR STATE</div><div>SUNSHINE STATE</div><div>PEACH STATE</div></div>
+      <div class="qtext">
+        <h4>2. Name the U.S. state with each nickname.</h4>
+        <ul class="answers"><li><span class="item">LONE STAR STATE</span> <b>Texas</b></li><li><span class="item">SUNSHINE STATE</span> <b>Florida</b></li><li><span class="item">PEACH STATE</span> <b>Georgia</b></li></ul>
+        <p class="src">Sources: <a href="https://en.wikipedia.org/wiki/List_of_U.S._state_and_territory_nicknames">List of U.S. state and territory nicknames</a></p>
+      </div>
+    </article>
+    <article class="q">
+      <div class="board" aria-label="Board"><div>H2O</div><div>CO2</div><div>NaCl</div></div>
+      <div class="qtext">
+        <h4>3. Name the substance for each chemical formula.</h4>
+        <ul class="answers"><li><span class="item">H2O</span> <b>Water</b></li><li><span class="item">CO2</span> <b>Carbon dioxide</b></li><li><span class="item">NaCl</span> <b>Sodium chloride</b> <span class="also">Also accept: Table salt; salt</span></li></ul>
+        <p class="src">Sources: <a href="https://en.wikipedia.org/wiki/Water">Water</a>, <a href="https://en.wikipedia.org/wiki/Carbon_dioxide">Carbon dioxide</a>, <a href="https://en.wikipedia.org/wiki/Sodium_chloride">Sodium chloride</a></p>
+      </div>
+    </article>
+    <article class="q">
+      <div class="board" aria-label="Board"><div>NILE</div><div>AMAZON</div><div>DANUBE</div></div>
+      <div class="qtext">
+        <h4>4. Name the continent each river flows through.</h4>
+        <ul class="answers"><li><span class="item">NILE</span> <b>Africa</b></li><li><span class="item">AMAZON</span> <b>South America</b></li><li><span class="item">DANUBE</span> <b>Europe</b></li></ul>
+        <p class="src">Sources: <a href="https://en.wikipedia.org/wiki/Nile">Nile</a>, <a href="https://en.wikipedia.org/wiki/Amazon_River">Amazon River</a>, <a href="https://en.wikipedia.org/wiki/Danube">Danube</a></p>
+      </div>
+    </article>
+    <article class="q">
+      <div class="board" aria-label="Board"><div>"BREAKING BAD"</div><div>"THE WIRE"</div><div>"FRASIER"</div></div>
+      <div class="qtext">
+        <h4>5. Name the city where each TV show is set.</h4>
+        <ul class="answers"><li><span class="item">"BREAKING BAD"</span> <b>Albuquerque</b></li><li><span class="item">"THE WIRE"</span> <b>Baltimore</b></li><li><span class="item">"FRASIER"</span> <b>Seattle</b></li></ul>
+        <p class="src">Sources: <a href="https://en.wikipedia.org/wiki/Breaking_Bad">Breaking Bad</a>, <a href="https://en.wikipedia.org/wiki/The_Wire">The Wire</a>, <a href="https://en.wikipedia.org/wiki/Frasier">Frasier</a></p>
+      </div>
+    </article>
+    <article class="q">
+      <div class="board" aria-label="Board"><div>FENWAY PARK</div><div>WRIGLEY FIELD</div><div>ORACLE PARK</div></div>
+      <div class="qtext">
+        <h4>6. Name the Major League Baseball team that plays in each ballpark.</h4>
+        <ul class="answers"><li><span class="item">FENWAY PARK</span> <b>Boston Red Sox</b> <span class="also">Also accept: Red Sox</span></li><li><span class="item">WRIGLEY FIELD</span> <b>Chicago Cubs</b> <span class="also">Also accept: Cubs</span></li><li><span class="item">ORACLE PARK</span> <b>San Francisco Giants</b> <span class="also">Also accept: Giants</span></li></ul>
+        <p class="src">Sources: <a href="https://en.wikipedia.org/wiki/Fenway_Park">Fenway Park</a>, <a href="https://en.wikipedia.org/wiki/Wrigley_Field">Wrigley Field</a>, <a href="https://en.wikipedia.org/wiki/Oracle_Park">Oracle Park</a>, <a href="https://www.cbsnews.com/sanfrancisco/news/san-francisco-giants-2026-schedule-released-season-opener-yankees-oracle-park">CBS News: 2026 Giants schedule</a></p>
+      </div>
+    </article>
+    <article class="q">
+      <div class="board" aria-label="Board"><div>ARACHNOPHOBIA</div><div>CLAUSTROPHOBIA</div><div>ACROPHOBIA</div></div>
+      <div class="qtext">
+        <h4>7. Tell what each phobia is a fear of.</h4>
+        <ul class="answers"><li><span class="item">ARACHNOPHOBIA</span> <b>Spiders</b></li><li><span class="item">CLAUSTROPHOBIA</span> <b>Confined spaces</b> <span class="also">Also accept: Enclosed spaces; tight spaces</span></li><li><span class="item">ACROPHOBIA</span> <b>Heights</b></li></ul>
+        <p class="src">Sources: <a href="https://en.wikipedia.org/wiki/Arachnophobia">Arachnophobia</a>, <a href="https://en.wikipedia.org/wiki/Claustrophobia">Claustrophobia</a>, <a href="https://en.wikipedia.org/wiki/Acrophobia">Acrophobia</a></p>
+      </div>
+    </article></div>
+</section>
+
+<section>
+  <h2>The Game 0 standard</h2>
+  <p>Aubrey named Game 0 as the model. Only its files were opened, and no other pack.</p>
+  <div class="tbl"><table>
+    <tr><th>Rule</th><th>Game 0</th><th>Game 16</th></tr>
+    <tr><td>Questions: R1, R2, Countdown</td><td class="num">10, 10, 7</td><td class="num">10, 10, 7</td></tr>
+    <tr><td>Longest board line</td><td class="num">28 characters</td><td class="num">25 characters</td></tr>
+    <tr><td>Average board line</td><td class="num">11.5 characters</td><td class="num">10.2 characters</td></tr>
+    <tr><td>Two-line parts</td><td class="num">6</td><td class="num">3</td></tr>
+  </table></div>
+</section>
+
+<section>
+  <h2>House rules and simplifications</h2>
+  <ul>
+    <li><b>Monty Hall era.</b> Set Hall Scoring, with Countdown goals 4-5-6.</li>
+    <li><b>The kit's rules govern play.</b> Where the kit differs from the show, the kit wins.</li>
+    <li><b>Game 0 only.</b> A new board could still match one in Games 1 through 15, because those packs stayed closed.</li>
+    <li><b>Question wording is new.</b> No on-air question from the 1986-87 version was found, and Game 0 holds only boards. The wording here was written for this game. One board borrows a style Wikipedia quotes from the show: "Pick a word from the board and give its plural."</li>
+    <li><b>No Singleton Bonus.</b> It's optional in the kit, and nothing in this game is set up for it.</li>
+    <li><b>Math board.</b> "Strikes for an out" means the standard three strikes, and the stop sign is the eight-sided U.S. sign.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Sources</h2>
+  <ul>
+    <li><a href="https://en.wikipedia.org/wiki/Split_Second_(game_show)">Wikipedia: Split Second (game show)</a>, for rules, dates, and production details</li>
+    <li><a href="https://www.tvinsider.com/1087366/split-second-game-show-network-john-michael-higgins/">TV Insider</a> and <a href="https://www.buzzerblog.com/?p=62177">BuzzerBlog</a>, for the original run and the 2023 revival</li>
+    <li>Aubrey's kit: <code>SPLIT SECOND Rules.pdf</code>, <code>SPLIT SECOND - CPanel Operation Guide.pdf</code>, the Builder, panel, and game programs, and Game 0</li>
+    <li>Sources for each answer are listed under its board above</li>
+  </ul>
+  <p class="lead">Fandom wikis, TV Tropes, and tviv.org couldn't be read, so Wikipedia is the only detailed source that loaded for 1986-87 play. The Brownsville Gamer playlists page came back empty, so Aubrey's own episodes weren't reviewed.</p>
+</section>
+
+</div></main>
+
+</body></html>
